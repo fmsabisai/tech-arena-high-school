@@ -1,0 +1,25 @@
+{
+  "name": "tech-arena-high-school",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Computer Science for Namibian learners from Grade 8 to AS level: algorithms, Python and exam practice",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "start": "node tools/serve.mjs 8095",
+    "test": "firebase emulators:exec --only auth,firestore --project demo-tahs \"node tests/all.mjs\"",
+    "docs": "node tools/curriculum-guide.mjs && node tools/build-docs.mjs",
+    "pictures": "firebase emulators:exec --only auth,firestore --project demo-tahs \"node tools/screenshots.mjs\"",
+    "deploy": "firebase deploy --only hosting,firestore"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "firebase": "^13.5.1",
+    "puppeteer-core": "^26.3.0",
+    "skulpt": "^1.2.0",
+    "sql.js": "^1.17.0"
+  }
+}

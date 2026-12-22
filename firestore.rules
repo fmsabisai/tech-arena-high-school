@@ -1,0 +1,38 @@
+rules_version = '2';
+// Tech Arena High School. Everybody signs in with a Google account; nothing is open to visitors.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function signedIn() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function teacherOf(code) { return get(/databases/$(db)/documents/classes/$(code)).data.teacher == me(); }
+    function goodName(n) { return n is string && n.size() >= 1 && n.size() <= 40; }
+
+    // A learner's own page: progress, plan, habits, saved programs. Nobody else can read it, not even a teacher.
+    match /users/{uid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid && goodName(request.resource.data.name)
+        && request.resource.data.keys().hasOnly(['name', 'grade', 'done', 'task', 'exam', 'days', 'hab', 'plan', 'set', 'code', 'classes', 'at']);
+    }
+
+    // A class belongs to the account that made it. The code opens its name and set work. Nobody can list the classes of others.
+    match /classes/{code} {
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.teacher == me();
+      allow create: if signedIn() && code.matches('[A-Z2-9]{6}') && request.resource.data.teacher == me() && goodName(request.resource.data.name)
+        && request.resource.data.keys().hasOnly(['teacher', 'name', 'open', 'work', 'at']);
+      allow update: if signedIn() && resource.data.teacher == me() && request.resource.data.teacher == me() && goodName(request.resource.data.name)
+        && request.resource.data.keys().hasOnly(['teacher', 'name', 'open', 'work', 'at']);
+      allow delete: if signedIn() && resource.data.teacher == me();
+
+      // What the teacher sees of a learner: the name they chose and their school work. Habits and saved programs are not in it.
+      match /members/{uid} {
+        allow get: if signedIn() && (me() == uid || teacherOf(code));
+        allow list: if signedIn() && teacherOf(code);
+        allow create: if signedIn() && me() == uid && get(/databases/$(db)/documents/classes/$(code)).data.open == true && good();
+        allow update: if signedIn() && me() == uid && good();
+        allow delete: if signedIn() && (me() == uid || teacherOf(code));
+        function good() { return goodName(request.resource.data.name) && request.resource.data.keys().hasOnly(['name', 'grade', 'done', 'task', 'exam', 'days', 'at']); }
+      }
+    }
+  }
+}

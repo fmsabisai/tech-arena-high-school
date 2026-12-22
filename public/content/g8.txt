@@ -1,0 +1,646 @@
+== Computers and how they are built
+# g8-1 | What a computer does | Introduction to computers
+A computer is an electronic machine that follows instructions. It takes in data, works on it, and gives back something useful. It is fast and exact, but it cannot think. It only does what its program tells it.
+
+Everything a computer does fits four steps.
+
+| Step | What happens | At a Pick n Pay till |
+| Input | Data goes in | The scanner reads the barcode |
+| Processing | The computer works on the data | It finds the price and adds it to the total |
+| Output | The result comes out | The slip is printed |
+| Storage | Data is kept for later | The sale is saved |
+
+*Data* is raw facts, such as 14, 9, 21. *Information* is data that has been given meaning, such as "Your test marks were 14, 9 and 21 out of 25".
+
+## The parts you can touch and the parts you cannot
+*Hardware* is the parts you can touch: screen, keyboard, printer. *Software* is the instructions that tell the hardware what to do: Windows, a browser, a game.
+
+> Remember: input, processing, output, storage. You will use these four words in every algorithm you write.
+? Which one is output?
+- Typing your name
+- Scanning a barcode
++ Printing a report
+- Saving a file
+~ A printed report comes out of the computer, so it is output.
+? What is the difference between data and information?
+- Data is bigger than information
++ Information is data that has been given meaning
+- Data is always numbers
+- There is no difference
+~ 38 is data. "Your temperature is 38 °C" is information.
+?= What do we call the parts of a computer that you can touch?
+= hardware
+~ Hardware is physical. Software is instructions.
+? A till adds up the prices of your shopping. Which step is this?
+- Input
++ Processing
+- Output
+- Storage
+~ Adding is working on the data, so it is processing.
+# g8-2 | Bits, bytes and binary | Introduction to computers: binary digits
+Inside a computer there are millions of tiny switches. Each one is off or on. We write off as 0 and on as 1. One 0 or 1 is called a *bit*, short for *binary digit*.
+
+Eight bits make one *byte*. One byte can hold one letter, such as A.
+
+| Unit | Size |
+| 1 byte | 8 bits |
+| 1 kilobyte (KB) | 1 024 bytes |
+| 1 megabyte (MB) | 1 024 KB |
+| 1 gigabyte (GB) | 1 024 MB |
+| 1 terabyte (TB) | 1 024 GB |
+
+## Counting with two digits
+We count in tens because we have the digits 0 to 9. That is the *denary* system. Computers count in twos. In *binary*, each place is worth double the place to its right.
+
+| Place value | 8 | 4 | 2 | 1 |
+| Binary 0110 | 0 | 1 | 1 | 0 |
+
+There is a 1 under 4 and a 1 under 2, so 0110 is 4 + 2 = 6.
+
+> To change denary to binary, start at the biggest place value that fits, write 1, take it away, and carry on with what is left.
+? How many bits are in one byte?
+- 2
+- 4
++ 8
+- 10
+~ A byte is always 8 bits.
+?= Write the binary number 0101 in denary.
+= 5
+~ 4 + 1 = 5.
+?= Write the denary number 9 as a 4-bit binary number.
+= 1001
+~ 8 + 1 = 9, so there is a 1 under 8 and a 1 under 1.
+? Which is the largest?
+- 900 KB
++ 2 GB
+- 800 MB
+- 5 000 bytes
+~ A gigabyte is 1 024 megabytes.
+# g8-3 | Inside the box: CPU and memory | Computer systems: CPU and memory
+The *Central Processing Unit* (CPU) is the part that carries out instructions. It has two main sections.
+
+- *Control Unit (CU)*: fetches each instruction, works out what it means, and tells the other parts what to do.
+- *Arithmetic and Logic Unit (ALU)*: does the sums, and compares values, such as "is 7 bigger than 5?".
+
+## Two kinds of memory
+| | RAM | ROM |
+| Full name | Random Access Memory | Read Only Memory |
+| What it holds | The programs and data you are using now | The instructions that start the computer |
+| When power goes off | It is lost (volatile) | It is kept (non-volatile) |
+| Can you change it? | Yes | Not normally |
+
+RAM is like the top of your desk: fast to reach, but cleared at the end of the day. A hard disk or flash drive is like your school bag: slower to reach, but it keeps things. This is *secondary storage*.
+
+> If the power goes off before you save, your work was only in RAM. Save early and save often.
+? Which part of the CPU compares two numbers?
+- Control Unit
++ Arithmetic and Logic Unit
+- RAM
+- ROM
+~ The "logic" in ALU means comparing.
+? What happens to RAM when the power goes off?
++ Everything in it is lost
+- It is copied to ROM
+- Nothing changes
+- It becomes read only
+~ RAM is volatile.
+?= Which kind of memory holds the instructions that start the computer?
+= rom|read only memory
+~ ROM keeps its contents without power.
+? Which of these is secondary storage?
+- RAM
+- CPU
++ A flash drive
+- The Control Unit
+~ Secondary storage keeps data when the computer is off.
+# g8-4 | Kinds of computers, and care for the lab | Types of computers; lab safety
+Computers come in many sizes, and each is made for a purpose.
+
+| Kind | Used for |
+| Supercomputer | Huge calculations, such as weather forecasting |
+| Mainframe | Serving thousands of users at once, such as a bank |
+| Server | Giving files and services to other computers on a network |
+| Desktop, laptop | Work at one place, or on the move |
+| Tablet, smartphone | Light work and communication |
+| Embedded computer | One job inside another machine, such as a microwave or a car |
+
+## Rules of the computer lab
+Good programmers keep good order. These rules protect you and the machines.
+
+- Walk in, sit down, and wait for instructions before you touch anything.
+- Keep food and water away from the machines. Water and electricity can kill.
+- Do not touch cables, plugs or open machines. Tell your teacher if you see a bare wire.
+- Sit up straight, feet on the floor, with the screen about an arm's length away.
+- Log out, push in your chair, and leave the place tidier than you found it.
+
+> Treat every machine as if the next learner to use it is your own brother or sister.
+? Which computer would a national weather office use for forecasting?
+- Tablet
+- Embedded computer
++ Supercomputer
+- Laptop
+~ Forecasting needs enormous numbers of calculations.
+? A washing machine is controlled by a small computer inside it. What kind is it?
+- Mainframe
++ Embedded computer
+- Server
+- Desktop
+~ Embedded means built into another machine to do one job.
+? You see a bare wire behind a computer. What do you do first?
+- Cover it with tape
+- Unplug it yourself
++ Leave it alone and tell the teacher
+- Move the computer
+~ Never touch damaged cables.
+# g8-5 | System software and application software | Computer systems; operating systems
+Software is divided into two groups.
+
+*System software* runs the computer itself. The most important is the *operating system* (OS), such as Windows, Linux or Android. *Application software* helps a person do a task, such as writing a letter, editing a photo or doing accounts.
+
+## What an operating system does
+- Starts the computer and gives you a way to work with it (the user interface)
+- Shares memory and processor time between programs
+- Keeps files in order on the disk
+- Controls devices such as printers
+- Looks after user names, passwords and permissions
+
+## Two ways to talk to it
+A *Graphical User Interface* (GUI) uses windows, icons, menus and a pointer. It is easy to learn. A *Command Line Interface* (CLI) needs typed commands. It is harder to learn but quick for experts and uses little memory.
+
+## Getting software honestly
+| Type | Meaning |
+| Commercial | You pay for a licence |
+| Shareware | You may try it for a time, then pay |
+| Freeware | Free to use, but you may not change it |
+| Open source | You may use it, read its code and change it |
+
+> Copying software without a licence is *piracy*. It is against the law. Free and open source programs are a legal choice.
+? Which one is application software?
+- Windows
+- Linux
++ A spreadsheet program
+- Android
+~ A spreadsheet helps a person do a task.
+? Which one is a job of the operating system?
+- Writing essays
++ Keeping files in order on the disk
+- Drawing pictures
+- Sending you homework
+~ File management is a system task.
+?= Which interface uses windows, icons, menus and a pointer? Give the short name.
+= gui|graphical user interface
+~ GUI stands for Graphical User Interface.
+? You may read and change the code of this software. What type is it?
+- Freeware
+- Shareware
+- Commercial
++ Open source
+~ Open source means the code itself is shared.
+== Thinking in steps
+# g8-6 | What is an algorithm? | Programming: define an algorithm
+An *algorithm* is a list of clear steps, in the right order, that solves a problem and then stops.
+
+You already follow algorithms. Making oshifima is one: boil the water, stir in the mahangu flour, keep stirring until it is thick, serve. If you change the order, or leave out a step, it goes wrong. Computers are the same, but stricter.
+
+## A good algorithm
+- has steps that can mean only one thing
+- has its steps in the right order (this is called *sequence*)
+- gives the right answer every time
+- comes to an end
+
+## Your first pseudocode
+*Pseudocode* is a way to write an algorithm in short, plain instructions. It is not a real programming language, so you can concentrate on the thinking. Press *Next line* and watch what the computer does with each line.
+
+:::run in=6,4 cols=length,width,area
+INPUT length
+INPUT width
+area ← length * width
+OUTPUT area
+:::
+
+- `INPUT` gets a value from the user.
+- The arrow `←` puts a value into a name. Read it as "becomes": area becomes length times width.
+- `OUTPUT` shows a value.
+- `*` means times.
+
+> The computer does one line at a time, from top to bottom. It never looks ahead and never guesses.
+? What is an algorithm?
+- A computer that solves sums
++ A list of clear steps, in order, that solves a problem and stops
+- A type of software
+- A mistake in a program
+~ Clear, in order, solves the problem, and stops.
+? Which word means that steps are done in the right order?
+- Selection
+- Iteration
++ Sequence
+- Storage
+~ Sequence is one of the three building blocks. You will meet selection and iteration soon.
+?o in=10 What is printed if the user types 10?
+:::code
+INPUT n
+double ← n * 2
+OUTPUT double
+:::
+~ n becomes 10, double becomes 20.
+?o in=5,3 What is printed if the user types 5 and then 3?
+:::code
+INPUT a
+INPUT b
+c ← a - b
+OUTPUT c
+:::
+~ The first value goes into a and the second into b. 5 - 3 = 2.
+# g8-7 | Drawing the steps: flowcharts | Programming: flowcharts
+A *flowchart* shows an algorithm as a drawing. Each shape has a fixed meaning, so anybody can read it.
+
+| Shape | Name | Used for |
+| Rounded ends | Terminator | START and STOP |
+| Slanted box | Input / output | INPUT and OUTPUT |
+| Rectangle | Process | Working something out |
+| Diamond | Decision | A question with the answer Yes or No |
+| Arrow | Flow line | Which step comes next |
+
+This flowchart works out the cost of airtime bundles.
+
+:::flow
+INPUT bundles
+cost ← bundles * 12
+OUTPUT cost
+:::
+
+You may have noticed that this website uses the same shapes. A button with rounded ends starts something. A diamond asks you to decide.
+
+> In an exam you lose marks for a wrong shape. Learn the five shapes until you can draw them without looking.
+? Which shape is used for a decision?
+- Rectangle
++ Diamond
+- Slanted box
+- Rounded ends
+~ A diamond holds a question, with one line for Yes and one for No.
+? Which shape would you use for "INPUT age"?
+- Rectangle
+- Diamond
++ Slanted box (parallelogram)
+- Rounded ends
+~ Input and output share the slanted box.
+? Which shape would you use for "total ← price * 3"?
++ Rectangle
+- Diamond
+- Slanted box
+- Rounded ends
+~ Working out a value is a process.
+?o flow=1 in=7 Follow the flowchart. What is printed if the user types 7?
+:::code
+INPUT n
+n ← n + 3
+n ← n * 2
+OUTPUT n
+:::
+~ 7 + 3 = 10, then 10 * 2 = 20.
+# g8-8 | Variables and the dry run | Programming: variables, trace tables
+A *variable* is a named place in memory that holds one value. The value can change while the program runs. Think of a labelled box: the label stays, the contents change.
+
+:::run cols=score
+score ← 10
+score ← score + 5
+score ← score * 2
+OUTPUT score
+:::
+
+Look at the second line. In mathematics, score = score + 5 is impossible. In an algorithm it means: take the old value of score, add 5, and put the answer back in score.
+
+## Naming variables
+Use a name that says what is inside: `total`, `ageOfLearner`, `numGoats`. Do not use spaces, and do not begin with a number.
+
+## Constants
+A *constant* is a named value that does not change while the program runs, such as the number of days in a week.
+
+## The dry run
+A *dry run* means playing the part of the computer with a pencil. You make a *trace table*: one column for each variable, and a new line when something changes. This is the most useful skill in the whole subject. It appears in nearly every exam paper.
+
+> When a new value goes into a variable, the old value is gone. A variable has no memory of the past.
+? What is a variable?
+- A value that never changes
++ A named place in memory whose value can change
+- A type of loop
+- An error
+~ Compare it with a constant, whose value stays the same.
+? Which is the best name for a variable that holds the price of bread?
+- x
+- 1price
+- price of bread
++ breadPrice
+~ It says what it holds, has no spaces, and does not begin with a number.
+?o What is printed?
+:::code
+a ← 4
+b ← a
+a ← 9
+OUTPUT b
+:::
+~ b got a copy of 4. Changing a later does not change b.
+?t cols=x,y Trace this algorithm. Fill in a value each time a variable changes.
+:::code
+x ← 3
+y ← x + 2
+x ← y * 2
+y ← x - y
+:::
+~ x is 3, y is 5, then x is 10, then y is 10 - 5 = 5.
+# g8-9 | Making decisions: IF | Programming: selection
+Sometimes the next step depends on a question. This is called *selection*. We write it with `IF`.
+
+:::run in=43 cols=mark
+INPUT mark
+IF mark >= 50 THEN
+    OUTPUT "Well done"
+ELSE
+    OUTPUT "Practise and try again"
+ENDIF
+:::
+
+The part after IF is a *condition*. A condition is always true or false. If it is true, the computer does the steps after THEN. If it is false, it does the steps after ELSE. It never does both.
+
+| Sign | Meaning |
+| = | is equal to |
+| <> | is not equal to |
+| > | is greater than |
+| < | is less than |
+| >= | is greater than or equal to |
+| <= | is less than or equal to |
+
+Here is the same idea as a flowchart. The two roads split at the diamond and join again.
+
+:::flow
+INPUT mark
+IF mark >= 50 THEN
+    OUTPUT "Well done"
+ELSE
+    OUTPUT "Practise and try again"
+ENDIF
+:::
+
+> Always test the edge. Ask yourself: what happens if the mark is exactly 50? With >= it passes. With > it fails.
+? The mark is 50. What does IF mark > 50 THEN give?
+- True
++ False
+- An error
+- 50
+~ 50 is not greater than 50. Use >= if 50 must count.
+?o in=12 The user types 12. What is printed?
+:::code
+INPUT temp
+IF temp < 15 THEN
+    OUTPUT "Wear a jersey"
+ELSE
+    OUTPUT "No jersey needed"
+ENDIF
+:::
+~ 12 is less than 15, so the first message is printed.
+? What does <> mean?
+- Less than
+- Equal to
++ Not equal to
+- Greater than
+~ It joins less than and greater than: anything except equal.
+?t in=30 cols=age,fare The user types 30. Complete the trace table.
+:::code
+INPUT age
+fare ← 20
+IF age < 12 THEN
+    fare ← 10
+ENDIF
+fare ← fare + 5
+:::
+~ 30 is not less than 12, so fare stays 20 and then becomes 25.
+# g8-10 | Doing it again: loops | Programming: iteration
+A *loop* repeats steps. This is called *iteration*. Without loops you would have to write the same line a hundred times.
+
+:::run cols=i
+FOR i ← 1 TO 4
+    OUTPUT "Lap ", i
+NEXT i
+:::
+
+The variable `i` counts the laps. It begins at 1, goes up by one each time, and the loop stops after 4.
+
+## Adding up inside a loop
+This is a pattern you will use for years. Start a total at 0 before the loop. Add to it inside the loop. Print it after the loop.
+
+:::run in=5,8,2 cols=i,goats,total
+total ← 0
+FOR i ← 1 TO 3
+    INPUT goats
+    total ← total + goats
+NEXT i
+OUTPUT total
+:::
+
+> If you put total ← 0 inside the loop, the total is wiped each time round. This is one of the most common mistakes in the subject.
+? What is iteration?
+- Choosing between two paths
++ Repeating steps
+- Doing steps in order
+- Giving a variable a value
+~ Sequence, selection and iteration are the three building blocks of every algorithm.
+?o What is the last number printed?
+:::code
+FOR k ← 1 TO 3
+    n ← k * 5
+NEXT k
+OUTPUT n
+:::
+~ The OUTPUT is after the loop, so only the last value of n is printed: 3 * 5 = 15.
+?t in=4,6 cols=i,n,total Complete the trace table. The user types 4 and 6.
+:::code
+total ← 0
+FOR i ← 1 TO 2
+    INPUT n
+    total ← total + n
+NEXT i
+:::
+~ total starts at 0, becomes 4, then 10.
+? Where must total ← 0 be written when you add up numbers in a loop?
++ Before the loop
+- Inside the loop
+- After the loop
+- It does not matter
+~ It must happen once, before the adding starts.
+# g8-11 | Testing and debugging | Programming: testing and debugging
+A mistake in a program is called a *bug*. Finding and fixing it is *debugging*. Every programmer makes bugs every day. What makes a good programmer is order: they look for the bug step by step instead of changing things at random.
+
+## Three steps to find a bug
+1. *See it.* Find an input that gives the wrong answer. Write down what you got and what you expected.
+2. *Trace it.* Do a dry run with that input. Stop at the first line where a value is not what you expected.
+3. *Fix one thing.* Change one line, then test again with the same input, and then with others.
+
+## Choosing test data
+| Kind | Example for a mark out of 100 |
+| Normal | 45, 80 |
+| On the edge | 0, 100, 50 |
+| Wrong | -5, 130, "ten" |
+
+This program should print the larger number. Trace it with 8 and 3, then with 3 and 8.
+
+:::run in=3,8 cols=a,b
+INPUT a
+INPUT b
+IF a > b THEN
+    OUTPUT a
+ELSE
+    OUTPUT a
+ENDIF
+:::
+
+It works for 8 and 3, but not for 3 and 8. One test is never enough.
+
+> "It worked once" does not mean "it works".
+? What is debugging?
+- Writing a program
++ Finding and fixing mistakes
+- Deleting a program
+- Drawing a flowchart
+~ A bug is a mistake. Debugging removes it.
+? Which test data is "on the edge" for a rule that accepts ages 13 to 18?
+- 15
+- 40
++ 13
+- "abc"
+~ 13 and 18 are the edges. Mistakes often hide there.
+? In the example above, which line has the bug?
+- INPUT b
+- IF a > b THEN
+- The first OUTPUT a
++ The second OUTPUT a
+~ When a is not greater than b, the program must print b.
+? You have found a wrong answer. What is the best next step?
+- Change several lines and hope
+- Start again from nothing
++ Trace the algorithm with the input that failed
+- Ask a friend for their code
+~ The trace shows you the exact line where it goes wrong.
+== From blocks to code
+# g8-12 | Block programming and what it teaches | Programming in a block-based environment
+In Grade 8 you may use a block language such as Scratch, Snap! or Blockly. Each block is an instruction. You click them together instead of typing. The ideas are exactly the same as in pseudocode.
+
+| Block | Pseudocode |
+| when flag clicked | START |
+| ask "Age?" and wait | INPUT age |
+| set score to 0 | score ← 0 |
+| change score by 1 | score ← score + 1 |
+| say (score) | OUTPUT score |
+| repeat 10 | FOR i ← 1 TO 10 |
+| repeat until (score = 5) | REPEAT ... UNTIL score = 5 |
+| if ... then ... else | IF ... THEN ... ELSE ... ENDIF |
+
+## Words you need
+- *Sprite*: a character or object on the stage.
+- *Script*: a stack of blocks that belongs to a sprite.
+- *Event*: something that starts a script, such as a click or a key press.
+- *Coordinates*: x says how far left or right, y says how far up or down. The middle of the stage is x = 0, y = 0.
+
+> If you can write the pseudocode first, the blocks are easy. If you begin with the blocks, you often get lost. Plan first.
+? Which pseudocode matches the block "change score by 1"?
+- score ← 1
++ score ← score + 1
+- OUTPUT score
+- INPUT score
+~ Set gives a new value. Change adds to the old one.
+? What starts a script when you press a key?
+- A sprite
+- A variable
++ An event
+- A costume
+~ Events are things that happen: a click, a key press, a message.
+? A sprite is at x = 0, y = 0. Where is it?
+- The top left corner
++ The middle of the stage
+- The bottom right corner
+- Off the stage
+~ Both coordinates are measured from the middle.
+# g8-13 | Your first project | Programming project
+Your project shows that you can plan, build and test. Work in this order, and keep every page. A neat folder of planning earns marks even if the program has a bug.
+
+1. *Understand.* Write the problem in one sentence. List the inputs, what must be worked out, and the outputs.
+2. *Design.* Write the pseudocode and draw the flowchart. List your variables and say what each one holds.
+3. *Build.* Make one small part, test it, then add the next part.
+4. *Test.* Make a table: input, what I expect, what I got, pass or fail.
+5. *Improve and explain.* Say what works, what does not, and what you would do next.
+
+## An example plan
+Problem: tell learners whether it is safe to cross the road.
+
+| Input | Process | Output |
+| Distance of the car in metres | Compare with 60 | "Wait" or "Cross with care" |
+
+:::run in=40 cols=distance
+INPUT distance
+IF distance < 60 THEN
+    OUTPUT "Wait for the car to pass"
+ELSE
+    OUTPUT "Look both ways, then cross with care"
+ENDIF
+:::
+
+## Order on your computer
+Make one folder for the project. Save a new copy after each working step: `project-v1`, `project-v2`. If something breaks, go back one step.
+
+> Begin early and do a little each day. Twenty minutes a day for two weeks beats one long night.
+? What do you do first in a project?
+- Build
+- Test
++ Understand the problem and list inputs and outputs
+- Decorate
+~ You cannot design a solution to a problem you do not understand.
+? Why save project-v1, project-v2 and so on?
+- To fill the disk
++ To go back to a working copy if something breaks
+- Because the computer needs it
+- To hide mistakes
+~ This is a simple form of version control. Professionals work this way.
+? Which table belongs in the testing part?
+- Name, surname, class
++ Input, expected result, actual result, pass or fail
+- Date, time, place
+- Shape, colour, size
+~ Comparing expected with actual is what testing means.
+# g8-14 | Documents and spreadsheets | Word processing and spreadsheets
+A *word processor* is for documents that are mostly text: letters, reports, essays. *Desktop publishing* is for pages where the layout matters most: posters, newsletters. A *spreadsheet* is for numbers in a table.
+
+## In a word processor
+- *Bold*, headings and lists show the reader what matters.
+- *Alignment* can be left, centre, right or justified.
+- *Find and replace* changes a word everywhere at once.
+- A *header* repeats at the top of every page and a *footer* at the bottom.
+
+## In a spreadsheet
+Columns have letters, rows have numbers, and each box is a *cell*. The cell in column B, row 3 is B3. A *formula* begins with an equals sign.
+
+| | A | B | C | D |
+| 1 | Item | Price | Number | Cost |
+| 2 | Bread | 18 | 2 | =B2*C2 |
+| 3 | Milk | 24 | 1 | =B3*C3 |
+| 4 | Total | | | =SUM(D2:D3) |
+
+If you change a price, every answer that depends on it changes by itself. That is why businesses use spreadsheets.
+
+> A formula is a very small algorithm: input cells, a calculation, an output cell.
+?= Which character must every formula begin with?
+= =|equals|equals sign
+~ Without the = the spreadsheet treats it as text.
+? In the table above, what does D2 show?
+- 18
+- 20
++ 36
+- =B2*C2
+~ 18 times 2 is 36.
+? Which program is best for a poster for the school dance?
+- A spreadsheet
++ Desktop publishing
+- A calculator
+- An operating system
+~ Layout matters most on a poster.
+?= Write a formula that adds the cells B2, B3, B4 and B5 with one function.
+= =SUM(B2:B5)|SUM(B2:B5)
+~ The colon means "from ... to".

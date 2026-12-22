@@ -1,0 +1,911 @@
+@ w1 | write | g8 | 1 | Rectangle
+The user types the length and the width of a school garden. Print its perimeter (the distance around it).
+--tests
+6, 4
+10, 3
+--sol
+INPUT length
+INPUT width
+perimeter ← 2 * (length + width)
+OUTPUT perimeter
+--py
+length = int(input())
+width = int(input())
+print(2 * (length + width))
+--hint You need two inputs, one sum and one output.
+--hint Perimeter = 2 × (length + width). Do not forget the brackets.
+@ w2 | write | g8 | 1 | Airtime
+Airtime costs N$ 12 for each bundle. The user types how many bundles they want and how much money they pay with. Print the change.
+--tests
+2, 50
+4, 100
+--sol
+INPUT bundles
+INPUT paid
+cost ← bundles * 12
+change ← paid - cost
+OUTPUT change
+--py
+bundles = int(input())
+paid = int(input())
+print(paid - bundles * 12)
+--hint First work out the cost. Then take it away from the money paid.
+@ w3 | write | g8 | 1 | Pass or fail
+The user types a mark. Print *pass* if it is 50 or more. Print *fail* if it is not.
+--words pass, fail
+--tests
+50
+49
+88
+--sol
+INPUT mark
+IF mark >= 50 THEN
+    OUTPUT "pass"
+ELSE
+    OUTPUT "fail"
+ENDIF
+--py
+mark = int(input())
+if mark >= 50:
+    print("pass")
+else:
+    print("fail")
+--hint Use IF ... THEN ... ELSE ... ENDIF.
+--hint What must happen at exactly 50? Choose >= and not >.
+@ w4 | write | g8 | 2 | Bus fare
+A bus trip costs N$ 30. Children younger than 12 pay half. People of 60 and older travel free. The user types an age. Print the fare.
+--tests
+11
+12
+59
+60
+5
+--sol
+INPUT age
+fare ← 30
+IF age < 12 THEN
+    fare ← 15
+ENDIF
+IF age >= 60 THEN
+    fare ← 0
+ENDIF
+OUTPUT fare
+--py
+age = int(input())
+fare = 30
+if age < 12:
+    fare = 15
+if age >= 60:
+    fare = 0
+print(fare)
+--hint Start with fare ← 30 and change it only when you need to.
+--hint Test the edges: 11, 12, 59 and 60.
+@ w5 | write | g8 | 2 | Times table
+The user types a number. Print its times table from 1 to 10, one answer on each line. Print only the answers.
+--tests
+7
+12
+--sol
+INPUT n
+FOR i ← 1 TO 10
+    OUTPUT n * i
+NEXT i
+--py
+n = int(input())
+for i in range(1, 11):
+    print(n * i)
+--hint A FOR loop that counts from 1 to 10.
+--hint In Python, range must stop at 11 to reach 10.
+@ w6 | write | g8 | 2 | Rain in a week
+The user types the rain in millimetres for 7 days. Print the total for the week.
+--tests
+0, 5, 12, 0, 3, 8, 0
+1, 1, 1, 1, 1, 1, 1
+--sol
+total ← 0
+FOR day ← 1 TO 7
+    INPUT rain
+    total ← total + rain
+NEXT day
+OUTPUT total
+--py
+total = 0
+for day in range(7):
+    rain = int(input())
+    total = total + rain
+print(total)
+--hint total ← 0 comes before the loop. OUTPUT comes after the loop.
+@ w7 | write | g9 | 2 | Hours and minutes
+The user types a time in minutes. Print the hours and the minutes that are left. For 135, print 2 and 15.
+--tests
+135
+59
+240
+--sol
+INPUT minutes
+OUTPUT minutes DIV 60, minutes MOD 60
+--py
+minutes = int(input())
+print(minutes // 60, minutes % 60)
+--hint DIV gives whole hours. MOD gives what is left.
+@ w8 | write | g9 | 2 | Average until zero
+The user types marks. A 0 ends the input. Print the average of the marks, without the 0. If there are no marks, print *none*.
+--words none
+--tests
+60, 70, 80, 0
+45, 0
+0
+--sol
+total ← 0
+count ← 0
+INPUT mark
+WHILE mark <> 0 DO
+    total ← total + mark
+    count ← count + 1
+    INPUT mark
+ENDWHILE
+IF count = 0 THEN
+    OUTPUT "none"
+ELSE
+    OUTPUT total / count
+ENDIF
+--py
+total = 0
+count = 0
+mark = int(input())
+while mark != 0:
+    total += mark
+    count += 1
+    mark = int(input())
+if count == 0:
+    print("none")
+else:
+    print(total / count)
+--hint You need INPUT twice: before the loop, and at the end of the loop.
+--hint Test count before you divide.
+@ w9 | write | g9 | 2 | Ask until it is right
+The user must type a temperature from 10 to 40. While it is wrong, print *wrong* and ask again. At the end print the temperature.
+--words wrong
+--tests
+50, 9, 10
+40
+-3, 100, 25
+--sol
+INPUT temp
+WHILE temp < 10 OR temp > 40 DO
+    OUTPUT "wrong"
+    INPUT temp
+ENDWHILE
+OUTPUT temp
+--py
+temp = int(input())
+while temp < 10 or temp > 40:
+    print("wrong")
+    temp = int(input())
+print(temp)
+--hint The condition of the WHILE describes the wrong values.
+--hint Too low OR too high.
+@ w10 | write | g9 | 3 | Three candidates
+In a class election, learners vote 1, 2 or 3. The user types -1 when voting is finished. Any other number is a spoilt vote. Print the votes for 1, for 2, for 3, and the spoilt votes.
+--tests
+1, 2, 1, 3, 7, 1, -1
+2, 2, -1
+-1
+--sol
+one ← 0
+two ← 0
+three ← 0
+spoilt ← 0
+INPUT vote
+WHILE vote <> -1 DO
+    CASE vote OF
+        1 : one ← one + 1
+        2 : two ← two + 1
+        3 : three ← three + 1
+        OTHERWISE spoilt ← spoilt + 1
+    ENDCASE
+    INPUT vote
+ENDWHILE
+OUTPUT one, two, three, spoilt
+--py
+one = two = three = spoilt = 0
+vote = int(input())
+while vote != -1:
+    if vote == 1:
+        one += 1
+    elif vote == 2:
+        two += 1
+    elif vote == 3:
+        three += 1
+    else:
+        spoilt += 1
+    vote = int(input())
+print(one, two, three, spoilt)
+--hint Four counters, all starting at 0.
+--hint CASE is a good choice for 1, 2, 3 and OTHERWISE.
+@ w11 | write | o | 2 | Out of range
+Ten workers type their ages. Print how many ages are lower than 18 or higher than 60.
+--tests
+17, 18, 60, 61, 30, 25, 44, 16, 59, 70
+20, 20, 20, 20, 20, 20, 20, 20, 20, 20
+--sol
+count ← 0
+FOR i ← 1 TO 10
+    INPUT age
+    IF age < 18 OR age > 60 THEN
+        count ← count + 1
+    ENDIF
+NEXT i
+OUTPUT count
+--py
+count = 0
+for i in range(10):
+    age = int(input())
+    if age < 18 or age > 60:
+        count += 1
+print(count)
+--hint You know the number of inputs, so use FOR.
+@ w12 | write | o | 2 | Highest, lowest and average
+The user types 5 masses in kilograms. Print the highest, the lowest and the average.
+--tests
+50, 62, 48, 70, 55
+12, 12, 12, 12, 12
+--sol
+INPUT mass
+high ← mass
+low ← mass
+total ← mass
+FOR i ← 2 TO 5
+    INPUT mass
+    total ← total + mass
+    IF mass > high THEN
+        high ← mass
+    ENDIF
+    IF mass < low THEN
+        low ← mass
+    ENDIF
+NEXT i
+OUTPUT high, low, total / 5
+--py
+masses = []
+for i in range(5):
+    masses.append(int(input()))
+high = low = masses[0]
+total = 0
+for m in masses:
+    total += m
+    if m > high:
+        high = m
+    if m < low:
+        low = m
+print(high, low, total / 5)
+--hint Let the first mass be the highest and the lowest so far.
+--hint Use two separate IFs.
+@ w13 | write | o | 2 | Double until it is big
+The user types a number. If it is 0 or less, print *error*. Otherwise keep doubling it until it is more than 1000. Print the final number and how many times you doubled it.
+--words error
+--tests
+3
+600
+1200
+-5
+--sol
+INPUT n
+IF n <= 0 THEN
+    OUTPUT "error"
+ELSE
+    times ← 0
+    WHILE n <= 1000 DO
+        n ← n * 2
+        times ← times + 1
+    ENDWHILE
+    OUTPUT n, times
+ENDIF
+--py
+n = int(input())
+if n <= 0:
+    print("error")
+else:
+    times = 0
+    while n <= 1000:
+        n *= 2
+        times += 1
+    print(n, times)
+--hint You do not know how many times, so use WHILE.
+--hint 1200 is already big: it is doubled 0 times.
+@ w14 | write | o | 3 | Pancakes for the bazaar
+One egg needs 80 grams of flour and 120 ml of milk. The user types how many eggs there are. At least 1 and at most 24 eggs may be used: print *again* and ask again while the number is wrong. Then print the flour in grams and the milk in ml.
+--words again
+--tests
+30, 0, 6
+24
+--sol
+INPUT eggs
+WHILE eggs < 1 OR eggs > 24 DO
+    OUTPUT "again"
+    INPUT eggs
+ENDWHILE
+flour ← eggs * 80
+milk ← eggs * 120
+OUTPUT flour, milk
+--py
+eggs = int(input())
+while eggs < 1 or eggs > 24:
+    print("again")
+    eggs = int(input())
+print(eggs * 80, eggs * 120)
+--hint First the validation loop, then the sums.
+@ w15 | write | o | 3 | Three tries
+The secret PIN is 4826. The user has three tries. Print *welcome* as soon as it is right. After three wrong tries print *blocked*.
+--words welcome, blocked
+--tests
+4826
+1, 4826
+1, 2, 3
+1, 2, 4826
+--sol
+tries ← 0
+REPEAT
+    INPUT pin
+    tries ← tries + 1
+UNTIL pin = 4826 OR tries = 3
+IF pin = 4826 THEN
+    OUTPUT "welcome"
+ELSE
+    OUTPUT "blocked"
+ENDIF
+--py
+tries = 0
+pin = 0
+while pin != 4826 and tries < 3:
+    pin = int(input())
+    tries += 1
+if pin == 4826:
+    print("welcome")
+else:
+    print("blocked")
+--hint The loop has two reasons to stop.
+--hint After the loop, use IF to find out which reason it was.
+@ w16 | write | as | 2 | Bicycle hire
+A bicycle costs N$ 20 to start and N$ 3 for each minute. After 30 minutes each extra minute costs N$ 2. The user types the minutes for each hire, and 0 at the end of the day. Print the cost of each hire, and at the end the total for the day.
+--tests
+10, 30, 45, 0
+0
+--sol
+total ← 0
+INPUT minutes
+WHILE minutes <> 0 DO
+    IF minutes <= 30 THEN
+        cost ← 20 + minutes * 3
+    ELSE
+        cost ← 20 + 30 * 3 + (minutes - 30) * 2
+    ENDIF
+    OUTPUT cost
+    total ← total + cost
+    INPUT minutes
+ENDWHILE
+OUTPUT total
+--py
+total = 0
+minutes = int(input())
+while minutes != 0:
+    if minutes <= 30:
+        cost = 20 + minutes * 3
+    else:
+        cost = 20 + 30 * 3 + (minutes - 30) * 2
+    print(cost)
+    total += cost
+    minutes = int(input())
+print(total)
+--hint For 45 minutes: 20 + 30 × 3 + 15 × 2.
+@ w17 | write | as | 2 | Find it in the array
+Store the numbers 14, 3, 27, 8 and 19 in an array. The user types a number. Print its position, counting from 1. If it is not there, print *missing*.
+--words missing
+--tests
+27
+14
+5
+19
+--sol
+DECLARE A : ARRAY[1:5] OF INTEGER
+A ← [14, 3, 27, 8, 19]
+INPUT target
+place ← 0
+FOR i ← 1 TO 5
+    IF A[i] = target THEN
+        place ← i
+    ENDIF
+NEXT i
+IF place = 0 THEN
+    OUTPUT "missing"
+ELSE
+    OUTPUT place
+ENDIF
+--py
+a = [14, 3, 27, 8, 19]
+target = int(input())
+place = 0
+for i in range(5):
+    if a[i] == target:
+        place = i + 1
+if place == 0:
+    print("missing")
+else:
+    print(place)
+--hint Let place ← 0 mean "not found yet".
+--hint In Python the first index is 0, so print i + 1.
+@ w18 | write | as | 3 | Everybody moves one seat
+Six players sit on seats 1 to 6. The user types their six numbers. Everybody moves one seat up, and the player on seat 6 goes to seat 1. Print the new order.
+--tests
+1, 2, 3, 4, 5, 6
+40, 10, 30, 20, 60, 50
+--sol
+DECLARE seat : ARRAY[1:6] OF INTEGER
+FOR i ← 1 TO 6
+    INPUT seat[i]
+NEXT i
+last ← seat[6]
+FOR i ← 6 TO 2 STEP -1
+    seat[i] ← seat[i - 1]
+NEXT i
+seat[1] ← last
+FOR i ← 1 TO 6
+    OUTPUT seat[i]
+NEXT i
+--py
+seat = [int(input()) for i in range(6)]
+last = seat[5]
+for i in range(5, 0, -1):
+    seat[i] = seat[i - 1]
+seat[0] = last
+for s in seat:
+    print(s)
+--hint Keep the player on seat 6 safe in a variable first.
+--hint Work from the back to the front, or you overwrite values that you still need.
+@ w19 | write | as | 3 | Sort five marks
+The user types five marks. Print them from high to low. Write the sort yourself.
+--tests
+55, 80, 12, 80, 67
+1, 2, 3, 4, 5
+--sol
+DECLARE M : ARRAY[1:5] OF INTEGER
+FOR i ← 1 TO 5
+    INPUT M[i]
+NEXT i
+REPEAT
+    swapped ← FALSE
+    FOR i ← 1 TO 4
+        IF M[i] < M[i + 1] THEN
+            temp ← M[i]
+            M[i] ← M[i + 1]
+            M[i + 1] ← temp
+            swapped ← TRUE
+        ENDIF
+    NEXT i
+UNTIL swapped = FALSE
+FOR i ← 1 TO 5
+    OUTPUT M[i]
+NEXT i
+--py
+m = [int(input()) for i in range(5)]
+swapped = True
+while swapped:
+    swapped = False
+    for i in range(4):
+        if m[i] < m[i + 1]:
+            m[i], m[i + 1] = m[i + 1], m[i]
+            swapped = True
+for x in m:
+    print(x)
+--hint Bubble sort with < in place of >.
+--hint The inner loop goes to 4, because it looks at i + 1.
+@ w20 | write | as | 3 | Largest of three, as a function
+Write a function that gets three numbers and returns the largest. The user types three numbers. Print the answer. Do not use max().
+--tests
+4, 9, 2
+9, 4, 2
+2, 4, 9
+7, 7, 1
+--sol
+FUNCTION Largest(a, b, c)
+    big ← a
+    IF b > big THEN
+        big ← b
+    ENDIF
+    IF c > big THEN
+        big ← c
+    ENDIF
+    RETURN big
+ENDFUNCTION
+
+INPUT x
+INPUT y
+INPUT z
+OUTPUT Largest(x, y, z)
+--py
+def largest(a, b, c):
+    big = a
+    if b > big:
+        big = b
+    if c > big:
+        big = c
+    return big
+
+x = int(input())
+y = int(input())
+z = int(input())
+print(largest(x, y, z))
+--hint Say "a is the largest so far", then let b and c try to beat it.
+@ w21 | write | as | 3 | Check a mobile number
+The user types a mobile number as text. Print *valid* if it has exactly 10 characters and begins with 08. Otherwise print *invalid*. The user has three tries and you stop at the first valid one.
+--words valid, invalid
+--tests
+0811234567
+811234567, 0851112223
+12, 34, 56
+--sol
+DECLARE number : STRING
+tries ← 0
+ok ← FALSE
+REPEAT
+    INPUT number
+    tries ← tries + 1
+    IF LENGTH(number) = 10 AND LEFT(number, 2) = "08" THEN
+        ok ← TRUE
+        OUTPUT "valid"
+    ELSE
+        OUTPUT "invalid"
+    ENDIF
+UNTIL ok = TRUE OR tries = 3
+--py
+tries = 0
+ok = False
+while not ok and tries < 3:
+    number = input()
+    tries += 1
+    if len(number) == 10 and number[:2] == "08":
+        ok = True
+        print("valid")
+    else:
+        print("invalid")
+--hint Use LENGTH(number) and LEFT(number, 2). In Python: len(number) and number[:2].
+@ f1 | fix | g8 | 1 | The total that forgets
+This should print the total of 3 numbers. It prints only the last one. Find the bug and fix it.
+--tests
+4, 5, 6
+10, 20, 30
+--start
+FOR i ← 1 TO 3
+    total ← 0
+    INPUT n
+    total ← total + n
+NEXT i
+OUTPUT total
+--sol
+total ← 0
+FOR i ← 1 TO 3
+    INPUT n
+    total ← total + n
+NEXT i
+OUTPUT total
+--hint How often does total become 0?
+@ f2 | fix | g8 | 1 | Old enough?
+People of 18 and older may vote. This program refuses somebody who is exactly 18. Fix it.
+--words may vote, too young
+--tests
+18
+17
+40
+--start
+INPUT age
+IF age > 18 THEN
+    OUTPUT "may vote"
+ELSE
+    OUTPUT "too young"
+ENDIF
+--sol
+INPUT age
+IF age >= 18 THEN
+    OUTPUT "may vote"
+ELSE
+    OUTPUT "too young"
+ENDIF
+--hint Look at the edge: what does 18 > 18 give?
+@ f3 | fix | g9 | 2 | The highest mark is always 100
+This algorithm must print the highest of four marks. There are two mistakes.
+--tests
+12, 19, 15, 8
+90, 40, 60, 75
+--start
+highest ← 100
+FOR test ← 1 TO 4
+    INPUT mark
+    IF mark > highest THEN
+        mark ← highest
+    ENDIF
+NEXT test
+OUTPUT highest
+--sol
+highest ← 0
+FOR test ← 1 TO 4
+    INPUT mark
+    IF mark > highest THEN
+        highest ← mark
+    ENDIF
+NEXT test
+OUTPUT highest
+--hint Can any mark be larger than the starting value?
+--hint Which name must receive the new value?
+@ f4 | fix | g9 | 2 | The loop that never ends
+This should count from 1 to 5. It never stops. Fix it.
+--tests
+-
+--start
+n ← 1
+WHILE n <= 5 DO
+    OUTPUT n
+ENDWHILE
+--sol
+n ← 1
+WHILE n <= 5 DO
+    OUTPUT n
+    n ← n + 1
+ENDWHILE
+--hint Which line should move n towards the end?
+@ f5 | fix | o | 2 | Nobody is allowed in
+The height for a ride must be from 120 to 200 cm. This program says *refused* to everybody. Fix the condition.
+--words allowed, refused
+--tests
+150
+119
+201
+120
+200
+--start
+INPUT height
+IF height < 120 AND height > 200 THEN
+    OUTPUT "allowed"
+ELSE
+    OUTPUT "refused"
+ENDIF
+--sol
+INPUT height
+IF height >= 120 AND height <= 200 THEN
+    OUTPUT "allowed"
+ELSE
+    OUTPUT "refused"
+ENDIF
+--hint Can one number be below 120 and above 200?
+@ f6 | fix | o | 2 | The average that crashes
+This prints the average of the numbers before a 0. It counts one number too many, and it crashes if the user types 0 at once. When there are no numbers, print *none*.
+--words none
+--tests
+4, 8, 0
+10, 0
+0
+--start
+total ← 0
+count ← 1
+INPUT n
+WHILE n <> 0 DO
+    total ← total + n
+    count ← count + 1
+    INPUT n
+ENDWHILE
+OUTPUT total / count
+--sol
+total ← 0
+count ← 0
+INPUT n
+WHILE n <> 0 DO
+    total ← total + n
+    count ← count + 1
+    INPUT n
+ENDWHILE
+IF count > 0 THEN
+    OUTPUT total / count
+ELSE
+    OUTPUT "none"
+ENDIF
+--hint What should a counter begin with?
+--hint After you fix the counter, 0 at once divides by zero.
+@ f7 | fix | as | 2 | How many A symbols?
+The array holds four marks. An A is 80 or more. It must print 3, but it does not. There are two mistakes.
+--tests
+-
+--start
+DECLARE marks : ARRAY[0:3] OF INTEGER
+marks ← [85, 80, 42, 91]
+amount ← 0
+FOR i ← 0 TO 2
+    IF marks[i] >= 80 THEN
+        amount ← 1 + 1
+    ENDIF
+NEXT i
+OUTPUT amount
+--sol
+DECLARE marks : ARRAY[0:3] OF INTEGER
+marks ← [85, 80, 42, 91]
+amount ← 0
+FOR i ← 0 TO 3
+    IF marks[i] >= 80 THEN
+        amount ← amount + 1
+    ENDIF
+NEXT i
+OUTPUT amount
+--hint Does the loop reach the last mark?
+--hint What does 1 + 1 give each time?
+@ f8 | fix | as | 3 | A sort that loses numbers
+The bubble sort must print 2, 4, 7 and 9. Instead some numbers appear twice and others are lost. Fix the swap.
+--tests
+-
+--start
+DECLARE A : ARRAY[0:3] OF INTEGER
+A ← [7, 2, 9, 4]
+sorted ← FALSE
+WHILE sorted = FALSE DO
+    sorted ← TRUE
+    FOR i ← 0 TO 2
+        IF A[i] > A[i + 1] THEN
+            A[i] ← A[i + 1]
+            A[i + 1] ← A[i]
+            sorted ← FALSE
+        ENDIF
+    NEXT i
+ENDWHILE
+OUTPUT A[0], A[1], A[2], A[3]
+--sol
+DECLARE A : ARRAY[0:3] OF INTEGER
+A ← [7, 2, 9, 4]
+sorted ← FALSE
+WHILE sorted = FALSE DO
+    sorted ← TRUE
+    FOR i ← 0 TO 2
+        IF A[i] > A[i + 1] THEN
+            temp ← A[i]
+            A[i] ← A[i + 1]
+            A[i + 1] ← temp
+            sorted ← FALSE
+        ENDIF
+    NEXT i
+ENDWHILE
+OUTPUT A[0], A[1], A[2], A[3]
+--hint After the first line of the swap, where is the old value of A[i]?
+@ y1 | py | py | 1 | Greeting
+Ask for a name and an age. Print the name and the age they will have in ten years.
+--words tuli, ben
+--tests
+Tuli, 15
+Ben, 13
+--py
+name = input("Name: ")
+age = int(input("Age: "))
+print(name, age + 10)
+--hint The age must be a number: int(input()).
+@ y2 | py | py | 1 | Vowels
+The user types a word. Print how many vowels (a, e, i, o, u) it has. Capital letters count too.
+--tests
+Oshakati
+rhythm
+AEIOU
+--py
+word = input().lower()
+count = 0
+for letter in word:
+    if letter in "aeiou":
+        count += 1
+print(count)
+--hint Change the word to small letters first with lower().
+--hint "if letter in 'aeiou'" tests all five at once.
+@ y3 | py | py | 2 | Longest name
+The user types names and ends with an empty line, or *stop*. Print the longest name.
+--words tuli, ndapewa, ben, hilma, immanuel
+--tests
+Tuli, Ndapewa, Ben, stop
+Hilma, Immanuel, stop
+--py
+longest = ""
+name = input()
+while name != "" and name != "stop":
+    if len(name) > len(longest):
+        longest = name
+    name = input()
+print(longest)
+--hint This is the "highest value" pattern, with len(name).
+@ y4 | py | py | 2 | Prime or not?
+A prime number has exactly two factors: 1 and itself. Write a function is_prime(n). The user types a number. Print *prime* or *not prime*.
+--words not prime, prime
+--tests
+7
+9
+1
+2
+97
+--py
+def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, n):
+        if n % d == 0:
+            return False
+    return True
+
+if is_prime(int(input())):
+    print("prime")
+else:
+    print("not prime")
+--hint If any number from 2 to n - 1 divides it exactly, it is not prime.
+--hint 1 is not a prime.
+@ y5 | py | py | 2 | Marks in a dictionary
+Use this dictionary: marks = {"Anna": 71, "Ben": 48, "Tuli": 90}. The user types a name. Print the mark, or *unknown* if the name is not there.
+--words unknown
+--tests
+Ben
+Tuli
+Zack
+--py
+marks = {"Anna": 71, "Ben": 48, "Tuli": 90}
+name = input()
+if name in marks:
+    print(marks[name])
+else:
+    print("unknown")
+--hint Test "name in marks" before you read marks[name].
+@ y6 | py | py | 3 | Secret code
+A Caesar cipher moves each letter three places on: a becomes d, z becomes c. The user types a word in small letters. Print the coded word.
+--words dqwv, cheud, hwrvkd
+--tests
+ants
+zebra
+etosha
+--py
+word = input()
+secret = ""
+for letter in word:
+    n = ord(letter) - ord("a")
+    secret += chr((n + 3) % 26 + ord("a"))
+print(secret)
+--hint ord(letter) - ord("a") gives 0 for a and 25 for z.
+--hint % 26 brings you back to the start of the alphabet.
+@ y7 | py | py | 3 | Denary to binary
+The user types a denary number from 0 to 255. Print it as an 8-bit binary number. Do not use bin(). Divide by 2 and collect the remainders.
+--words 00000101, 11111111, 00000000, 01001101
+--tests
+5
+255
+0
+77
+--py
+n = int(input())
+bits = ""
+for i in range(8):
+    bits = str(n % 2) + bits
+    n = n // 2
+print(bits)
+--hint n % 2 is the last bit. Put each new bit in FRONT of the others.
+@ y8 | py | py | 3 | A bank account
+Write a class Account with a balance of 0, a method deposit and a method withdraw. A withdrawal that is larger than the balance prints *refused* and changes nothing. The user types three numbers: a deposit, a withdrawal and another withdrawal. Print the balance at the end.
+--words refused
+--tests
+100, 30, 50
+100, 130, 50
+--py
+class Account:
+    def __init__(self):
+        self.balance = 0
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("refused")
+        else:
+            self.balance -= amount
+
+a = Account()
+a.deposit(int(input()))
+a.withdraw(int(input()))
+a.withdraw(int(input()))
+print(a.balance)
+--hint Begin with class Account: and def __init__(self): self.balance = 0

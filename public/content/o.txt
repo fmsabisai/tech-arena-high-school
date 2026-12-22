@@ -1,0 +1,1060 @@
+== Algorithms and programs (Theme 4.4 and 4.5)
+# o-1 | Totals, counts, averages, highest and lowest | 4.4 Algorithm design and problem solving
+Almost every algorithm question in Paper 1 is built from five small patterns. Learn them until your hand writes them by itself.
+
+| Pattern | Before the loop | In the loop | After the loop |
+| Total | total ← 0 | total ← total + x | OUTPUT total |
+| Count | count ← 0 | count ← count + 1 | OUTPUT count |
+| Average | total and count | both of the above | average ← total / count |
+| Highest | max ← a very low value | IF x > max THEN max ← x | OUTPUT max |
+| Lowest | min ← a very high value | IF x < min THEN min ← x | OUTPUT min |
+
+All five in one algorithm:
+
+:::run in=62,45,90,0 cols=mark,total,count,max,min
+total ← 0
+count ← 0
+max ← 0
+min ← 100
+INPUT mark
+WHILE mark <> 0 DO
+    total ← total + mark
+    count ← count + 1
+    IF mark > max THEN
+        max ← mark
+    ENDIF
+    IF mark < min THEN
+        min ← mark
+    ENDIF
+    INPUT mark
+ENDWHILE
+OUTPUT "Average: ", total / count
+OUTPUT "Highest: ", max
+OUTPUT "Lowest: ", min
+:::
+
+> Use two separate IFs for highest and lowest. If you join them with ELSE, the first mark never reaches the second test.
+? Why must min start at a high value such as 100?
+- So the loop ends
++ So that the first real mark is lower and replaces it
+- Because 100 is the best mark
+- To count to 100
+~ If min began at 0, no mark could be lower and the answer would be 0.
+? What happens in the example if the user types 0 at once?
+- It prints 0
++ It divides by zero, because count is still 0
+- It prints 100
+- It never ends
+~ This is a runtime error. Test IF count > 0 before you divide.
+?t in=40,75,0 cols=mark,max,min Trace for the inputs 40, 75 and 0.
+:::code
+max ← 0
+min ← 100
+INPUT mark
+WHILE mark <> 0 DO
+    IF mark > max THEN
+        max ← mark
+    ENDIF
+    IF mark < min THEN
+        min ← mark
+    ENDIF
+    INPUT mark
+ENDWHILE
+:::
+~ 40 changes both. 75 changes only max.
+? A program must print the total of the odd numbers from 0 to 50. Which loop fits best, and why?
++ FOR, because the number of repeats is known
+- REPEAT, because it runs at least once
+- WHILE, because the user types a value
+- None, because 50 is even
+~ Give the reason too. The reason is a mark on its own.
+# o-2 | Validation loops | 4.4 Algorithm design; 3.2 Organisation of data
+*Validation* means that the program checks whether the data is sensible before it uses it. In an algorithm we keep asking until the value is acceptable.
+
+:::run in=120,-4,67 cols=mark
+OUTPUT "Mark, 0 to 100:"
+INPUT mark
+WHILE mark < 0 OR mark > 100 DO
+    OUTPUT "Not allowed. Try again."
+    INPUT mark
+ENDWHILE
+OUTPUT "Saved: ", mark
+:::
+
+The condition of the WHILE describes the *wrong* values. Read it aloud: while the mark is wrong, ask again.
+
+The same with REPEAT describes the *right* values:
+
+:::run in=120,67 cols=mark
+REPEAT
+    OUTPUT "Mark, 0 to 100:"
+    INPUT mark
+UNTIL mark >= 0 AND mark <= 100
+OUTPUT "Saved: ", mark
+:::
+
+## Limited tries
+:::run in=1111,2468 cols=pin,tries
+tries ← 0
+REPEAT
+    INPUT pin
+    tries ← tries + 1
+UNTIL pin = 2468 OR tries = 3
+IF pin = 2468 THEN
+    OUTPUT "Welcome"
+ELSE
+    OUTPUT "Card blocked"
+ENDIF
+:::
+
+> A loop with two reasons to stop needs an IF after it, to find out which reason it was.
+? Which condition belongs in WHILE to refuse ages outside 18 to 60?
+- age > 18 AND age < 60
++ age < 18 OR age > 60
+- age >= 18 OR age <= 60
+- age < 18 AND age > 60
+~ The WHILE describes the wrong values. Joined with OR.
+? In the REPEAT version, why is AND correct?
++ Both parts must be true for the value to be right
+- REPEAT may only use AND
+- OR is slower
+- It makes the loop run once
+~ UNTIL describes the right values, so the value must satisfy both limits.
+?o in=5,9,9 The code is 7. The user types 5, 9 and 9. What is printed?
+:::code
+tries ← 0
+REPEAT
+    INPUT code
+    tries ← tries + 1
+UNTIL code = 7 OR tries = 3
+IF code = 7 THEN
+    OUTPUT "Open"
+ELSE
+    OUTPUT "Locked"
+ENDIF
+:::
+~ The loop stops because tries is 3, and code is not 7.
+? A password must have at least 8 characters. Which validation check is this?
+- Range check
+- Presence check
++ Length check
+- Format check
+~ It counts the characters.
+# o-3 | Finding and fixing errors | 4.4 and 4.5 Errors in algorithms and programs
+| Error | What it is | When you see it | Example |
+| Syntax | A rule of the language is broken | Before the program runs | IF without ENDIF |
+| Runtime | An impossible task | While it runs: it stops | Dividing by zero |
+| Logic | The steps are wrong | It runs, but the answer is wrong | total ← 0 inside the loop |
+
+Logic errors are the hardest, because the computer says nothing. Only a trace table or good test data shows them.
+
+## A typical exam question
+*This algorithm should print the highest of four test marks. Find the errors.*
+
+:::run in=12,19,15,8 cols=highest,test,mark
+highest ← 100
+FOR test ← 1 TO 4
+    INPUT mark
+    IF mark > highest THEN
+        mark ← highest
+    ENDIF
+NEXT test
+OUTPUT highest
+:::
+
+It prints 100. Step through it and look: nothing ever beats 100. And the line inside the IF is the wrong way round, so even a higher mark would be thrown away. The corrections are `highest ← 0` and `highest ← mark`.
+
+> When you answer, give the line and write the whole corrected line. "Change line 1" earns nothing.
+? The program runs, but the average is always 0. Which kind of error is it?
+- Syntax
+- Runtime
++ Logic
+- Spelling
+~ It runs to the end, so the steps are wrong.
+? 'total ← price * quantity' runs, but price holds the text "six". Which kind of error happens?
+- Syntax
++ Runtime
+- Logic
+- No error
+~ The line is written correctly, but the sum is impossible at that moment.
+? Which line corrects the highest-value pattern?
+- mark ← highest
++ highest ← mark
+- highest = mark = 0
+- highest > mark
+~ The value on the right goes into the name on the left.
+? Which tool best finds a logic error?
+- A spelling checker
+- A faster computer
++ A trace table with test data that fails
+- Restarting
+~ The trace shows the first wrong value.
+# o-4 | Loops in loops, and counting steps | 4.4 Algorithm design: nested loops, analysis
+A *nested loop* is a loop inside a loop. The inner loop runs completely each time the outer loop goes round once.
+
+:::run cols=row,seat,OUTPUT
+FOR row ← 1 TO 2
+    FOR seat ← 1 TO 3
+        OUTPUT row, seat
+    NEXT seat
+NEXT row
+:::
+
+2 rounds of the outer loop times 3 rounds of the inner loop gives 6 lines of output.
+
+## Analysing an algorithm
+Two algorithms can give the same answer, and one can still be better. Compare them like this:
+
+1. *Is it correct?* Test normal, extreme and abnormal data.
+2. *Does it always end?* Is there a line in the loop that moves towards the end condition?
+3. *How many steps does it take* when there is ten times more data?
+
+A single loop over 1 000 learners does about 1 000 steps. A nested loop that compares each learner with each other learner does about 1 000 000. In the Lab you can race two algorithms and see it happen.
+
+> An *infinite loop* never ends, because its condition can never change. Look for the line that changes the loop variable. If it is missing, the loop is infinite.
+? The outer loop runs 5 times and the inner loop 4 times. How often does the line inside both run?
+- 9
++ 20
+- 5
+- 4
+~ 5 times 4.
+?o How many stars does this print? The answer is the number printed at the end.
+:::code
+stars ← 0
+FOR a ← 1 TO 4
+    FOR b ← 1 TO a
+        stars ← stars + 1
+    NEXT b
+NEXT a
+OUTPUT stars
+:::
+~ 1 + 2 + 3 + 4 = 10. The inner loop grows with a.
+? n ← 1. WHILE n < 10 DO, OUTPUT n, ENDWHILE. What is wrong?
+- Nothing
+- It prints 10
++ n never changes, so the loop never ends
+- WHILE needs a counter called i
+~ Add n ← n + 1 inside the loop.
+?t cols=x,y,OUTPUT Trace this algorithm.
+:::code
+FOR x ← 1 TO 2
+    y ← x
+    WHILE y < 4 DO
+        y ← y + x
+    ENDWHILE
+    OUTPUT y
+NEXT x
+:::
+~ With x = 1, y goes 1, 2, 3, 4. With x = 2, y goes 2, 4.
+# o-5 | Test data and test plans | 4.4 and 6.2 Testing
+You cannot test everything, so choose data that is likely to find mistakes.
+
+| Kind | Meaning | For a rule "1 to 30 learners" |
+| Normal | Sensible data that must be accepted | 12 |
+| Extreme | The largest and smallest that must be accepted | 1 and 30 |
+| Abnormal | Data that must be refused | 0, 31, -5, "abc" |
+
+## A test plan
+| No. | Test data | Reason | Expected | Actual | Pass? |
+| 1 | 12 | Normal | Accepted | Accepted | Yes |
+| 2 | 30 | Extreme | Accepted | Refused | No |
+| 3 | 31 | Abnormal | Refused | Refused | Yes |
+
+Test 2 failed. The programmer probably wrote `< 30` in place of `<= 30`.
+
+> Write the expected result before you run the test. If you write it afterwards, you will believe whatever the screen shows.
+? A form accepts temperatures from 10 to 40. Which one is extreme data?
+- 25
++ 40
+- 41
+- "hot"
+~ Extreme data is at the edge but must still be accepted.
+? Which one is abnormal data for the same form?
+- 10
+- 39
++ -3
+- 40
+~ It must be refused.
+? A test plan needs which columns at least?
+- Name and date
++ Test data, expected result, actual result
+- Colour and size
+- Input only
+~ Comparing expected with actual is the point of testing.
+# o-6 | Programs, procedures and an IDE | 4.5 Translate algorithms into programs
+A program becomes hard to read when it grows. We divide it into *modules*. A module that does a job is a *procedure*. A module that gives back a value is a *function*.
+
+:::run in=80,3 cols=price,number,cost
+FUNCTION WithDiscount(amount)
+    IF amount > 200 THEN
+        RETURN amount * 0.9
+    ENDIF
+    RETURN amount
+ENDFUNCTION
+
+PROCEDURE Slip(total)
+    OUTPUT "To pay: N$", total
+ENDPROCEDURE
+
+INPUT price
+INPUT number
+cost ← WithDiscount(price * number)
+CALL Slip(cost)
+:::
+
+*Advantages of modules:* you write the code once and use it many times, several people can work at the same time, and each part can be tested alone.
+
+## Code that others can read
+- *Comments* explain why: `// members pay less`
+- *Meaningful names*: `ticketPrice`, not `tp`
+- *Indentation* shows what is inside a loop or an IF
+- *Constants* give a name to a fixed value, so that you change it in one place
+
+## The IDE
+An *Integrated Development Environment* is the program in which you write programs. It has an editor that colours the code, a translator, error messages, and a debugger with *breakpoints* (stop here), *stepping* (one line at a time) and a *watch* window (show this variable).
+
+> The Lab on this website has stepping and a watch table too.
+? What is the difference between a procedure and a function?
+- There is none
++ A function gives back a value
+- A procedure is faster
+- A function has no name
+~ RETURN sends the value back to the place where the function was called.
+? Which IDE tool stops the program at a chosen line?
++ Breakpoint
+- Editor
+- Compiler
+- Comment
+~ Then you can look at the values at that moment.
+?o in=150,2 The user types 150 and 2. What amount does the example above print? Trace this shorter version.
+:::code
+FUNCTION WithDiscount(amount)
+    IF amount > 200 THEN
+        RETURN amount * 0.9
+    ENDIF
+    RETURN amount
+ENDFUNCTION
+INPUT price
+INPUT number
+OUTPUT WithDiscount(price * number)
+:::
+~ 300 is more than 200, so 300 * 0.9 = 270.
+? Why use a constant for a VAT rate?
+- It makes the program faster
++ If the rate changes, you change it in one place only
+- Constants use no memory
+- The user can change it
+~ It also makes the code easier to read.
+== Data inside the computer (Themes 4.1 to 4.3)
+# o-7 | Binary, denary and hexadecimal | 4.1 Data representation
+Each place in a binary number is worth double the one to its right. For 8 bits: 128, 64, 32, 16, 8, 4, 2, 1.
+
+*Denary 77 to binary:* 77 = 64 + 8 + 4 + 1, so 0100 1101.
+
+*Hexadecimal* has sixteen digits: 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. One hexadecimal digit stands for exactly four bits.
+
+| Binary | 1101 | 0110 |
+| Value | 13 | 6 |
+| Hexadecimal | D | 6 |
+
+So 1101 0110 is D6. In denary: 13 × 16 + 6 = 214.
+
+## Why programmers use hexadecimal
+It is shorter than binary, people make fewer mistakes with it, and it changes to binary easily. You find it in *MAC addresses* (5C-F9-38-A1-0B-22), in *HTML colours* (#FFCC00 is red FF, green CC, blue 00), in memory addresses and in error codes.
+
+> The computer itself only uses binary. Hexadecimal is for people.
+?= Write 0110 1010 in denary.
+= 106
+~ 64 + 32 + 8 + 2 = 106.
+?= Write 1011 1111 in hexadecimal.
+= BF
+~ 1011 is 11, which is B. 1111 is 15, which is F.
+?= Write the hexadecimal number 2C in denary.
+= 44
+~ 2 × 16 + 12 = 44.
+? Why is hexadecimal used for MAC addresses?
+- Computers calculate in hexadecimal
++ It is shorter than binary and easier for people to read
+- It is a secret code
+- It uses less electricity
+~ The computer still stores binary.
+? What does #FF0000 show on a web page?
++ Pure red
+- Pure green
+- Black
+- White
+~ Red is at its highest value (FF), green and blue are 0.
+# o-8 | The fetch-decode-execute cycle | 4.1 Data representation: registers and the CPU
+The CPU repeats one small algorithm billions of times each second.
+
+1. *Fetch.* The address in the PC is copied to the MAR. The instruction at that address is copied from memory to the MDR and then to the IR. The PC goes up by one.
+2. *Decode.* The control unit works out what the instruction in the IR means.
+3. *Execute.* The instruction is carried out. Sums happen in the ALU, and the result goes to the ACC.
+
+A *register* is a very small and very fast store inside the CPU.
+
+| Register | Name | Holds |
+| PC | Program Counter | The address of the next instruction |
+| MAR | Memory Address Register | The address being used now |
+| MDR (MBR) | Memory Data Register | The data or instruction just read or about to be written |
+| IR | Instruction Register | The instruction being decoded |
+| ACC | Accumulator | The result of calculations |
+
+## Interrupts
+An *interrupt* is a signal that asks the CPU to stop for a moment and deal with something, such as a key press or a printer without paper. The CPU saves what it was doing, deals with the interrupt, and then carries on.
+
+> Remember it as a sentence: PC gives the address to MAR, memory gives the instruction to MDR, MDR gives it to IR.
+? Which register holds the address of the next instruction?
++ Program Counter
+- Accumulator
+- Instruction Register
+- Memory Data Register
+~ It goes up by one during each fetch.
+? What is in the accumulator?
+- The next address
++ The result of a calculation
+- The program
+- The interrupt
+~ The ALU puts its results there.
+? The printer runs out of paper. What does it send to the CPU?
+- A register
++ An interrupt
+- A bus
+- A cache
+~ The CPU then runs the instructions that deal with it.
+?= Which stage of the cycle comes between fetch and execute?
+= decode
+~ Fetch, decode, execute.
+# o-9 | Files, compression and transmission errors | 4.1 and 4.2 Data storage
+| File type | Used for | Compression |
+| MP3 | Sound | Lossy |
+| MP4 | Video with sound | Lossy |
+| JPEG | Photos | Lossy |
+| PNG | Pictures with sharp edges | Lossless |
+| MIDI | Notes and instruments, not recorded sound | Very small |
+| ZIP | Any files | Lossless |
+
+*Lossy* compression throws away detail that people hardly notice. The file is much smaller, but the original can never be made again. *Lossless* compression makes the file smaller without losing anything. Use it for text and programs, because one wrong character can ruin them.
+
+## Did the data arrive correctly?
+- *Parity check*: an extra bit makes the number of 1s even (or odd). It misses errors where two bits have changed.
+- *Checksum*: the sender does a calculation on a block of data and sends the answer too. The receiver does the same calculation. If the answers differ, there was an error.
+- *Check digit*: an extra digit at the end of a code such as an ISBN or a barcode. It finds typing mistakes.
+- *ARQ (Automatic Repeat Request)*: the receiver sends "received" or "send again". If the sender hears nothing in time, it sends again (*timeout*).
+
+## Buffers, spooling and cache
+A *buffer* is memory that holds data for a while, because one device is faster than the other. *Spooling* puts print jobs in a queue on the disk so that you can go on working. *Cache* is very fast memory that keeps what the CPU uses often.
+
+> A check digit finds mistakes made by people who type. A checksum finds mistakes made on the wire.
+? Which compression must you use for a program file?
+- Lossy
++ Lossless
+- Either
+- None may be used
+~ Every character must come back exactly.
+? What does ARQ use to know that data was lost?
+- A barcode
++ Acknowledgements and a timeout
+- A second computer
+- A password
+~ No acknowledgement within the time limit means: send again.
+? Many people print at the same time. What keeps the jobs in order on the disk?
+- Parity
+- Cache
++ Spooling
+- Compression
+~ Each job waits in a queue.
+? Which check does the last digit of an ISBN do?
+- Parity
+- Checksum
++ Check digit
+- Range check
+~ It is worked out from the other digits.
+# o-10 | Logic gates and truth tables | 4.3 Logic gates and circuits
+A *logic gate* takes 0s and 1s in and gives one 0 or 1 out.
+
+| A | B | A AND B | A OR B | A NAND B | A NOR B | A XOR B |
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+
+- *AND*: 1 only if both are 1.
+- *OR*: 1 if at least one is 1.
+- *NOT*: turns the value round.
+- *NAND* and *NOR*: AND and OR turned round.
+- *XOR*: 1 if the two are different.
+
+## From words to a circuit
+*A light W comes on if the switch A is on and it is not day (B is 0).* Underline the logic words: W = A AND NOT B.
+
+:::gate A AND NOT B
+
+Fill in the truth table one gate at a time, with a column for each gate. Do not try to do it in your head.
+
+> Write the rows as counting in binary: 00, 01, 10, 11. Then you never forget one.
+? When is the output of a NOR gate 1?
++ Only when both inputs are 0
+- When both inputs are 1
+- When the inputs differ
+- Always
+~ NOR is OR turned round.
+? Which gate gives 1 when its two inputs are different?
+- AND
+- NAND
++ XOR
+- NOR
+~ XOR means exclusive or: one or the other, but not both.
+?= X = NOT A OR (A AND NOT B). What is X when A = 1 and B = 1?
+= 0
+~ NOT A is 0. A AND NOT B is 0. 0 OR 0 = 0.
+? A door opens (X = 1) if the card is valid (C) and the button is pressed (B) or the fire alarm is on (F). Which expression is right?
+- C OR B OR F
++ (C AND B) OR F
+- C AND (B OR F)
+- C AND B AND F
+~ In a fire the door must open without a card.
+== Building a system (Themes 1 and 6)
+# o-11 | From problem to plan: systems analysis | 1.1 System analysis
+Large projects follow fixed stages, the *system life cycle*: analysis, design, development and testing, implementation, documentation, evaluation and maintenance.
+
+## Finding the facts
+| Method | Good | Bad |
+| Interview | You can ask more questions | Takes much time |
+| Questionnaire | Many people, quickly and cheaply | Few return it, and answers may be careless |
+| Observation | You see what truly happens | People behave differently when they are watched |
+| Looking at documents | Shows the data that is really used | Papers may be old |
+
+## Can it be done?
+A *feasibility study* asks, before any money is spent: is it possible with our technology, can we afford it, will people be able to use it, is it legal, and can it be ready in time?
+
+The analyst draws *data flow diagrams* and *system flowcharts*, writes down the *user requirements* and proposes solutions.
+
+> An analyst who listens well saves more money than a programmer who types fast.
+? 2 000 customers must give their opinion. Which method fits best?
+- Interview
++ Questionnaire
+- Observation
+- Reading documents
+~ Many people can answer at the same time.
+? What is the purpose of a feasibility study?
+- To write the program
++ To decide whether the project can and should be done
+- To train the users
+- To test the program
+~ It happens before the money is spent.
+? What is a disadvantage of observation?
+- It is always expensive
++ People may work differently when they are watched
+- It gives no facts
+- It needs the Internet
+~ So the analyst may get a false picture.
+# o-12 | Design, test, change over, look after | 1.2 System specification and design
+## Design
+Decide on the input forms and their validation, the files or tables, the processing (flowcharts or pseudocode), the output reports, and the screens. A good screen is clear, uses few colours, has help, and gives useful error messages.
+
+## Implementation: changing to the new system
+| Method | How | Good | Bad |
+| Direct | Stop the old, start the new | Quick and cheap | If it fails, you have nothing |
+| Parallel | Both together for a time | Safe | Twice the work |
+| Pilot | First in one branch | Trouble stays small | Takes longer |
+| Phased | One part after the other | Each part is learned well | Only for systems that can be divided |
+
+## Documentation
+*User documentation*: how to install, start, save and print, what the error messages mean, a tutorial and FAQs. *Technical documentation*: for programmers, with program code, flowcharts, file structures, variables, test results and hardware needs.
+
+## Afterwards
+*Evaluation* compares the system with the user requirements. *Maintenance* corrects mistakes, adapts to changes (such as a new law), and improves it.
+
+> Ask who will read the document. If the answer is a programmer, it is technical.
+? A hospital cannot risk being without a system for one minute. Which method is best?
+- Direct
++ Parallel
+- None
+- Guessing
+~ The old system is still there if the new one fails.
+? Which one belongs in user documentation?
+- List of variables
+- Program code
++ How to print a report
+- File structure
+~ Users need to know how to work with the system.
+? A shop with 12 branches tries the new system in one branch first. What is it called?
+- Phased
++ Pilot
+- Direct
+- Parallel
+~ Pilot is one place. Phased is one part of the system.
+? VAT changes, and the program must be adapted. Which stage is this?
+- Analysis
+- Design
+- Testing
++ Maintenance
+~ Work after the system is in use is maintenance.
+# o-13 | Your coursework project | 6 Coursework (Paper 2)
+Coursework is Paper 2. It is worth 50 marks and 30% of your final grade, and you work on it over two years. It rewards order more than genius: a simple system with complete documents beats a clever program without them.
+
+| Part | What the examiner wants to see |
+| Analysis | The problem, how it is done now, facts you gathered, objectives you can measure |
+| Alternatives | Other possible solutions, and why you chose yours |
+| Design | Plan of action (Gantt chart), modules, algorithms, screens, tables, test strategy |
+| Implementation | Screenshots with explanations, program code with comments |
+| Testing | Normal, extreme and abnormal data, with proof, and corrections |
+| Documentation | A technical guide and a user guide |
+| Evaluation | Each objective: reached or not, honest limits, improvements |
+
+## Objectives you can measure
+Weak: "The system must be fast." Strong: "The clerk must find a learner's record in less than five seconds."
+
+## Discipline for a two-year project
+- Reserve one fixed hour each week. Protect it as you protect a sports practice.
+- Keep a diary: date, what I did, what I do next.
+- Keep three copies: school, home, and online or with a friend.
+- Ask your teacher to look at one part at a time, not at everything on the last day.
+
+> The work must be your own. Your teacher signs for it. Learn from examples, but write your own.
+? Which objective is measurable?
+- The system must be nice
+- The system must be quick
++ A slip must be printed within three seconds of payment
+- Users must like it
+~ You can test it with a stopwatch.
+? Which kind of chart shows tasks against time?
+- Pie chart
++ Gantt chart
+- Truth table
+- Flowchart
+~ Bars show when each task begins and ends.
+? What should an evaluation contain?
+- Only good things
++ For each objective, whether it was reached, with honest limits
+- A list of friends who helped
+- The program code
+~ Honest evaluation earns marks.
+== Applications and people (Theme 2)
+# o-14 | The Internet, cloud and online trade | 2.1.1 to 2.1.3 Applications
+| Network | Who can use it |
+| Internet | Everybody |
+| Intranet | Only people inside one organisation |
+| Extranet | An intranet that also lets in chosen outsiders, such as suppliers |
+
+## Cloud computing
+In the *cloud*, programs and files are on servers of another company, and you reach them through the Internet.
+
+- Good: reach your files anywhere, share easily, the provider makes backups, you pay for what you use.
+- Bad: no Internet means no files, monthly cost, you must trust the provider with private data.
+
+Three levels: *SaaS* gives you ready programs (web mail), *PaaS* a place to build programs, *IaaS* virtual computers and storage.
+
+## Buying and paying online
+*E-commerce* is buying and selling online. Customers get more choice and can buy at any time. They cannot touch the goods and must watch for fraud. Look for *https* and a padlock, use a one-time PIN, and never send card details by email.
+
+## Meeting online
+*Video conferencing* needs a camera, microphone, speakers, a screen and a good connection. It saves travel between, say, Katima Mulilo and Windhoek. But people miss body language, and a weak connection spoils the meeting.
+
+*Computer-aided design* (CAD), *simulation* and *virtual reality* let engineers and pilots try things without danger or cost.
+
+> Examiners ask for "advantages to the customer" or "to the company". Read for whom, or you lose the marks.
+? Suppliers may see part of a company's private network. What is this called?
+- Internet
+- Intranet
++ Extranet
+- Ethernet
+~ Chosen people from outside are let in.
+? Which is a disadvantage of cloud storage?
+- You can share files
++ You cannot reach your files without the Internet
+- Backups are made for you
+- You can use any computer
+~ In places with weak connections this matters much.
+? Web mail is an example of which cloud service?
++ SaaS
+- PaaS
+- IaaS
+- LAN
+~ Software as a Service: you use a ready program.
+? Why do airlines train pilots with simulators?
+- It is more dangerous
++ Mistakes cost no lives, and rare emergencies can be practised
+- Pilots like games
+- No instructors are needed
+~ Safety and cost are the usual reasons.
+# o-15 | Sensors, control, robots and expert systems | 2.1.4 to 2.1.6 Monitoring, control, automation
+## Monitoring is watching. Control is acting.
+A hospital monitor watches a patient's heartbeat and sounds an alarm: *monitoring*. A swimming pool heater switches itself on and off: *control*.
+
+Almost every control question has the same answer structure:
+
+1. The *sensor* measures all the time and sends the values.
+2. An *ADC* (analogue to digital converter) changes them to digital, because the microprocessor only understands digital data.
+3. The *microprocessor* compares the value with the stored value.
+4. If the value is too low (or too high), it sends a signal to an *actuator*, such as a heater, motor or valve.
+5. This goes on *without stopping* until the system is switched off.
+
+:::run in=25,28,27,99 cols=temp,heater
+stored ← 27
+heater ← "off"
+INPUT temp
+WHILE temp <> 99 DO
+    IF temp < stored THEN
+        heater ← "on"
+    ELSE
+        heater ← "off"
+    ENDIF
+    OUTPUT "Heater is ", heater
+    INPUT temp
+ENDWHILE
+:::
+
+## Expert systems
+An *expert system* gives advice like a human expert, for example about an illness or a fault in a car. Its parts: *knowledge base* (facts), *rule base* (IF ... THEN rules), *inference engine* (applies the rules to the facts) and *user interface* (asks questions and shows the advice and the reasons).
+
+*Robots* work without rest, in dangerous places, always the same. They cost much to buy, and they cannot handle surprises well. *Drones*, *GPS*, *RFID* and *CCTV* belong to this theme too.
+
+> Answer in steps, use the word "compares", and say that it repeats. Each of these is usually a mark.
+? Which part changes an analogue temperature to digital?
+- Actuator
++ ADC
+- Sensor
+- Inference engine
+~ Analogue to Digital Converter.
+? Which part of an expert system applies the rules to the facts?
+- Knowledge base
+- User interface
++ Inference engine
+- Rule base
+~ It does the reasoning.
+? A system measures the noise at an airport and stores the values. What is it?
++ Monitoring
+- Control
+- Both, always
+- Neither
+~ It does not change anything, so it is not control.
+? Which sensor would you use for a security light that comes on when somebody walks past at night?
+- Light sensor only
+- Moisture sensor
++ Infra-red (motion) sensor and light sensor
+- pH sensor
+~ One sees movement. The other checks that it is dark.
+# o-16 | Crime, protection and right behaviour | 2.2 Impacts of the use of computers
+| Danger | What happens | Protection |
+| Hacking | Entering a system without permission | Strong passwords, firewall, updates |
+| Phishing | A false message leads you to a false site | Do not click links; check the address |
+| Spoofing | Pretending to be another person or computer | Digital signatures, checking the sender |
+| Identity theft | Using your details as if they are you | Share little; shred papers |
+| Ransomware | Files locked until you pay | Backups kept apart from the computer |
+| Spam | Unwanted mass messages | Filters; do not reply |
+
+*Authentication* proves who you are: something you *know* (password, PIN), something you *have* (security token, phone with a one-time PIN) or something you *are* (fingerprint). Two of these together are much safer than one.
+
+*Encryption* turns data into a code that only the right key can open. It does not stop theft, but the thief cannot read the data.
+
+## Backups
+Backups must be regular, kept in another place, and tested. Backup protects against loss. It does not protect against somebody reading your data.
+
+## Ethics
+Ethics is about what is right, not only what the law says. Plagiarism, cyberbullying, cyber stalking, hate speech and sending private pictures harm real people. Making or sharing such pictures of somebody under 18 is also a crime.
+
+> Name the threat, say how it works, and then the protection that fits. Do not answer "anti-virus" to everything.
+? What does encryption do?
+- It stops data from being stolen
++ It makes stolen data unreadable without the key
+- It deletes viruses
+- It makes backups
+~ This is one of the most common mistakes in the paper.
+? A bank sends a one-time PIN to your phone. Which kind of proof is the phone?
+- Something you know
++ Something you have
+- Something you are
+- Something you buy
+~ Together with your password this is two-step verification.
+? Ransomware locks the files of a clinic. What helps most?
+- A new screen
++ A recent backup kept apart from the network
+- Paying at once
+- A faster processor
+~ Then the files can be restored.
+? A caller says they are from your Internet company and asks for your password. What is this?
+- Encryption
+- Authentication
++ An attempt at fraud (social engineering)
+- A backup
+~ No honest company asks for your password.
+== Spreadsheets and databases (Theme 3)
+# o-17 | Spreadsheets for the exam | 3.1.2 Spreadsheets
+| Function | Example | Gives |
+| SUM, AVERAGE, MAX, MIN, COUNT | =AVERAGE(C2:C20) | One value from a range |
+| IF | =IF(C2>=50,"Pass","Fail") | One of two answers |
+| nested IF | =IF(C2>=80,"A",IF(C2>=70,"B","C")) | One of several answers |
+| VLOOKUP | =VLOOKUP(A2,$F$2:$G$6,2,FALSE) | A value found in a table |
+| HLOOKUP | as VLOOKUP, but searches the top row | A value found in a table |
+| ROUND | =ROUND(D2,2) | Two decimal places |
+| CONCATENATE | =CONCATENATE(A2," ",B2) | Texts joined together |
+| TODAY, YEAR | =YEAR(TODAY())-YEAR(B2) | The present year minus a year |
+
+## VLOOKUP in four parts
+=VLOOKUP( *what* do I look for, *where* is the table, *which column* holds the answer, FALSE for an exact match )
+
+The value that you look for must be in the first column of the table. Put dollar signs on the table so that it does not move when you copy the formula.
+
+## Other words
+*Freeze panes* keeps headings in view. *Sort* changes the order. *Filter* hides rows that do not match. *Conditional formatting* changes the look when a rule is true. *What-if analysis* changes one value to see what happens to the answers.
+
+> Write brackets, commas and quotes exactly. =IF(C2>=50,Pass,Fail) is wrong because the texts have no quotes.
+? =VLOOKUP(A2,$F$2:$G$6,2,FALSE). What does the 2 mean?
+- Row 2
++ Take the answer from the second column of the table
+- Search twice
+- Two decimal places
+~ The columns of the table are counted from 1.
+?= Write a formula that shows "Order" if D5 is less than 10, and "OK" if not.
+= =IF(D5<10,"Order","OK")|IF(D5<10,"Order","OK")
+~ Condition, then the true answer, then the false answer.
+? The formula =C2*$B$1 is copied one row down. What happens to $B$1?
++ It stays $B$1
+- It becomes $B$2
+- It becomes $C$1
+- It gives an error
+~ Dollar signs make it absolute.
+? What does freezing panes do?
+- Stops all changes
++ Keeps rows or columns in view while you scroll
+- Protects the file
+- Sorts the data
+~ Useful for headings.
+# o-18 | Databases | 3.1.3 Database
+A *database* is an organised collection of data. A *table* is about one kind of thing. A *record* (row) is one of them. A *field* (column) is one fact about it.
+
+A *primary key* is a field whose value is different for each record, such as a learner number. A *foreign key* is a field that holds the primary key of another table, and so joins them.
+
+| LearnerNo (primary key) | Name | ClassCode (foreign key) |
+| 1041 | Amutenya | 11A |
+| 1042 | Beukes | 11B |
+
+## Flat file or relational?
+A *flat file* keeps everything in one table, so the same facts are typed again and again. In a *relational database* each fact is stored once, in its own table, and the tables are joined. This means less typing, fewer mistakes and less space.
+
+## Questions to the database
+A *query* finds records with *criteria*, such as `Town = "Gobabis" AND Age > 16`. A *select query* shows them. An *action query* changes or deletes them. A *parameter query* asks you for the value first. *Forms* are for entering data, *reports* are for printing it.
+
+| Data type | Example |
+| Text | "Oshakati" |
+| Number, Currency | 18, N$ 250.00 |
+| Date/Time | 12/03/2009 |
+| Boolean (Yes/No) | Yes |
+| AutoNumber | The computer gives the next number |
+
+> Phone numbers are text. They can begin with 0, and nobody adds them up.
+? Which field makes the best primary key?
+- Surname
+- Date of birth
++ Learner number
+- Town
+~ Two learners can share a name or a birthday, but never a number.
+? What is a foreign key?
+- A key in another language
++ A field that holds the primary key of another table
+- The second field
+- A password
+~ It makes the link between two tables.
+? Which criterion finds learners from Rundu older than 15?
+- Town = "Rundu" OR Age > 15
++ Town = "Rundu" AND Age > 15
+- Town = "Rundu", Age = 15
+- Town > 15
+~ Both parts must be true.
+? Why does a relational database have fewer mistakes than a flat file?
+- It is bigger
++ Each fact is stored once, so it is changed in one place
+- It has no keys
+- It is printed
+~ Storing the same fact many times is called data redundancy.
+# o-19 | Getting data in, and getting it right | 3.1.4 Data logging and 3.2 Organisation of data
+| Method | Reads | Example |
+| OMR | Marks on a form | Multiple-choice answer sheets |
+| OCR | Printed letters | Turning a page into text |
+| Barcode, QR code | Lines or squares | Shop tills, tickets |
+| RFID, NFC | A chip, without touching | Tap-to-pay cards |
+| Sensors | Physical values | Weather stations |
+
+*Data logging* means that sensors collect values by themselves at fixed times, day and night, and store them. No person is needed, and dangerous or far places are no problem.
+
+## Validation: is it sensible?
+| Check | Tests | Example |
+| Range | Between two limits | Mark 0 to 100 |
+| Presence | Not empty | Surname |
+| Length | Number of characters | ID number has 11 |
+| Type | Right kind of data | No letters in an age |
+| Format | Right pattern | DD/MM/YYYY |
+| Check digit | Sum with the other digits | Barcode |
+
+## Verification: is it copied correctly?
+*Double entry*: type it twice and compare. *Visual check*: compare the screen with the paper.
+
+> Validation cannot tell whether data is true. If you are 16 and type 17, every validation check says yes.
+? A learner types 61 in place of 16 for an age. The rule is 10 to 20. Which check finds it?
+- Presence
++ Range
+- Length
+- Format
+~ 61 is outside the limits.
+? A new password must be typed twice. What is this?
+- Validation
++ Verification
+- Encryption
+- Data logging
+~ Double entry checks that it was typed as you meant it.
+? Which method marks thousands of multiple-choice sheets quickly?
+- OCR
++ OMR
+- RFID
+- QR
+~ Optical Mark Recognition sees where the marks are.
+? Why is data logging good for a weather station in the Namib?
+- It needs a person all day
++ It collects data day and night without a person there
+- It changes the weather
+- It needs no power
+~ It also measures at exact times.
+== Machines and networks (Theme 5)
+# o-20 | Devices and storage | 5.1 to 5.3 Hardware
+| Input | Output | Both |
+| Keyboard, mouse, microphone, scanner, camera, sensor | Monitor, printer, speaker, projector, actuator | Touch screen, interactive whiteboard |
+
+| Printer | Good | Not so good |
+| Laser | Fast, sharp text, cheap per page | Dear to buy, uses toner |
+| Inkjet | Good photos, cheap to buy | Slow, dear ink |
+| Dot matrix | Makes carbon copies, works in dust | Noisy, poor quality |
+| 3D | Makes real objects, layer by layer | Slow |
+
+## Storage
+*Primary storage* (RAM, ROM) is reached directly by the CPU. *Secondary storage* (HDD, SSD) keeps data without power. *Off-line storage* (flash drive, DVD) can be taken away from the computer.
+
+| Kind | How | Example |
+| Magnetic | Magnetised spots on a turning disk | Hard disk |
+| Optical | A laser reads pits on a disc | DVD, Blu-ray |
+| Solid state | Electronic switches, no moving parts | SSD, flash drive |
+
+An SSD is faster, lighter, silent and survives a fall better than a hard disk. A hard disk is cheaper for the same size.
+
+## Mobile technology
+GPRS (G) and EDGE (E) are slow. 3G and HSPA (H, H+) are quicker. 4G and 5G are fastest. A *SIM card* identifies you to the network, a *PIN* protects it, and a *PUK* opens it after too many wrong PINs.
+
+> When you must choose a device, always join it to the situation: "a dot matrix printer, *because* the workshop needs carbon copies".
+? Why do laptops use an SSD?
+- It is cheaper
++ It has no moving parts, so it is faster and survives knocks
+- It holds no data without power
+- It uses a laser
+~ It also uses less power, so the battery lasts longer.
+? A workshop needs two copies of each slip at the same time. Which printer?
+- Laser
+- Inkjet
++ Dot matrix
+- 3D
+~ Its pins hit the paper hard enough for carbon copies.
+? Which one is off-line storage?
+- RAM
+- Internal hard disk
++ A flash drive in your pocket
+- ROM
+~ It can be taken out and kept somewhere else.
+? What opens a SIM card after too many wrong PINs?
+- OTP
++ PUK
+- GPS
+- NFC
+~ Personal Unblocking Key.
+# o-21 | Operating systems and utilities | 5.5 Systems and system software
+The operating system manages memory, processor time, files, devices, errors, users and security. It also gives the *user interface*: command line, menu-driven or GUI.
+
+| Type | Meaning | Example |
+| Single-user, multitasking | One person, several programs | Your laptop |
+| Multi-user | Many people at the same time | A server |
+| Batch processing | Jobs collected and done together without people | Printing all electricity accounts at night |
+| Real-time | Answers at once | Flight control, ATM |
+
+## Words from the exam
+- *Interrupt*: a device calls the CPU when it needs it.
+- *Polling*: the CPU asks each device in turn whether it needs something. It wastes time.
+- *Handshaking*: two devices agree that both are ready before data is sent.
+- *Buffer*: memory that holds data while a slow device catches up.
+
+## Utilities
+| Utility | What it does |
+| Anti-virus | Finds and removes harmful programs |
+| Defragmenter | Puts the pieces of files on a hard disk next to each other, so that it reads faster |
+| Formatting | Prepares a disk for use; everything on it is lost |
+| Compression | Makes files smaller |
+| Backup | Makes copies |
+
+> Do not defragment an SSD. It has no moving head, so it gains nothing and wears out sooner.
+? Electricity accounts for a whole town are printed at night. Which kind of processing is it?
+- Real-time
++ Batch
+- Interactive
+- Polling
+~ The jobs wait and are done together.
+? What is the difference between an interrupt and polling?
++ With an interrupt the device calls; with polling the CPU keeps asking
+- There is none
+- Polling is faster
+- Interrupts need the Internet
+~ Interrupts save processor time.
+? What does a defragmenter do?
+- Deletes old files
++ Puts parts of files together on a hard disk
+- Finds viruses
+- Makes backups
+~ The disk head then moves less.
+? An ATM must answer at once. Which processing?
+- Batch
++ Real-time
+- Off-line
+- None
+~ The balance must be right before the money comes out.
+# o-22 | Networks in detail | 5.6 Networking
+| | Client-server | Peer-to-peer |
+| Centre | One strong server | None, all are equal |
+| Security, backups | In one place | Each user alone |
+| Cost | Dear, needs an expert | Cheap, simple |
+| Best for | Schools, companies | A home or small office |
+
+## Devices
+*Switch*: sends data to the right computer in the LAN. *Router*: joins networks and finds the way with IP addresses. *WAP* (wireless access point): lets wireless devices join. *NIC*: the network card, with a fixed MAC address. *Modem*: changes digital to analogue signals and back. *Satellite*: brings a connection where there are no cables.
+
+## Rules for talking: protocols
+A *protocol* is a set of rules for sending data. *TCP/IP* is used on the Internet. TCP cuts the data into packets, and checks that they arrive. IP gives each packet its address.
+
+| | Bluetooth | Wi-Fi | NFC |
+| Distance | About 10 m | About 50 m indoors | A few centimetres |
+| Used for | Headphones, small files | Internet in a building | Tap to pay |
+
+## MAC and IP addresses
+The *MAC address* is given to the device by the factory. The *IP address* is given by the network and can change when you move.
+
+> Compare the two sides in one sentence: "Client-server has central backup, *whereas* in peer-to-peer each user makes their own".
+? A school with 60 computers needs central backup and user accounts. Which network?
++ Client-server
+- Peer-to-peer
+- None
+- Bluetooth
+~ Central control is the main advantage.
+? Which part of TCP/IP checks that all packets arrive?
++ TCP
+- IP
+- MAC
+- NFC
+~ IP takes care of the addresses.
+? Which address is given by the factory?
+- IP address
++ MAC address
+- Email address
+- URL
+~ It is stored on the network card.
+? Why does tap-to-pay use NFC and not Wi-Fi?
+- NFC is faster
++ NFC works only over a few centimetres, so it is safer
+- Wi-Fi costs more
+- NFC needs a password
+~ Nobody can pay by accident from across the shop.

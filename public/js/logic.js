@@ -1,0 +1,25 @@
+/* Logic gates: reads an expression, makes the truth table and draws the circuit. Accepts words and the signs + . ' */
+const OPS = { AND: (a, b) => a & b, OR: (a, b) => a | b, XOR: (a, b) => a ^ b, NAND: (a, b) => 1 - (a & b), NOR: (a, b) => 1 - (a | b), XNOR: (a, b) => 1 - (a ^ b) };
+export function parse(s) {
+  const T = (s.toUpperCase().replace(/^\s*[A-Z]\s*=(?!=)/, '').match(/[A-Z]+|[()+.•·∙*⊕'’¬!]/g) || []).map(t => ({ '+': 'OR', '.': 'AND', '•': 'AND', '·': 'AND', '∙': 'AND', '*': 'AND', '⊕': 'XOR', '¬': 'NOT', '!': 'NOT', '’': "'" })[t] || t); let p = 0;
+  const post = n => { while (T[p] === "'") { p++; n = { op: 'NOT', a: n }; } return n; };
+  const un = () => { const t = T[p++]; if (t === undefined) throw Error('The expression stops too early.'); if (t === 'NOT') return { op: 'NOT', a: un() }; if (t === '(') { const e = or(); if (T[p++] !== ')') throw Error('A bracket is not closed.'); return post(e); } if (t === ')' || t === "'" || OPS[t]) throw Error(`${t} is in the wrong place.`); if (t.length > 1) throw Error(`${t} is not a gate. Use one letter for each input.`); return post({ v: t }); };
+  const lvl = (ops, next) => () => { let a = next(); while (ops.includes(T[p])) a = { op: T[p++], a, b: next() }; return a; };
+  const and = lvl(['AND', 'NAND'], un), xor = lvl(['XOR', 'XNOR'], and), or = lvl(['OR', 'NOR'], xor), e = or(); if (p < T.length) throw Error(`${T[p]} is in the wrong place.`); return e;
+}
+export const vars = e => [...new Set((function f(n) { return n.v ? [n.v] : [...f(n.a), ...(n.b ? f(n.b) : [])]; })(e))].sort();
+export const evaluate = (e, m) => e.v ? m[e.v] : e.op === 'NOT' ? 1 - evaluate(e.a, m) : OPS[e.op](evaluate(e.a, m), evaluate(e.b, m));
+export const text = (e, top = true) => e.v ? e.v : e.op === 'NOT' ? 'NOT ' + text(e.a, false) : top ? `${text(e.a, false)} ${e.op} ${text(e.b, false)}` : `(${text(e.a, false)} ${e.op} ${text(e.b, false)})`;
+export const gates = e => e.v ? 0 : 1 + gates(e.a) + (e.b ? gates(e.b) : 0);
+export function table(e, vs = vars(e)) { const steps = [], seen = new Set(); (function f(n) { if (n.v) return; f(n.a); n.b && f(n.b); const t = text(n); if (!seen.has(t)) { seen.add(t); steps.push([t, n]); } })(e); return { vars: vs, cols: steps.map(s => s[0]), rows: Array.from({ length: 2 ** vs.length }, (_, i) => { const m = Object.fromEntries(vs.map((v, k) => [v, i >> (vs.length - 1 - k) & 1])); return { in: vs.map(v => m[v]), work: steps.map(s => evaluate(s[1], m)), out: evaluate(e, m) }; }) }; }
+export const same = (a, b) => { const vs = [...new Set([...vars(a), ...vars(b)])]; for (let i = 0; i < 2 ** vs.length; i++) { const m = Object.fromEntries(vs.map((v, k) => [v, i >> k & 1])); if (evaluate(a, m) !== evaluate(b, m)) return false; } return true; };
+const G = 46; /* gate size */
+export function gate(op, x, y) { const h = G / 2, b = /^(NAND|NOR|XNOR|NOT)$/.test(op), dot = r => b ? `<circle cx="${r + 5}" cy="${y}" r="5"/>` : ''; const body = op === 'NOT' ? `<path d="M${x} ${y - 16}L${x + 32} ${y}L${x} ${y + 16}Z"/>${dot(x + 32)}` : /AND/.test(op) ? `<path d="M${x} ${y - h}H${x + 22}A${h} ${h} 0 0 1 ${x + 22} ${y + h}H${x}Z"/>${dot(x + 45)}` : `<path d="M${x} ${y - h}Q${x + 14} ${y} ${x} ${y + h}Q${x + 32} ${y + h} ${x + 48} ${y}Q${x + 32} ${y - h} ${x} ${y - h}Z"/>${/X/.test(op) ? `<path d="M${x - 7} ${y - h}Q${x + 7} ${y} ${x - 7} ${y + h}" class="nf"/>` : ''}${dot(x + 48)}`; return `<g class="gate"><title>${op}</title>${body}</g>`; }
+const right = op => ({ NOT: 42, AND: 45, NAND: 55, OR: 48, XOR: 48, NOR: 58, XNOR: 58 })[op];
+export function circuit(e, { out = 'X', labels = false } = {}) {
+  const vs = vars(e), rail = Object.fromEntries(vs.map((v, i) => [v, 34 + i * 20])), depth = n => n.v ? 0 : 1 + Math.max(depth(n.a), n.b ? depth(n.b) : 0), D = depth(e), left = 34 + vs.length * 20 + 24, CW = 104; let row = 0, o = ''; const taps = {};
+  const go = n => { if (n.v) { const y = 34 + row++ * 38; (taps[n.v] ||= []).push(y); return { x: rail[n.v], y }; } const A = go(n.a), B = n.b ? go(n.b) : null, d = depth(n), x = left + (d - 1) * CW + 26, y = B ? (A.y + B.y) / 2 : A.y; const wire = (P, ty) => { const mx = x - 14 - (P === A ? 0 : 0); o += P.x === undefined ? '' : `<path d="M${P.x} ${P.y}H${mx}V${ty}H${x + (/OR/.test(n.op) ? 6 : 0)}" class="wire"/>`; }; if (B) { wire(A, y - 11); wire(B, y + 11); } else wire(A, y); o += gate(n.op, x, y); if (labels) o += `<text x="${x + 20}" y="${y + G / 2 + 13}" text-anchor="middle" class="gl">${n.op}</text>`; return { x: x + right(n.op), y }; };
+  const R = go(e), W = left + D * CW + 40, H = 34 + row * 38; o += `<path d="M${R.x} ${R.y}H${W - 30}" class="wire"/><text x="${W - 24}" y="${R.y + 6}" class="gn">${out}</text>`;
+  const rails = vs.map(v => { const t = taps[v], x = rail[v]; return `<text x="${x}" y="14" text-anchor="middle" class="gn">${v}</text><path d="M${x} 20V${Math.max(...t)}" class="wire"/>${t.map(y => `<circle cx="${x}" cy="${y}" r="3" class="dot"/>`).join('')}`; }).join('');
+  return `<svg class="circuit" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Logic circuit for ${text(e)}">${rails}${o}</svg>`;
+}

@@ -1,0 +1,769 @@
+% e9 | Grade 9 practice paper | g9 | 75 | In the style of the semi-external examination: Section A is multiple choice, Section B is definitions and structured questions.
+* 1-20 | 20 | A
+Choose the best answer for each question.
+? Which part of the CPU does calculations?
+- Control Unit
++ Arithmetic and Logic Unit
+- RAM
+- Bus
+? Which one is an output device?
+- Scanner
+- Microphone
++ Projector
+- Keyboard
+? How many bytes are in one kilobyte?
+- 8
+- 100
+- 1 000 000
++ 1 024
+? Which memory loses its contents when the power goes off?
++ RAM
+- ROM
+- DVD
+- Hard disk
+? Which software controls the hardware and runs other programs?
+- Word processor
++ Operating system
+- Database
+- Browser
+? A walkie-talkie is an example of
+- simplex
++ half duplex
+- full duplex
+- parallel
+? Which topology has a central switch?
+- Bus
+- Ring
++ Star
+- Line
+? Which device joins a LAN to the Internet?
++ Router
+- Monitor
+- Scanner
+- NIC
+? Which medium uses light to carry data?
+- Copper cable
+- Microwave
++ Fibre optic
+- Bluetooth
+? A program that copies itself and does damage is a
+- browser
++ virus
+- compiler
+- backup
+? Which one is a strong password?
+- password
+- Selma
+- 12345678
++ blue7Goat!River
+? What is 29 MOD 6?
+- 4
++ 5
+- 4.8
+- 6
+? What is 29 DIV 6?
++ 4
+- 5
+- 4.8
+- 6
+? Which shape is used for a decision in a flowchart?
+- Rectangle
+- Parallelogram
++ Diamond
+- Circle
+? Which loop tests its condition at the end?
+- FOR
+- WHILE
++ REPEAT
+- IF
+? What does "initialise a variable" mean?
+- Print it
+- Delete it
++ Give it a first value
+- Change its name
+? Which data type is best for TRUE and FALSE?
+- INTEGER
+- STRING
+- REAL
++ BOOLEAN
+? What is the value of x after: x ← 4, x ← x * 2, x ← x - 3?
++ 5
+- 8
+- 1
+- 4
+? =MAX(A1:A5) gives
+- the number of cells
++ the largest value
+- the total
+- the average
+? Using another person's work as if it is your own is
+- phishing
+- hacking
++ plagiarism
+- encryption
+* 21 | 8 | B
+Explain each term.
+
+1. Algorithm
+2. Sentinel value
+3. Phishing
+4. Protocol
+--marks
+[2] Algorithm: a list of clear steps in the right order (1) that solves a problem and ends (1)
+[2] Sentinel value: a special value (1) that shows the end of the input and stops the loop (1)
+[2] Phishing: a false message or website (1) that tricks a person into giving secret information (1)
+[2] Protocol: a set of rules (1) for sending data between devices (1)
+* 22 | 6 | B
+A school sends its attendance register to the regional office over a cable. The byte below uses even parity. The first bit is the parity bit.
+
+| parity | b7 | b6 | b5 | b4 | b3 | b2 | b1 |
+| ? | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+
+1. Write down the parity bit and give a reason.
+2. Give one situation in which parity does not find an error.
+3. Name the two ways in which bits can travel along cables: one after another, and side by side.
+--marks
+[1] The parity bit is 1
+[1] Because there are three 1s, and even parity needs an even number
+[2] When two (or any even number of) bits have changed (1), the number of 1s is still even (1)
+[1] Serial
+[1] Parallel
+* 23 | 6 | B
+Trace the algorithm. The user types 8, 15, 3 and 0.
+?t in=8,15,3,0 cols=num,big,count
+:::code
+big ← 0
+count ← 0
+INPUT num
+WHILE num <> 0 DO
+    count ← count + 1
+    IF num > big THEN
+        big ← num
+    ENDIF
+    INPUT num
+ENDWHILE
+:::
+* 24 | 7 | B
+A bakery sells vetkoek at N$ 5 each. A customer who buys 10 or more gets N$ 8 off the total.
+
+Write an algorithm in pseudocode that asks how many vetkoek the customer wants and prints the amount to pay.
+--marks
+[1] INPUT for the number
+[2] Cost is the number times 5
+[2] The condition number >= 10 (one mark only for > 10)
+[1] 8 is taken off the cost inside the IF
+[1] OUTPUT of the cost after ENDIF
+:::code
+INPUT number
+cost ← number * 5
+IF number >= 10 THEN
+    cost ← cost - 8
+ENDIF
+OUTPUT cost
+:::
+* 25 | 5 | B
+Draw a flowchart for this problem: *Print the numbers from 1 to 5.* Draw it on paper, then compare.
+--marks
+[1] START and STOP in shapes with rounded ends
+[1] n ← 1 in a rectangle before the loop
+[1] A diamond with a condition such as n <= 5, with Yes and No on its lines
+[1] OUTPUT n in a slanted box inside the loop
+[1] n ← n + 1 in a rectangle, and a line back to the diamond
+:::code
+n ← 1
+WHILE n <= 5 DO
+    OUTPUT n
+    n ← n + 1
+ENDWHILE
+:::
+* 26 | 8 | B
+Your school wants to put the marks of all learners on a computer network.
+
+1. Give two advantages of a network for the school.
+2. Name two dangers for the marks.
+3. For each danger, give one way to protect the marks.
+4. A teacher makes a backup on the same computer. Explain why this is not enough.
+--marks
+[2] Two of: share files, share printers, share the Internet connection, central backup, work from any computer
+[2] Two of: virus or ransomware, somebody without permission changes marks, theft or fire, hard disk failure
+[2] Protection that fits each danger, such as anti-virus, passwords and access rights, locked room, backups
+[2] If the computer is stolen or breaks (1), the backup is lost too (1)
+% eo | NSSCO Paper 1 practice | o | 150 | 100 marks, 2 hours 30 minutes, like Computer Science Ordinary Level 6134/1. Covers all themes.
+* 1 | 8 | Terms
+Explain the meaning of these terms. Give an example where it helps.
+
+1. Extranet
+2. Volatile memory
+3. Foreign key
+4. Batch processing
+--marks
+[2] Extranet: a private network of an organisation (1) that also gives access to chosen outsiders, such as suppliers (1)
+[2] Volatile memory: loses its contents (1) when the power is off, such as RAM (1)
+[2] Foreign key: a field in one table (1) that is the primary key of another table and links them (1)
+[2] Batch processing: jobs are collected (1) and processed together without a person, such as printing accounts at night (1)
+* 2 | 6 | Theme 4.1
+Convert these numbers.
+?= Denary 93 to 8-bit binary
+= 01011101
+~ 64 + 16 + 8 + 4 + 1
+?= Binary 1100 0110 to denary
+= 198
+~ 128 + 64 + 4 + 2
+?= Binary 1010 1111 to hexadecimal
+= AF
+~ 1010 is A and 1111 is F
+?= Hexadecimal 3B to denary
+= 59
+~ 3 × 16 + 11
+?= Denary 200 to hexadecimal
+= C8
+~ 12 × 16 + 8
+?= Hexadecimal 7E to 8-bit binary
+= 01111110
+~ 7 is 0111 and E is 1110
+* 3 | 5 | Theme 4.1
+A processor carries out the fetch-decode-execute cycle.
+
+1. Name the register that holds the address of the next instruction.
+2. Describe what happens during the fetch stage. Use the names of registers.
+--marks
+[1] Program Counter (PC)
+[1] The address in the PC is copied to the MAR
+[1] The instruction at that address is copied from memory to the MDR
+[1] It is copied from the MDR to the IR
+[1] The PC is increased by one
+* 4 | 7 | Theme 2.1.4
+A tomato farmer near Tsumeb uses a greenhouse. A microprocessor keeps the temperature between 18 °C and 28 °C by opening windows and by switching on a heater.
+
+Describe how the sensor, the microprocessor and the actuators work together.
+--marks
+[1] The temperature sensor measures all the time
+[1] The analogue value is changed to digital by an ADC
+[1] The value is sent to the microprocessor
+[1] The microprocessor compares it with the stored values, 18 and 28
+[1] Above 28: a signal to an actuator (motor) opens the windows
+[1] Below 18: a signal switches the heater on (and between the limits nothing changes)
+[1] The process repeats without stopping
+* 5 | 8 | Theme 2.2
+A clinic keeps the records of its patients on computers.
+
+1. Explain the difference between *security* and *privacy*.
+2. The clinic is afraid of ransomware. Describe how ransomware works.
+3. Give two measures that would protect the records from ransomware or limit the damage.
+4. State why encryption does not prevent theft of the records.
+--marks
+[2] Security protects data from loss, damage and people without permission (1). Privacy is the right of the patient to decide who may know the data (1)
+[2] It enters the computer, for example through an email attachment, and locks or encrypts the files (1), and demands money to open them (1)
+[2] Two of: backups kept apart from the network, updated anti-virus software, firewall, training of staff not to open strange attachments, updates of the operating system
+[2] The files can still be copied or stolen (1), but they cannot be understood without the key (1)
+* 6 | 9 | Theme 3.1.2
+A school shop uses this spreadsheet.
+
+| | A | B | C | D | E |
+| 1 | Item | Price | Sold | Income | Order? |
+| 2 | Pen | 6 | 40 | | |
+| 3 | Ruler | 9 | 12 | | |
+| 4 | Exercise book | 15 | 55 | | |
+| 5 | | | Total | | |
+
+Write a formula for each cell.
+
+1. D2: the income from pens
+2. D5: the total income, with a function
+3. E2: show "Yes" if fewer than 20 were sold, and "No" if not
+4. B7: the highest price
+5. Explain what happens to the formula in D2 when it is copied to D3, and name this kind of reference.
+--marks
+[1] =B2*C2
+[2] =SUM(D2:D4): function (1), range (1)
+[3] =IF(C2<20,"Yes","No"): condition (1), "Yes" in the right place with quotes (1), "No" (1)
+[1] =MAX(B2:B4)
+[2] It changes to =B3*C3 (1); relative reference (1)
+* 7 | 9 | Theme 3.1.3
+A sports club stores this table, called MEMBER.
+
+| MemberNo | Surname | Town | Sport | Fee |
+| 1001 | Shikongo | Ongwediva | Netball | 250 |
+| 1002 | Van Wyk | Keetmanshoop | Chess | 120 |
+| 1003 | Ndlovu | Katima Mulilo | Soccer | 300 |
+| 1004 | Haufiku | Ongwediva | Soccer | 300 |
+
+1. Name the field that should be the primary key and give a reason.
+2. Give the most suitable data type for Surname and for Fee.
+3. Write a search condition that finds all soccer players from Ongwediva.
+4. The fee depends on the sport. Explain why the fees should be in a second table, and name the field that would link the tables.
+--marks
+[2] MemberNo (1), because every value is different (1)
+[2] Surname: text (1). Fee: currency or number (1)
+[3] Town = "Ongwediva" (1) AND (1) Sport = "Soccer" (1)
+[2] Each fee is then stored once, so it is changed in one place / no repeated data (1). The link is Sport (1)
+* 8 | 8 | Theme 4.3
+A machine in a mine stops (X = 1) if the gas sensor G is 1, or if the door D is open (D = 1) while the machine is not in test mode (T = 0).
+
+1. Write a logic expression for X.
+2. Draw the logic circuit on paper.
+3. Complete the truth table for the part D AND NOT T.
+--marks
+[3] X = G OR (D AND NOT T): G OR (1), AND (1), NOT T (1)
+[3] A NOT gate on T (1), an AND gate with D and NOT T (1), an OR gate with G and the result (1)
+[2] D T: 00 gives 0, 01 gives 0, 10 gives 1, 11 gives 0 (two marks for four right rows, one mark for three)
+* 9 | 7 | Theme 5
+Kunene Tours has offices in Opuwo, Outjo and Windhoek.
+
+1. Name the type of network that joins the three offices.
+2. Inside each office a client-server network is used. Give two advantages of client-server over peer-to-peer.
+3. State the purpose of a router and of a wireless access point.
+4. The company keeps its bookings in the cloud. Give one advantage and one disadvantage *for the company*.
+--marks
+[1] Wide Area Network (WAN)
+[2] Two of: central backups, central security and user accounts, files in one place, easier to manage when there are many computers
+[1] Router: joins the networks and sends packets to the right one
+[1] Wireless access point: lets wireless devices join the network
+[2] Advantage: all offices see the same bookings / backups are made by the provider (1). Disadvantage: no work without the Internet / monthly cost / trust in the provider (1)
+* 10 | 6 | Theme 1
+A library still works with cards and wants a computer system.
+
+1. Give two methods to find out how the present system works, with one advantage of each.
+2. The new system will run together with the old one for a month. Name this method and give one disadvantage.
+--marks
+[4] Two methods, each with a fitting advantage: interview (more questions can be asked), questionnaire (many people quickly), observation (the real work is seen), documents (the real data is seen)
+[2] Parallel running (1). Twice the work, or more cost for staff (1)
+* 11 | 4 | Theme 4.4
+Trace the algorithm. The user types 34, 71, 20 and 0.
+?t in=34,71,20,0 cols=mark,max,min
+:::code
+min ← 100
+max ← 0
+INPUT mark
+WHILE mark <> 0 DO
+    IF mark > max THEN
+        max ← mark
+    ENDIF
+    IF mark < min THEN
+        min ← mark
+    ENDIF
+    INPUT mark
+ENDWHILE
+:::
+* 12 | 5 | Theme 4.4
+This algorithm should print the average of 5 temperatures.
+
+| Line | |
+| 1 | total ← 1 |
+| 2 | FOR i ← 1 TO 5 |
+| 3 | INPUT temp |
+| 4 | total ← temp |
+| 5 | NEXT i |
+| 6 | average ← total * 5 |
+| 7 | OUTPUT average |
+
+1. There are three mistakes. Write each wrong line correctly.
+2. Which kind of error are these: syntax, runtime or logic? Give a reason.
+--marks
+[1] Line 1: total ← 0
+[1] Line 4: total ← total + temp
+[1] Line 6: average ← total / 5
+[2] Logic errors (1), because the program runs but gives a wrong answer (1)
+* 13 | 8 | Theme 4.4
+A minibus may carry at most 15 passengers. Write an algorithm that
+
+- asks for the number of passengers of each of 20 trips
+- refuses a number below 1 or above 15 and asks again
+- counts how many trips were full (15 passengers)
+- prints the total number of passengers and the number of full trips
+--marks
+[1] total and full both start at 0
+[1] A loop that repeats 20 times
+[1] INPUT inside the loop
+[2] Validation loop: while passengers < 1 OR passengers > 15 (1), INPUT again inside it (1)
+[1] total ← total + passengers
+[1] IF passengers = 15 THEN full ← full + 1
+[1] OUTPUT of both after the loop
+:::code
+total ← 0
+full ← 0
+FOR trip ← 1 TO 20
+    INPUT passengers
+    WHILE passengers < 1 OR passengers > 15 DO
+        OUTPUT "1 to 15 only"
+        INPUT passengers
+    ENDWHILE
+    total ← total + passengers
+    IF passengers = 15 THEN
+        full ← full + 1
+    ENDIF
+NEXT trip
+OUTPUT total, full
+:::
+* 14 | 4 | Theme 4.5
+Give test data for the rule "1 to 15 passengers": one normal value, two extreme values and one abnormal value.
+--marks
+[1] Normal: any value from 2 to 14
+[2] Extreme: 1 (1) and 15 (1)
+[1] Abnormal: such as 0, 16, -3 or "ten"
+* 15 | 6 | Theme 4.2
+A teacher sends a sound recording and a program file to learners.
+
+1. Which compression, lossy or lossless, is best for each? Give reasons.
+2. Explain how a checksum shows that a file was changed during transfer.
+--marks
+[1] Sound: lossy, because the file is much smaller and the ear hardly hears the difference
+[1] Program: lossless, because each character must stay the same
+[1] The sender calculates a value from the data and sends it with the file
+[1] The receiver makes the same calculation
+[1] The two values are compared
+[1] If they differ, there was an error and the file is sent again
+% a1 | NSSCAS Paper 1 practice | as | 180 | 100 marks, 3 hours, like Computer Science AS Level 8231/1. Covers the whole syllabus.
+* 1 | 8 | Theme 2.2
+Work out the answers.
+?= Denary -45 as an 8-bit two's complement number
+= 11010011
+~ 45 is 0010 1101; turned round 1101 0010; add 1
+?= The two's complement number 1110 0000 in denary
+= -32
+~ -128 + 64 + 32
+?= Denary 1258 in hexadecimal
+= 4EA
+~ 4 × 256 + 14 × 16 + 10
+?= Denary 639 in BCD
+= 011000111001
+~ 0110 0011 1001
+* 2 | 8 | Theme 1.1.2
+The processor is the main part of a computer.
+
+1. State the function of the address bus and of the data bus.
+2. A processor has an address bus of 16 lines. Calculate how many memory places it can address.
+3. Explain how the width of the data bus affects the performance.
+4. State the function of the accumulator.
+--marks
+[2] Address bus: carries the address of a memory place (1). Data bus: carries data and instructions (1)
+[2] 2 to the power 16 (1) = 65 536 (1)
+[2] A wider bus moves more bits at a time (1), so fewer transfers are needed for the same data (1)
+[2] Holds the data that is being worked on (1) and the result of calculations (1)
+* 3 | 6 | Theme 1.1.2
+The index register holds 4. Part of the memory is shown.
+
+| Address | Contents |
+| 100 | 106 |
+| 104 | 57 |
+| 106 | 12 |
+
+Write down the value in the accumulator after each instruction.
+?= Direct addressing: load 100
+= 106
+~ What is at address 100
+?= Indirect addressing: load 100
+= 12
+~ 100 holds 106, and 106 holds 12
+?= Indexed addressing: load 100
+= 57
+~ 100 + 4 = 104
+* 4 | 7 | Theme 1.1.2
+Joshua plays a game that is larger than the RAM of the computer.
+
+1. Explain how virtual memory makes this possible.
+2. Describe the difference between paging and segmentation.
+3. The computer becomes very slow. Name the problem and suggest a solution.
+--marks
+[3] A part of the hard disk or SSD is used as if it is RAM (1); parts that are not needed now are moved to it (1), and brought back when they are needed (1)
+[2] Pages all have the same fixed size (1); segments have different sizes and follow the logical parts of the program (1)
+[2] Disk thrashing (1). Install more RAM, or close other programs (1)
+* 5 | 10 | Theme 1.4
+Data can be sent by packet switching or by circuit switching.
+
+1. Describe how packet switching sends a large file. Mention what a packet contains.
+2. Give two advantages of packet switching.
+3. State the purpose of each protocol: SMTP, POP3, FTP.
+--marks
+[1] The file is divided into packets
+[2] A packet contains two of: address of the sender, address of the receiver, packet number, checksum
+[1] Each packet can take a different route
+[1] The packets are put together in order at the receiver
+[2] Two of: the line is shared by many, packets take another route if one fails, only lost packets are sent again
+[3] SMTP: sending email (1). POP3: fetching email from the server (1). FTP: moving files between computers (1)
+* 6 | 12 | Theme 1.2.1
+A tuck shop uses a relational database with these tables.
+
+- STOCK(ItemCode, Description, Price, SupplierNo)
+- SUPPLIER(SupplierNo, Name, Phone)
+
+1. Name the primary key of STOCK and the foreign key in STOCK.
+2. Write an SQL statement that shows the description and the price of all items that cost less than 20, from the cheapest to the dearest.
+3. Write an SQL statement that changes the price of item 'P07' to 15.
+4. Write an SQL statement that shows each description with the name of its supplier.
+--marks
+[2] Primary key: ItemCode (1). Foreign key: SupplierNo (1)
+[4] SELECT Description, Price (1) FROM STOCK (1) WHERE Price < 20 (1) ORDER BY Price (1)
+[3] UPDATE STOCK (1) SET Price = 15 (1) WHERE ItemCode = 'P07' (1)
+[3] SELECT Description, Name (1) FROM STOCK, SUPPLIER (1) WHERE STOCK.SupplierNo = SUPPLIER.SupplierNo (1)
+* 7 | 8 | Theme 1.2.1
+A school stores marks in one table: RESULT(LearnerNo, SubjectCode, LearnerName, Hostel, HostelPhone, SubjectName, Mark). The primary key is LearnerNo with SubjectCode.
+
+1. Explain why the table is not in second normal form.
+2. Normalise it to third normal form. Underline or name the primary keys.
+--marks
+[2] LearnerName depends only on LearnerNo, or SubjectName only on SubjectCode (1): on a part of the key (1)
+[1] LEARNER(LearnerNo, LearnerName, Hostel)
+[1] HOSTEL(Hostel, HostelPhone)
+[1] SUBJECT(SubjectCode, SubjectName)
+[1] RESULT(LearnerNo, SubjectCode, Mark)
+[2] All primary keys right: LearnerNo; Hostel; SubjectCode; LearnerNo + SubjectCode (one mark if one is missing)
+* 8 | 8 | Theme 3.1
+Design a logic circuit for X = (P + Q) . (R + S)'
+
+1. Draw it on paper.
+2. Give the value of X for P = 1, Q = 0, R = 0, S = 0, and for P = 1, Q = 1, R = 0, S = 1.
+3. Write the second part, (R + S)', as an expression that uses only NOT and AND.
+--marks
+[1] OR gate with P and Q
+[1] NOR gate with R and S (or OR and NOT)
+[1] AND gate that joins both
+[1] Inputs and output labelled, lines clear
+[2] First: X = 1 (1). Second: X = 0 (1)
+[2] R' . S': both turned round (1), joined with AND (1)
+* 9 | 8 | Theme 2.1
+A stack is stored in an array with places 1 to 6. The pointer *top* shows the item on top. The stack holds 12, 30 and 45, with 45 on top.
+
+1. State the value of *top*.
+2. These operations follow: pop, pop, push 18, push 22. Write down the contents from the bottom to the top, and the value of *top*.
+3. Name the error if somebody pushes onto a full stack.
+4. Give one use of a stack and one use of a queue in a computer system.
+--marks
+[1] 3
+[3] 12, 18, 22 (two marks, or one if one value is wrong); top is 3 (1)
+[2] Overflow (1): there is no place left (1)
+[2] Stack: undo, return addresses of subroutines, Back button (1). Queue: print jobs, keyboard buffer (1)
+* 10 | 8 | Theme 4
+Mr Hamutenya sends an exam paper by email to the head office.
+
+1. Explain how asymmetric encryption keeps the paper secret. Say which keys are used.
+2. Explain how a digital signature proves that the paper was not changed.
+--marks
+[1] There is a pair of keys: public and private
+[1] The paper is encrypted with the public key of the head office
+[1] Only the private key of the head office can open it
+[1] A hash of the document is made
+[1] The hash is encrypted with the private key of Mr Hamutenya
+[1] The receiver opens it with his public key
+[1] The receiver makes a new hash of the document
+[1] If both hashes are equal, nothing was changed
+* 11 | 9 | Theme 2.1 and 3.3
+An array STOCK[1:250, 1:2] holds item codes in column 1 and descriptions in column 2.
+
+Write an algorithm that asks for an item code and prints its description. If the code does not exist, it prints a message. The search must stop as soon as the code is found.
+--marks
+[1] INPUT of the code
+[2] Starting values: index ← 1 (1) and found ← FALSE (1)
+[2] Loop while not found (1) AND index <= 250 (1)
+[1] Compares STOCK[index, 1] with the code
+[1] Sets found to TRUE and prints STOCK[index, 2]
+[1] Otherwise index ← index + 1
+[1] Prints the message after the loop if it was not found
+:::code
+DECLARE STOCK : ARRAY[1:250, 1:2] OF STRING
+INPUT code
+index ← 1
+found ← FALSE
+WHILE found = FALSE AND index <= 250 DO
+    IF STOCK[index, 1] = code THEN
+        found ← TRUE
+        OUTPUT STOCK[index, 2]
+    ELSE
+        index ← index + 1
+    ENDIF
+ENDWHILE
+IF found = FALSE THEN
+    OUTPUT "Code does not exist"
+ENDIF
+:::
+* 12 | 8 | Theme 2.2
+A photo is 800 pixels wide and 600 pixels high, with a colour depth of 24 bits.
+
+1. Calculate the size of the file in kilobytes (1 KB = 1 024 bytes), without the header. Show your working.
+2. Explain why run-length encoding makes a photo hardly smaller, but a simple logo much smaller.
+3. Name one thing that is stored in the header of a bitmap file.
+--marks
+[1] 800 × 600 × 24 bits
+[1] Divided by 8 = 1 440 000 bytes
+[1] Divided by 1 024 = 1 406.25 KB
+[2] In a photo, pixels next to each other nearly always differ (1), so the runs are short and each needs a count (1)
+[2] A logo has large areas of one colour (1), which become one count and one value (1)
+[1] Width, height, colour depth or file type
+% a2 | NSSCAS Paper 2 practice | as | 150 | 75 marks, 2 hours 30 minutes, like Computer Science AS Level 8231/2. All about Theme 3: logic, algorithms and programs.
+* 1 | 10 | Tracing
+Trace this function for the call Change(3, 5).
+?t in=3,5 cols=A,B,C
+:::code
+FUNCTION Change(A, B)
+    C ← A + B
+    WHILE A < C
+        A ← A + 2
+        B ← B - 1
+    ENDWHILE
+    RETURN B
+ENDFUNCTION
+INPUT p
+INPUT q
+OUTPUT Change(p, q)
+:::
+?o in=3,5 Which value does it return?
+:::code
+FUNCTION Change(A, B)
+    C ← A + B
+    WHILE A < C
+        A ← A + 2
+        B ← B - 1
+    ENDWHILE
+    RETURN B
+ENDFUNCTION
+INPUT p
+INPUT q
+OUTPUT Change(p, q)
+:::
+* 2 | 6 | Translators and tools
+1. Explain two differences between a compiler and an interpreter.
+2. Name two features of an IDE that help to find errors.
+--marks
+[2] The compiler translates the whole program at once (1); the interpreter one line at a time while it runs (1)
+[2] The compiler makes a file that runs without the source code (1); the interpreter needs the source code each time (1). Accept: list of errors after translation / stops at the first error
+[2] Two of: breakpoints, stepping, watch window, error messages with line numbers, colours for syntax
+* 3 | 7 | Logic
+A security system of a bank sounds an alarm X if the vault V is open and the time T is outside working hours (T = 1), or if the panic button P is pressed.
+
+1. Write the logic expression.
+2. Complete the truth table on paper for V, T and P in the order 000 to 111. Write only the column X.
+3. Explain when X = NOT (A XNOR B) is 1, and name the single gate that does the same.
+--marks
+[2] X = (V AND T) OR P: AND in brackets (1), OR P (1)
+[3] X is 0, 1, 0, 1, 0, 1, 1, 1 (three marks; two marks for six or seven right; one mark for four or five)
+[2] X is 1 when A and B differ (1): XOR (1)
+* 4 | 8 | Searching
+This sorted array has the index 1 to 9: 4, 9, 13, 20, 28, 33, 41, 56, 70.
+
+1. A binary search looks for 33. Write down the values that it looks at, in order. Use mid ← (low + high) DIV 2.
+2. State how many comparisons a serial search needs to find 33.
+3. Give one situation in which a serial search must be used.
+4. Give the largest number of looks that a binary search needs for 1 000 items.
+--marks
+[4] 28 (1), 41 (2), 33 (1): low and high are 1 and 9, then 6 and 9, then 6 and 6
+[1] 6
+[2] When the list (1) is not sorted (1)
+[1] 10
+* 5 | 8 | Finding errors
+This procedure should count the odd and the even digits in a text of digits. The first character has position 1.
+
+| Line | |
+| 01 | PROCEDURE Count(InString : STRING) |
+| 02 | Odds ← 0 |
+| 03 | Evens ← 0 |
+| 04 | Index ← 0 |
+| 05 | WHILE Index < LENGTH(InString) |
+| 06 | IF STR_TO_NUM(MID(InString, Index, 1)) MOD 2 <> 0 THEN |
+| 07 | Odds ← Odds + 1 |
+| 08 | ELSE |
+| 09 | Evens ← Evens + 1 |
+| 10 | Index ← Index + 1 |
+| 11 | ENDWHILE |
+| 12 | OUTPUT Odds, Evens |
+| 13 | ENDPROCEDURE |
+
+1. Lines 04 and 05 contain logic errors. Correct both.
+2. A line is missing. Write it and say between which lines it belongs.
+3. Name the kind of error that the missing line causes.
+4. Name one parameter and one local variable of the procedure.
+--marks
+[1] Line 04: Index ← 1
+[1] Line 05: WHILE Index <= LENGTH(InString)
+[2] ENDIF (1), between lines 09 and 10 (1)
+[2] A syntax error (1), because a rule of the language is broken (1)
+[2] Parameter: InString (1). Local: Odds, Evens or Index (1)
+* 6 | 8 | Data structures
+The array Q[0:4] holds a circular queue. *front* is the index of the first item and *rear* the index of the last one. The queue holds, from index 2: Ana, Ben, Cee. So front = 2 and rear = 4.
+
+1. Dee joins the queue. State the new value of *rear*, and write the statement that calculates it.
+2. Ana leaves. State the new value of *front*.
+3. Explain why the queue is circular and not a plain one.
+4. State the difference between a stack and a queue.
+--marks
+[1] rear is 0
+[2] rear ← (rear + 1) (1) MOD 5 (1)
+[1] front is 3
+[2] Places at the beginning become empty when items leave (1), and a circular queue uses them again (1)
+[2] Stack: last in, first out (1). Queue: first in, first out (1)
+* 7 | 10 | Writing an algorithm
+A user registers a mobile number. The number must be exactly 10 characters long and begin with "08". The user may try three times.
+
+- After a valid number, print "Number accepted" and stop asking.
+- After three invalid numbers, print "Too many attempts".
+
+Write the algorithm in pseudocode or in Python.
+--marks
+[1] A counter for the tries starts at 0
+[1] A Boolean or other way to remember success
+[2] A loop with both reasons to stop: valid (1), three tries (1)
+[1] INPUT inside the loop
+[1] The counter goes up by one
+[1] Tests the length: LENGTH(number) = 10
+[1] Tests the first two characters: LEFT(number, 2) = "08"
+[2] The right message for each case (1), printed once only (1)
+:::code
+DECLARE number : STRING
+tries ← 0
+valid ← FALSE
+REPEAT
+    OUTPUT "Mobile number:"
+    INPUT number
+    tries ← tries + 1
+    IF LENGTH(number) = 10 AND LEFT(number, 2) = "08" THEN
+        valid ← TRUE
+    ENDIF
+UNTIL valid = TRUE OR tries = 3
+IF valid = TRUE THEN
+    OUTPUT "Number accepted"
+ELSE
+    OUTPUT "Too many attempts"
+ENDIF
+:::
+* 8 | 6 | Designing with modules
+A program works out the speed of a runner. The main module *Speed* uses three modules: *ReadData* gives back the distance and the time, *Calculate* gets both and gives back the speed, and *Show* gets the speed.
+
+1. Draw the structure chart on paper.
+2. Give two advantages of dividing a program into modules.
+--marks
+[1] Speed at the top, joined to three boxes below
+[1] ReadData, Calculate and Show from left to right
+[2] Arrows with parameters: distance and time up from ReadData and down to Calculate (1), speed up from Calculate and down to Show (1)
+[2] Two of: use code again, test each part alone, several programmers at the same time, easier to read and to repair
+* 9 | 7 | Writing a program
+Write a program in Python, or pseudocode, that asks for three volumes and prints the largest, using a function with three parameters.
+--marks
+[1] Heading of the function with three parameters
+[3] Correct selection: compares the first two (1), compares with the third (1), works also when two are equal (1)
+[1] RETURN of the largest value
+[1] INPUT of three values in the main program
+[1] Calls the function and prints its value
+:::code
+FUNCTION Largest(a, b, c)
+    big ← a
+    IF b > big THEN
+        big ← b
+    ENDIF
+    IF c > big THEN
+        big ← c
+    ENDIF
+    RETURN big
+ENDFUNCTION
+
+INPUT v1
+INPUT v2
+INPUT v3
+OUTPUT Largest(v1, v2, v3)
+:::
+* 10 | 5 | Choosing a loop
+For each task, name the most suitable loop and give a reason.
+
+1. Print the 12 months of a year.
+2. Ask for a password until it is right.
+--marks
+[2] FOR (1): the number of repeats is known (1)
+[3] REPEAT (1): the question must be asked at least once (1) and the number of repeats is not known (1)

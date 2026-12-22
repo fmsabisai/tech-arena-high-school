@@ -1,0 +1,681 @@
+== Writing real pseudocode
+# g9-1 | Variables, constants and operators | Programming: variables, constants, operators
+In Grade 9 you write pseudocode the way the examiner does. Begin by saying which names you will use and what kind of data each one holds.
+
+:::run in=7 cols=VAT,price,total
+CONSTANT VAT ← 0.15
+DECLARE price : REAL
+DECLARE total : REAL
+INPUT price
+total ← price + price * VAT
+OUTPUT total
+:::
+
+| Data type | Holds | Example |
+| INTEGER | Whole numbers | 42 |
+| REAL | Numbers with a decimal part | 3.5 |
+| STRING | Text | "Rundu" |
+| CHAR | One character | 'A' |
+| BOOLEAN | TRUE or FALSE | TRUE |
+
+*Initialise* means to give a variable its first value, such as `count ← 0`.
+
+## Two operators that surprise people
+`DIV` gives the whole part of a division. `MOD` gives what is left over.
+
+| Sum | Answer | Think of |
+| 17 DIV 5 | 3 | 17 sweets for 5 friends: each gets 3 |
+| 17 MOD 5 | 2 | and 2 are left over |
+
+> To find out if a number is even, ask whether number MOD 2 = 0. You will need this again and again.
+? What is 23 DIV 4?
++ 5
+- 5.75
+- 3
+- 6
+~ 4 goes into 23 five whole times.
+?= What is 23 MOD 4?
+= 3
+~ 5 times 4 is 20, and 3 are left over.
+? Which data type is best for a cell phone number such as 0811234567?
+- INTEGER
+- REAL
++ STRING
+- BOOLEAN
+~ It begins with 0 and you never do sums with it, so it is text.
+? What does it mean to initialise a variable?
+- To delete it
++ To give it a first value
+- To print it
+- To make it a constant
+~ Counters and totals are normally initialised to 0.
+?o in=135 The user types 135 minutes. What is printed?
+:::code
+INPUT minutes
+hours ← minutes DIV 60
+rest ← minutes MOD 60
+OUTPUT hours, rest
+:::
+~ 135 DIV 60 = 2 and 135 MOD 60 = 15.
+# g9-2 | Choices with more than two paths | Programming: selection, IF and CASE
+You can put one IF inside another. This is a *nested* IF. The computer checks the conditions from the top and stops at the first true one.
+
+:::run in=72 cols=mark
+INPUT mark
+IF mark >= 80 THEN
+    OUTPUT "A"
+ELSE
+    IF mark >= 70 THEN
+        OUTPUT "B"
+    ELSE
+        IF mark >= 60 THEN
+            OUTPUT "C"
+        ELSE
+            OUTPUT "Below C"
+        ENDIF
+    ENDIF
+ENDIF
+:::
+
+## CASE
+When you compare one variable with a list of fixed values, `CASE` is shorter and easier to read.
+
+:::run in=2 cols=choice
+INPUT choice
+CASE choice OF
+    1 : OUTPUT "Check balance"
+    2 : OUTPUT "Buy airtime"
+    3 : OUTPUT "Send money"
+    OTHERWISE OUTPUT "Choose 1, 2 or 3"
+ENDCASE
+:::
+
+## AND, OR, NOT
+| Word | True when | Example |
+| AND | both parts are true | age >= 13 AND age <= 18 |
+| OR | at least one part is true | mark < 0 OR mark > 100 |
+| NOT | the part is false | NOT found |
+
+> Write both conditions in full. "IF age >= 13 AND <= 18" is wrong. Write "IF age >= 13 AND age <= 18".
+? The mark is 85 in the first example. How many messages are printed?
+- 0
++ 1
+- 2
+- 3
+~ The first condition is true, so all the others are skipped.
+? Which condition is true for every mark that is NOT allowed (allowed is 0 to 100)?
+- mark < 0 AND mark > 100
++ mark < 0 OR mark > 100
+- mark >= 0 AND mark <= 100
+- mark = 0 OR mark = 100
+~ No number is below 0 and above 100 at the same time, so AND could never be true.
+?o in=15,TRUE The user types 15 and TRUE. What is printed?
+:::code
+INPUT age
+INPUT hasTicket
+IF age >= 13 AND hasTicket = TRUE THEN
+    OUTPUT "Enter"
+ELSE
+    OUTPUT "Sorry"
+ENDIF
+:::
+~ Both parts are true.
+? When is CASE a better choice than IF?
+- When you must repeat steps
++ When one variable is compared with a list of fixed values
+- When there is only one condition
+- When there is no variable
+~ A menu is the usual example.
+# g9-3 | Three kinds of loops | Programming: iteration, FOR, WHILE, REPEAT
+| Loop | Use it when | Tests | Runs at least |
+| FOR ... NEXT | you know how many times | it counts for you | 0 times |
+| WHILE ... ENDWHILE | you do not know how many times | before each round | 0 times |
+| REPEAT ... UNTIL | it must run at least once | after each round | 1 time |
+
+:::run in=12,9,-1 cols=mark,total
+total ← 0
+INPUT mark
+WHILE mark <> -1 DO
+    total ← total + mark
+    INPUT mark
+ENDWHILE
+OUTPUT "Total: ", total
+:::
+
+The value -1 is not a mark. It is a signal that says "I am finished". It is called a *sentinel value* or rogue value. Notice the two INPUT lines: one before the loop to get started, and one at the end of the loop to get the next value.
+
+:::run in=5,0,7 cols=pin,tries
+tries ← 0
+REPEAT
+    INPUT pin
+    tries ← tries + 1
+UNTIL pin = 7 OR tries = 3
+OUTPUT "Tries used: ", tries
+:::
+
+> WHILE goes on while the condition is true. REPEAT goes on until the condition becomes true. They are opposites.
+? You must ask for the names of 30 learners. Which loop fits best?
++ FOR
+- WHILE
+- REPEAT
+- None
+~ You know the number before you start.
+? Which loop always runs at least once?
+- FOR
+- WHILE
++ REPEAT
+- All of them
+~ It tests the condition at the end.
+?t in=3,5,-1 cols=n,count Complete the trace table. The user types 3, 5 and -1.
+:::code
+count ← 0
+INPUT n
+WHILE n <> -1 DO
+    count ← count + 1
+    INPUT n
+ENDWHILE
+OUTPUT count
+:::
+~ The sentinel -1 goes into n but is never counted.
+? What is a sentinel value?
+- The largest value in a list
+- The first value typed
++ A special value that ends the input
+- A constant
+~ Choose a value that can never be real data.
+?o What is printed?
+:::code
+x ← 1
+WHILE x < 20 DO
+    x ← x * 3
+ENDWHILE
+OUTPUT x
+:::
+~ 1, 3, 9, 27. When x is 27 the condition is false and the loop ends.
+# g9-4 | Trace tables like an examiner | Programming: trace tables
+A trace table question gives you an algorithm and some input. You write down each change. Work slowly. The marks are for exactness, not for speed.
+
+## The method
+1. Give each variable a column, and OUTPUT a column.
+2. Put your ruler under line 1. Do only what that line says.
+3. When a variable changes, write the new value in its column.
+4. At a condition, write T or F lightly next to the line. Then go where it sends you.
+5. At the end of a loop, go back and test again. Do not trust your eye. Test it.
+
+:::run in=6,11,4,0 cols=num,big,OUTPUT
+big ← 0
+INPUT num
+WHILE num <> 0 DO
+    IF num > big THEN
+        big ← num
+    ENDIF
+    INPUT num
+ENDWHILE
+OUTPUT big
+:::
+
+This algorithm finds the largest number typed. The name `big` always holds the largest value seen *so far*. When a new number beats it, the new number takes its place.
+
+> Examiners say it every year: learners lose marks because they write the final value only. Show every change.
+?t in=9,4,12,0 cols=num,small The user types 9, 4, 12 and 0. Trace the algorithm that finds the smallest number.
+:::code
+small ← 999
+INPUT num
+WHILE num <> 0 DO
+    IF num < small THEN
+        small ← num
+    ENDIF
+    INPUT num
+ENDWHILE
+:::
+~ small begins very high so that the first real number always beats it.
+?t cols=a,b,OUTPUT Trace this algorithm.
+:::code
+a ← 2
+b ← 10
+REPEAT
+    a ← a + 3
+    b ← b - a
+UNTIL b < 0
+OUTPUT a
+:::
+~ a is 2, 5, 8. b is 10, 5, -3. Then the loop ends and 8 is printed.
+? Why does the algorithm for the largest number begin with big ← 0?
+- To count the numbers
++ So that the first number typed can beat it
+- To end the loop
+- Because every variable must be 0
+~ It works when all numbers are positive. If numbers can be negative, start with the first number typed.
+?o in=5,10,15,0 What does this print for 5, 10, 15, 0?
+:::code
+s ← 0
+c ← 0
+INPUT n
+WHILE n <> 0 DO
+    s ← s + n
+    c ← c + 1
+    INPUT n
+ENDWHILE
+OUTPUT s / c
+:::
+~ 30 divided by 3 is 10. This is an average.
+# g9-5 | Writing an algorithm from a story | Programming: developing algorithms
+In the exam you get a short story and must write the algorithm. Do not start to write at once. Spend one minute on a plan.
+
+## The five questions
+1. What goes in? How many values? How do I know when to stop?
+2. What must come out?
+3. What must I remember while it runs? (totals, counts, the largest so far)
+4. What decisions are there?
+5. Which loop fits?
+
+## An example
+*A taxi driver types the number of passengers on each of the 5 trips of the day. Print the total number of passengers and how many trips were full (15 passengers).*
+
+- In: passengers, 5 times, so a FOR loop
+- Out: total and full trips
+- Remember: total, full, both start at 0
+- Decision: is passengers equal to 15?
+
+:::run in=15,9,15,12,7 cols=passengers,total,full
+total ← 0
+full ← 0
+FOR trip ← 1 TO 5
+    INPUT passengers
+    total ← total + passengers
+    IF passengers = 15 THEN
+        full ← full + 1
+    ENDIF
+NEXT trip
+OUTPUT "Passengers: ", total
+OUTPUT "Full trips: ", full
+:::
+
+> Marks are given for: starting values, the right loop, the input inside the loop, the decision, the change to each variable, and the output after the loop. Even if you cannot finish, write down the parts you know.
+? In the example, why is OUTPUT after NEXT trip?
++ The answer is only known when all trips are done
+- OUTPUT may never be in a loop
+- To save paper
+- It makes no difference
+~ Inside the loop it would print five times.
+? "Read numbers until the user types 0." Which loop fits best?
+- FOR
++ WHILE
+- No loop
+- CASE
+~ You do not know how many numbers there will be.
+? "Count how many learners are taller than 170 cm." What must you remember while it runs?
+- The tallest learner
++ A counter that starts at 0
+- All the heights
+- The number 170 only
+~ Add 1 to the counter each time the condition is true.
+? What do you do when you cannot finish the whole algorithm in the exam?
+- Leave it blank
+- Write only the title
++ Write the parts you know: starting values, input, output
+- Write it in Afrikaans
+~ Each correct part can earn a mark.
+# g9-6 | From pseudocode to Python | Translating an algorithm into code
+*Python* is a real programming language. It is used at universities, banks, by scientists and by film makers. It is close to pseudocode, so you already know most of it.
+
+| Pseudocode | Python |
+| x ← 5 | `x = 5` |
+| INPUT name | `name = input()` |
+| INPUT age (a whole number) | `age = int(input())` |
+| OUTPUT "Hi ", name | `print("Hi", name)` |
+| IF x = 5 THEN | `if x == 5:` |
+| ELSE | `else:` |
+| x <> 5 | `x != 5` |
+| FOR i ← 1 TO 5 | `for i in range(1, 6):` |
+| WHILE x < 5 DO | `while x < 5:` |
+| 17 DIV 5, 17 MOD 5 | `17 // 5`, `17 % 5` |
+
+There is no ENDIF or NEXT in Python. The spaces at the start of a line show what belongs together. Four spaces is the custom. Order is part of the language.
+
+:::py in=15,9,15
+total = 0
+for trip in range(1, 4):
+    passengers = int(input("Passengers: "))
+    total = total + passengers
+print("Total:", total)
+:::
+
+Two things catch everyone. `range(1, 4)` gives 1, 2, 3 and stops before 4. And `=` stores a value, while `==` asks a question.
+
+> Write the pseudocode first, then translate it line by line. Go to the Python track when you are ready for more.
+? Which Python line asks whether x is 10?
+- if x = 10:
++ if x == 10:
+- if x <> 10:
+- if x is 10 then
+~ One equals sign stores. Two ask.
+? Which numbers does range(1, 6) give?
+- 1 to 6
++ 1 to 5
+- 0 to 6
+- 0 to 5
+~ It stops before the last number.
+? What shows which lines are inside a loop in Python?
+- ENDFOR
+- Brackets
++ The spaces at the start of the line
+- Capital letters
+~ This is called indentation.
+? What does input() always give you?
+- A whole number
++ Text (a string)
+- TRUE or FALSE
+- Nothing
+~ Use int(input()) for a whole number.
+== Networks and the Internet
+# g9-7 | Sending data | Communication and networking: data transmission
+When data travels between two devices, we describe it in three ways.
+
+| Direction | Meaning | Example |
+| Simplex | One way only | Radio broadcast |
+| Half duplex | Both ways, but one at a time | Walkie-talkie |
+| Full duplex | Both ways at the same time | Phone call |
+
+*Serial* transmission sends one bit after another along one wire. It is good for long distances. *Parallel* transmission sends several bits side by side on several wires. It works over short distances, because over long ones the bits arrive at slightly different times.
+
+*Synchronous* transmission keeps both sides in time with a clock. *Asynchronous* transmission sends each character with a start bit and a stop bit.
+
+## Did it arrive in one piece?
+A *parity bit* is an extra bit that makes the number of 1s even (even parity) or odd (odd parity). The receiver counts the 1s. If the count is wrong, the data was changed on the way.
+
+| 7 data bits | Number of 1s | Even parity bit | Sent |
+| 1011000 | 3 | 1 | 1 1011000 |
+| 1100110 | 4 | 0 | 0 1100110 |
+
+> Parity cannot find the error if two bits have changed, because the count is then even again.
+? A phone call is an example of which transmission?
+- Simplex
+- Half duplex
++ Full duplex
+- Parallel
+~ Both people can talk at the same time.
+?= Even parity is used. The seven data bits are 1010101. What is the parity bit?
+= 0
+~ There are four 1s. That is already even.
+? A system uses even parity. Which byte arrived with an error?
+- 11000011
++ 10110011
+- 00000000
+- 11111111
+~ 10110011 has five 1s, which is odd.
+? Why is parallel transmission not used over long distances?
+- It is too slow
++ The bits may arrive at different times
+- It can only send numbers
+- It needs no cable
+~ This problem is called skew.
+# g9-8 | Networks: cables, devices and shapes | Communication and networking: networks
+A *network* is two or more computers joined so that they can share files, printers and an Internet connection.
+
+| Type | Area | Example |
+| LAN, Local Area Network | One building or site | Your school lab |
+| WAN, Wide Area Network | Towns, countries | The Internet; a bank's branches |
+| WLAN, Wireless LAN | One site, no cables | Wi-Fi at home |
+
+## The devices
+- *NIC* (network interface card): joins one computer to the network.
+- *Switch*: joins the devices of one LAN and sends data only to the right one.
+- *Router*: joins networks to each other, such as your LAN to the Internet.
+- *Modem*: changes signals so that data can travel on a phone line or other link.
+
+## The shape: topology
+| Topology | How it looks | Good | Bad |
+| Bus | All on one main cable | Cheap, little cable | A break in the cable stops everything |
+| Star | Each one to a central switch | One broken cable affects one computer | If the switch fails, everything stops |
+| Ring | Each one to the next, in a circle | No collisions | One break can stop the ring |
+
+## The media
+Copper cable is cheap. *Fibre optic* uses light: very fast, over long distances, and hard to tap. Wireless needs no cables, but walls weaken it and it must be protected with a password.
+
+> Know one advantage and one disadvantage of each topology. That is how the question is usually asked.
+? Which device joins your school LAN to the Internet?
+- Switch
+- NIC
++ Router
+- Printer
+~ A router joins different networks.
+? One cable breaks in a star network. What happens?
+- The whole network stops
++ Only one computer loses its connection
+- Nothing at all
+- The switch breaks
+~ Every computer has its own cable.
+? Which medium uses light?
+- Copper
++ Fibre optic
+- Wi-Fi
+- Bluetooth
+~ Light pulses travel along a thin glass fibre.
+?= A bank joins its branches in Oshakati, Rundu and Windhoek. Which type of network is it? Give the short name.
+= wan|wide area network
+~ It covers a wide area.
+# g9-9 | The Internet, email and web pages | Internet and e-mail
+The *Internet* is the worldwide network of networks: cables, routers, satellites. The *World Wide Web* is the collection of pages that you read through it. Email and video calls also use the Internet, but they are not the web.
+
+| Word | Meaning |
+| Browser | Program that shows web pages, such as Chrome or Firefox |
+| Search engine | Website that finds pages, such as Google |
+| URL | The address of a page |
+| ISP | Internet Service Provider, the company that connects you |
+| Hyperlink | Text or picture that takes you to another page |
+| HTML | The language that describes web pages |
+
+## Good email manners
+- Write a subject that says what the message is about.
+- Greet the person, be polite, and keep it short.
+- *CC* sends a copy that everybody can see. *BCC* sends a copy that the others cannot see.
+- Do not open an attachment that you did not expect.
+
+## Is this page true?
+Anybody can write anything. Ask: who wrote it, when, and why? Do two other sources that do not copy each other say the same?
+
+> Copying words from the web and saying they are yours is *plagiarism*. Write in your own words and say where you found the facts.
+? What is the difference between the Internet and the World Wide Web?
+- There is none
++ The Internet is the network, and the web is the pages on it
+- The web is older
+- The Internet is only for email
+~ This question comes back up to AS level.
+? You email 30 parents and do not want them to see each other's addresses. What do you use?
+- CC
++ BCC
+- Reply all
+- The subject line
+~ The B stands for blind.
+? Which one is a browser?
+- Google search
++ Firefox
+- HTML
+- Gmail
+~ Google is a search engine that you open in a browser.
+? What is plagiarism?
+- Sending spam
++ Using other people's work as if it is your own
+- Breaking a password
+- Copying your own file
+~ Give credit to your sources.
+== Computers and people
+# g9-10 | Viruses, threats and protection | Social and economic implications: security
+| Threat | What it does |
+| Virus | Copies itself when you open an infected file, and does damage |
+| Worm | Spreads by itself through a network |
+| Trojan horse | Looks useful but does harm in secret |
+| Spyware | Watches what you do and sends it to somebody |
+| Ransomware | Locks your files and demands money |
+| Phishing | A false message that tricks you into giving your password |
+
+## Protection
+- Install *anti-virus* software and keep it up to date.
+- Use a *firewall*. It checks what comes in and goes out of a network.
+- Use a long password with words, numbers and signs. Use a different one for each service.
+- Make *backups*: copies kept in another place. A copy on the same disk is not a backup.
+- Use *access rights*, so that people only see what they need.
+- Lock the room. Thieves also carry computers away.
+
+## If you get a strange message
+Stop. Do not click. Nobody from the bank will ask for your PIN or password. Ask an adult or your teacher.
+
+> Security protects data from being lost, changed or seen by the wrong people. Privacy is the right to decide who may know things about you.
+? A message says you won a car and must type your banking PIN. What is this?
+- A virus
++ Phishing
+- A firewall
+- A backup
+~ It tries to trick you into giving away a secret.
+? Which one spreads through a network by itself?
+- Virus
++ Worm
+- Trojan horse
+- Backup
+~ A virus needs you to open something. A worm does not.
+? Which is the best backup?
+- A copy in the same folder
+- A copy on the same disk
++ A copy kept in another building or online
+- No copy, but a strong password
+~ Fire or theft can take the computer and everything near it.
+? What does a firewall do?
+- Cools the computer
++ Checks data that enters and leaves a network
+- Prints files
+- Makes backups
+~ It blocks traffic that breaks its rules.
+# g9-11 | Computers in our lives | Social and economic implications
+Computers bring good things and bad things. In the exam, give both sides, and give a real example for each.
+
+| Area | Good | Not so good |
+| Work | New jobs: programmers, technicians, data analysts | Some jobs disappear or change |
+| Money | Buy airtime or pay school fees by phone | Fraud, and people without a phone are left out |
+| Health | Records and X-rays reach a far clinic quickly | Private facts can leak |
+| School | Lessons and past papers online | Distraction, and schools without electricity |
+| Environment | Less paper, fewer trips | Electronic waste, and energy use |
+
+## Your behaviour online
+- Say online only what you would say to the person's face.
+- Never share a photo of somebody without asking.
+- *Cyberbullying* is a serious matter. Keep the messages, block the person, and tell an adult you trust.
+- What you post can stay for ever. A future employer may read it.
+
+> If somebody online makes you feel afraid or ashamed, it is not your fault. Talk to an adult. In Namibia you can call Childline free on 116.
+? Which is a disadvantage of paying by phone?
+- It is quick
+- You do not carry cash
++ People can be tricked into sending money to thieves
+- You can pay at night
+~ This is a kind of fraud.
+? What is e-waste?
+- Too many emails
++ Old electronic devices that are thrown away
+- Slow Internet
+- Wasted time online
+~ They contain metals that poison soil and water, so they must be recycled.
+? Somebody is cyberbullying your friend. What is the best advice?
+- Answer with worse words
+- Keep quiet about it
++ Keep the messages, block the person, tell a trusted adult
+- Delete everything and say nothing
+~ The messages are the proof.
+# g9-12 | Spreadsheets that think | Spreadsheets: functions
+| Function | What it gives |
+| =SUM(B2:B6) | The total |
+| =AVERAGE(B2:B6) | The average |
+| =MAX(B2:B6) | The largest value |
+| =MIN(B2:B6) | The smallest value |
+| =COUNT(B2:B6) | How many cells hold a number |
+| =IF(B2>=50,"Pass","Fail") | One of two answers |
+
+`IF` in a spreadsheet is the same IF that you know: a condition, what to do when it is true, and what to do when it is false.
+
+## Copying formulas
+When you copy =B2*C2 one row down, it becomes =B3*C3. This is a *relative* reference. If a cell must stay the same, put dollar signs: =B2*$F$1. This is an *absolute* reference. Use it for one fixed value, such as a VAT rate.
+
+## Charts
+- Bar or column chart: to compare things
+- Line graph: to show change over time
+- Pie chart: to show parts of a whole
+
+> Before you print, look at the print preview. Order includes not wasting paper.
+? What does =IF(C4>=50,"Pass","Fail") show when C4 is 50?
++ Pass
+- Fail
+- 50
+- An error
+~ 50 is greater than or equal to 50.
+? =B2*$F$1 is copied from row 2 to row 5. What does it become?
+- =B2*$F$1
++ =B5*$F$1
+- =B5*$F$4
+- =B2*F4
+~ B2 is relative and moves. $F$1 is absolute and stays.
+? Which chart shows the rainfall of each month in a year best?
+- Pie chart
++ Line graph
+- No chart
+- A photo
+~ It shows change over time.
+?= Write a formula that finds the smallest value in the cells A1 to A10.
+= =MIN(A1:A10)|MIN(A1:A10)
+~ MIN is short for minimum.
+# g9-13 | The Grade 9 project | Programming project: algorithm, flowchart, trace table
+For the Grade 9 project you hand in four things: *pseudocode*, a *list of variables*, a *flowchart* and a *trace table*. Together they prove that you understand your own algorithm.
+
+## An example: the tuck shop
+*The shop sells pies at N$ 25. If somebody buys more than 3, they get N$ 10 off.*
+
+| Variable | Type | Holds |
+| pies | INTEGER | How many pies are bought |
+| cost | INTEGER | The amount to pay |
+
+:::run in=4 cols=pies,cost,OUTPUT
+INPUT pies
+cost ← pies * 25
+IF pies > 3 THEN
+    cost ← cost - 10
+ENDIF
+OUTPUT cost
+:::
+
+:::flow
+INPUT pies
+cost ← pies * 25
+IF pies > 3 THEN
+    cost ← cost - 10
+ENDIF
+OUTPUT cost
+:::
+
+## Check before you hand in
+- Does each variable in the pseudocode appear in the list?
+- Does the flowchart use the right shapes, with Yes and No on the diamonds?
+- Did you trace at least two inputs, one for each path?
+- Is your name on every page, and are the pages in order?
+
+> In the Lab you can write your own algorithm, and the website draws the flowchart and the trace table. Use it to check the ones that you made by hand.
+? A project needs a trace for each path. How many paths does the tuck shop algorithm have?
+- 1
++ 2
+- 3
+- 4
+~ With the discount and without it.
+?t in=2 cols=pies,cost,OUTPUT The user types 2. Complete the trace table.
+:::code
+INPUT pies
+cost ← pies * 25
+IF pies > 3 THEN
+    cost ← cost - 10
+ENDIF
+OUTPUT cost
+:::
+~ 2 is not more than 3, so there is no discount.
+? What belongs in a list of variables?
+- Only the names
++ The name, the data type, and what it holds
+- The answers
+- The colours used
+~ Anybody should understand your algorithm from this list.

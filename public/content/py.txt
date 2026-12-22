@@ -1,0 +1,587 @@
+== First steps
+# p-1 | Hello, Python | Print, comments and order
+You can read an algorithm, trace it and write one. Now you make the computer do it for real. *Python* was made by Guido van Rossum to be easy to read. The same language runs websites, science and artificial intelligence.
+
+Press *Run*. Then change the words and run it again.
+
+:::py
+# This is a comment. Python skips it.
+print("Hello, Namibia!")
+print("5 + 3 =", 5 + 3)
+print("=" * 20)
+:::
+
+- `print()` is OUTPUT. Text goes in quotes. Sums do not.
+- `#` begins a comment, for people.
+- Python does one line at a time from top to bottom, exactly like pseudocode.
+
+## Reading error messages
+Errors are not a punishment. They tell you the line and the reason. Read the last line of the message first, then go to that line. Often the mistake is one line higher.
+
+> Type the examples yourself. Fingers learn too. Copying and pasting teaches you nothing.
+? What does print("4 + 4") show?
+- 8
++ 4 + 4
+- "8"
+- An error
+~ Inside quotes it is only text.
+? Which line is a comment?
+- print("note")
++ # check the price
+- "check the price"
+- comment: price
+~ Python skips everything after #.
+? You see an error on line 6, but line 6 looks right. What do you do?
+- Delete line 6
++ Look at the end of line 5
+- Restart the computer
+- Give up
+~ A missing bracket on line 5 is often noticed only on line 6.
+# p-2 | Variables and input | Data types, input and conversion
+| Pseudocode | Python |
+| DECLARE age : INTEGER | not needed |
+| age ← 15 | `age = 15` |
+| INPUT name | `name = input("Name: ")` |
+| INPUT age | `age = int(input("Age: "))` |
+| INPUT price | `price = float(input("Price: "))` |
+
+`input()` always gives *text*. Use `int()` for whole numbers and `float()` for decimals.
+
+:::py in=Selma,15
+name = input("Name: ")
+age = int(input("Age: "))
+print("Hi", name)
+print(f"Next year you will be {age + 1}.")
+:::
+
+The letter `f` before the quotes lets you put values into the text with curly brackets. `{price:.2f}` shows two decimals, which is what you want for money.
+
+| Python type | Pseudocode | Example |
+| int | INTEGER | 15 |
+| float | REAL | 3.75 |
+| str | STRING | "Oshakati" |
+| bool | BOOLEAN | True |
+
+> If "5" + "3" gives 53, you forgot int(). Python joined two texts.
+? What does input() give?
+- An int
++ A str
+- A float
+- A bool
+~ Always text, even if the user types digits.
+? a = "5" and b = "3". What is a + b?
+- 8
++ 53
+- An error
+- 15
+~ With text, + joins.
+? How do you print price with two decimals?
+- print(price.2)
++ print(f"{price:.2f}")
+- print(price, 2)
+- print("price:2")
+~ .2f means two digits after the point.
+# p-3 | Decisions | Selection: if, elif, else
+:::py in=72
+mark = int(input("Mark: "))
+if mark < 0 or mark > 100:
+    print("Not a valid mark")
+elif mark >= 80:
+    print("A")
+elif mark >= 70:
+    print("B")
+else:
+    print("Keep working")
+:::
+
+- Each condition line ends with a colon `:`
+- Lines that belong to it are moved in by four spaces
+- `elif` means ELSE IF. Python stops at the first one that is true.
+- `==` equal, `!=` not equal, `and`, `or`, `not` in small letters
+
+Python can do something that pseudocode cannot: `if 13 <= age <= 18:` works just as in mathematics.
+
+> The colon and the spaces are not decoration. They are how Python knows what is inside the if.
+? What is wrong with: if x = 5:
+- Nothing
++ It needs == in place of =
+- It needs THEN
+- It needs brackets
+~ One = stores a value. Two ask a question.
+? The mark is 85. How many letters does the example print?
++ One
+- Two
+- Three
+- None
+~ After the first true condition the rest is skipped.
+? What does elif mean?
+- End if
++ Else if
+- Every if
+- An error
+~ It is checked only when all the conditions above it were false.
+== Loops and text
+# p-4 | Loops | Iteration: for and while
+| Pseudocode | Python |
+| FOR i ← 1 TO 5 | `for i in range(1, 6):` |
+| FOR i ← 0 TO 4 | `for i in range(5):` |
+| FOR i ← 10 TO 1 STEP -1 | `for i in range(10, 0, -1):` |
+| WHILE x <> 0 DO | `while x != 0:` |
+
+:::py in=62,45,90,0
+total = 0
+count = 0
+mark = int(input("Mark, 0 to stop: "))
+while mark != 0:
+    total += mark        # the same as total = total + mark
+    count += 1
+    mark = int(input("Mark, 0 to stop: "))
+if count > 0:
+    print("Average:", round(total / count, 1))
+:::
+
+Python has no REPEAT ... UNTIL. Use `while True:` with `break`:
+
+:::py in=3,12
+while True:
+    n = int(input("A number from 1 to 10: "))
+    if n >= 1 and n <= 10:
+        break
+    print("Try again")
+print("Thank you,", n)
+:::
+
+`break` leaves the loop at once.
+
+> range stops one before its last number. range(1, 6) is 1, 2, 3, 4, 5. Say it aloud until it is boring.
+? Which numbers does range(4) give?
+- 1, 2, 3, 4
++ 0, 1, 2, 3
+- 0, 1, 2, 3, 4
+- 4
+~ It starts at 0 and stops before 4.
+? What does total += 5 mean?
+- total is 5
++ Add 5 to total
+- Compare total with 5
+- Print total 5 times
+~ It is short for total = total + 5.
+? Which one is the Python form of REPEAT ... UNTIL n = 0?
++ while True: ... if n == 0: break
+- for n in range(0):
+- until n == 0:
+- repeat n:
+~ The body runs once at least, and break leaves at the end.
+# p-5 | Working with text | Strings
+A string is a row of characters. The first one has index 0.
+
+| | H | i | l | m | a |
+| Index | 0 | 1 | 2 | 3 | 4 |
+
+:::py
+name = "Hilma"
+print(name[0], name[4], len(name))
+print(name[1:4])          # from 1, stop before 4
+print(name.upper(), name.lower())
+for letter in name:
+    print(letter, end=" ")
+print()
+print("a" in name, name.count("l"), name.replace("H", "W"))
+:::
+
+| Method | Gives |
+| `s.isdigit()` | True if all characters are digits |
+| `s.split(",")` | A list of the parts |
+| `s.strip()` | Without spaces at both ends |
+| `ord("A")`, `chr(65)` | The code of a character, and back |
+
+## From an exam: check a phone number
+:::py in=0811234567
+number = input("Cell number: ")
+if len(number) == 10 and number.isdigit() and number.startswith("08"):
+    print("Looks right")
+else:
+    print("Not a valid number")
+:::
+
+> In pseudocode MID(s, 1, 1) is the first letter. In Python it is s[0]. Watch out when you translate.
+?= s = "Etosha". What is s[2]?
+= o
+~ E is 0, t is 1, o is 2.
+? What does "Windhoek"[0:4] give?
+- Windh
++ Wind
+- indh
+- W
+~ From 0, stop before 4.
+? Which test accepts only digits?
++ s.isdigit()
+- s.split()
+- len(s)
+- s.upper()
+~ It is True only if every character is a digit.
+== Structures and modules
+# p-6 | Lists | Arrays in Python
+A *list* is Python's array. It begins at index 0 and can grow.
+
+:::py
+towns = ["Rundu", "Outapi", "Lüderitz"]
+towns.append("Opuwo")
+print(towns[0], len(towns))
+towns.sort()
+for town in towns:
+    print("-", town)
+for i in range(len(towns)):
+    print(i, towns[i])
+:::
+
+| Code | Does |
+| `a.append(x)` | Adds x at the end |
+| `a.pop()` | Removes the last item and gives it back (a stack!) |
+| `a.pop(0)` | Removes the first item (a queue!) |
+| `a.insert(i, x)` | Puts x at index i |
+| `sum(a)`, `max(a)`, `min(a)`, `len(a)` | Total, largest, smallest, number |
+| `[[1, 2], [3, 4]]` | A two-dimensional list: `a[1][0]` is 3 |
+
+> In an exam, write the loop for the total or the maximum yourself, unless the question allows sum() or max(). The marks are for the algorithm.
+? a = [4, 8, 15]. What is a[1]?
+- 4
++ 8
+- 15
+- An error
+~ Index 0 is 4, index 1 is 8.
+? a = [4, 8, 15]. What does a[3] give?
+- 15
+- 0
++ An error: index out of range
+- 3
+~ The last index is len(a) - 1, which is 2.
+? Which pair makes a list work as a stack?
++ append() and pop()
+- append() and pop(0)
+- insert() and sort()
+- sum() and max()
+~ Add at the end, remove from the end: last in, first out.
+# p-7 | Functions | Subroutines and parameters
+:::py in=80,3
+def with_discount(amount):
+    """Members get 10% off above N$200."""
+    if amount > 200:
+        return amount * 0.9
+    return amount
+
+def slip(total):
+    print(f"To pay: N${total:.2f}")
+
+price = float(input("Price: "))
+number = int(input("How many? "))
+slip(with_discount(price * number))
+:::
+
+- `def` makes a function. `return` gives a value back and ends the function.
+- A function without `return` is what pseudocode calls a PROCEDURE.
+- Variables made inside a function are *local*.
+
+## One job for each function
+Good functions are short and do one thing. If you need the word "and" to describe a function, it should probably be two functions.
+
+> return is not print. print shows a value to a person. return gives a value to the program.
+? What does this print? def f(x): return x * 2 ... print(f(4) + 1)
+- 4
+- 8
++ 9
+- 81
+~ f(4) is 8, plus 1.
+? What does a function give back if it has no return?
+- 0
++ None
+- An error
+- The last variable
+~ None is Python's way to say "nothing".
+? Why do programmers divide a program into functions?
+- To make it longer
++ To write code once, test it alone and use it many times
+- Because Python needs it
+- To hide errors
+~ This is the same reason as for modules in Theme 3.
+# p-8 | Dictionaries and records | Records and look-up
+A *dictionary* stores values under names (keys) and not under numbers. It is like a VLOOKUP in one line.
+
+:::py in=pie
+prices = {"pie": 25, "juice": 12, "apple": 5}
+item = input("What would you like? ")
+if item in prices:
+    print(item, "costs N$", prices[item])
+else:
+    print("We do not sell that")
+
+prices["water"] = 10          # add
+prices["pie"] = 27            # change
+for name, price in prices.items():
+    print(name, price)
+:::
+
+A dictionary can also be a *record*, and a list of dictionaries is a small table:
+
+:::py
+learners = [
+    {"name": "Tuli", "grade": 11, "mark": 71},
+    {"name": "Ben",  "grade": 12, "mark": 58},
+]
+for l in learners:
+    if l["mark"] >= 60:
+        print(l["name"], "passed the target")
+:::
+
+> A key can exist only once. If you store it again, the old value is replaced.
+? d = {"a": 1, "b": 2}. What is d["b"]?
+- 1
++ 2
+- b
+- An error
+~ You look it up by its key.
+? How do you test whether "x" is a key in d?
++ "x" in d
+- d.x
+- d["x"] == True
+- find x
+~ Test first, because d["x"] gives an error when the key does not exist.
+? Which structure fits "find the price by the name of the item" best?
+- A string
+- An int
++ A dictionary
+- A stack
+~ The name is the key and the price is the value.
+# p-9 | Files and errors | File handling and exceptions
+Variables are lost when the program ends. A *file* keeps data.
+
+:::py
+with open("marks.txt", "w") as f:      # w = write (a new file)
+    f.write("Tuli,71\n")
+    f.write("Ben,58\n")
+
+with open("marks.txt", "a") as f:      # a = append (add at the end)
+    f.write("Anna,90\n")
+
+total = 0
+with open("marks.txt") as f:           # read
+    for line in f:
+        name, mark = line.strip().split(",")
+        total += int(mark)
+        print(name, "has", mark)
+print("Total:", total)
+:::
+
+`"\n"` means "go to a new line". `with` closes the file for you.
+
+## Catch errors before they stop the program
+:::py in=ten
+try:
+    n = int(input("A number: "))
+    print(100 / n)
+except ValueError:
+    print("Please type digits only")
+except ZeroDivisionError:
+    print("Zero is not allowed")
+:::
+
+> On this website files live only until you leave the page. On your own computer they stay on the disk.
+? Which mode adds to the end of a file and keeps the old data?
+- "w"
++ "a"
+- "r"
+- "x"
+~ "w" starts again with an empty file.
+? What does strip() do to "Tuli,71\n"?
++ Removes the new-line sign at the end
+- Splits it at the comma
+- Makes capitals
+- Deletes the line
+~ Then split(",") makes two parts.
+? int("ten") causes which error?
+- ZeroDivisionError
++ ValueError
+- SyntaxError
+- NameError
+~ The type is right (text), but its value cannot become a number.
+== Programs that solve problems
+# p-10 | Searching and sorting in Python | Algorithms in code
+Write these by hand until you can do it without looking. Later you may use `sorted()` and `in`.
+
+:::py in=36
+def binary_search(a, target):
+    low = 0
+    high = len(a) - 1
+    looks = 0
+    while low <= high:
+        mid = (low + high) // 2
+        looks += 1
+        if a[mid] == target:
+            print("Looks:", looks)
+            return mid
+        if a[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+numbers = [8, 10, 15, 21, 36, 48, 60]
+print("Index:", binary_search(numbers, int(input("Find: "))))
+:::
+
+:::py
+def bubble_sort(a):
+    done = False
+    while not done:
+        done = True
+        for i in range(len(a) - 1):
+            if a[i] > a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]     # swap without temp
+                done = False
+
+marks = [7, 2, 9, 4]
+bubble_sort(marks)
+print(marks)
+:::
+
+Python can swap two values in one line. In pseudocode and in most other languages you need Temp.
+
+> A function that finds nothing should say so clearly. Here -1 means "not in the list", because no index is negative.
+? What must be true of the list before binary_search is called?
++ It is sorted
+- It is short
+- It has no text
+- It has an odd length
+~ Otherwise the wrong half is thrown away.
+? What does // do in (low + high) // 2?
+- Divides exactly
++ Divides and keeps the whole part
+- Makes a comment
+- Gives the remainder
+~ An index must be a whole number.
+? Why does the loop in bubble_sort stop at len(a) - 1?
+- To save time only
++ Because a[i + 1] must still exist
+- Because the last item is always right
+- It is a mistake
+~ At the last index there is no next item.
+# p-11 | Classes and objects | Object-oriented programming
+A *class* is a plan. An *object* is one thing made from the plan.
+
+:::py
+class Account:
+    def __init__(self, owner):
+        self.owner = owner          # attributes
+        self.balance = 0
+
+    def deposit(self, amount):      # methods
+        if amount > 0:
+            self.balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+        else:
+            print("Not enough money")
+
+class SavingsAccount(Account):      # inheritance
+    def add_interest(self, rate):
+        self.balance += self.balance * rate
+
+a = SavingsAccount("Ndapewa")
+a.deposit(500)
+a.add_interest(0.1)
+a.withdraw(800)
+print(a.owner, "has N$", a.balance)
+:::
+
+- `__init__` runs when an object is made. It is the *constructor*.
+- `self` means "this object".
+- `SavingsAccount` takes over everything from Account and adds a method.
+
+> The methods protect the data. Nobody should change balance directly: they must use deposit or withdraw. This is encapsulation.
+? What is self?
+- The class
++ The object that the method works on
+- The programmer
+- A type
+~ a.deposit(500) puts a into self.
+? What does __init__ do?
+- Ends the program
++ Sets up a new object
+- Prints the object
+- Copies the class
+~ It is called by itself when you write Account("Ndapewa").
+? SavingsAccount(Account) means:
++ SavingsAccount inherits from Account
+- Account inherits from SavingsAccount
+- They are the same
+- Account is a parameter
+~ The parent stands between the brackets.
+# p-12 | A complete program: the tuck shop | Project
+A bigger program is only small parts in good order. Read this one from the bottom: the main loop is short, because each job has its own function.
+
+:::py in=1,pie,2,1,juice,1,2,3
+prices = {"pie": 25, "juice": 12, "apple": 5}
+sales = []
+
+def sell():
+    item = input("Item: ").strip().lower()
+    if item not in prices:
+        print("We do not sell that")
+        return
+    number = int(input("How many? "))
+    cost = prices[item] * number
+    sales.append((item, number, cost))
+    print(f"To pay: N${cost}")
+
+def report():
+    total = 0
+    for item, number, cost in sales:
+        print(f"{item:<8}{number:>3}{cost:>6}")
+        total += cost
+    print("Total: N$", total)
+
+while True:
+    print("1 Sell   2 Report   3 Stop")
+    choice = input("Choose: ")
+    if choice == "1":
+        sell()
+    elif choice == "2":
+        report()
+    elif choice == "3":
+        break
+    else:
+        print("Choose 1, 2 or 3")
+:::
+
+## Make it yours
+Copy it to the Lab and add one thing at a time. Test after each change.
+
+1. A clear message if somebody types "two" for the number.
+2. Stock: each sale lowers it, and you cannot sell more than you have.
+3. A report of the best-selling item.
+4. Save the sales to a file.
+
+## Where next?
+Install Python on a computer from python.org, with an editor such as IDLE, Thonny or VS Code. Build something small that helps somebody you know: a price list for an aunt's stall, a timetable for your team. That teaches you more than ten tutorials.
+
+> A finished small program is worth more than a large one that you never finish.
+? Why is the main loop so short?
+- The program is weak
++ Each job is in its own function
+- Python hides the rest
+- It has no input
+~ You can read what the program does without reading how.
+? What does return do in sell() when the item is not sold?
+- Ends the program
++ Leaves the function early
+- Repeats the question
+- Deletes the item
+~ The rest of sell() is skipped, and the menu comes back.
+? What is the best way to add new features?
+- All at once
++ One at a time, with a test after each
+- Only on paper
+- Without testing
+~ If something breaks, you know which change did it.

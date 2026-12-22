@@ -1,0 +1,1077 @@
+== Algorithms and data structures (Themes 3.2, 3.3 and 2.1)
+# a-1 | Arrays | 2.1 Data types and data structures
+An *array* holds many values of one data type under one name. The *index* says which one. In exam papers the first index may be 0 or 1. Always read the declaration.
+
+:::run cols=i,total
+DECLARE rain : ARRAY[1:5] OF INTEGER
+rain ← [12, 0, 7, 31, 4]
+total ← 0
+FOR i ← 1 TO 5
+    total ← total + rain[i]
+NEXT i
+OUTPUT "Average rain: ", total / 5
+:::
+
+## Two dimensions
+A two-dimensional array is a table: `seats[row, column]`. You need a nested loop to visit every cell.
+
+:::run cols=r,c
+DECLARE sales : ARRAY[1:2, 1:3] OF INTEGER
+FOR r ← 1 TO 2
+    FOR c ← 1 TO 3
+        sales[r, c] ← r * 10 + c
+    NEXT c
+NEXT r
+OUTPUT sales[2, 3]
+:::
+
+*Static* structures, such as arrays, have a fixed size, chosen before the program runs. *Dynamic* structures, such as linked lists, grow and shrink while it runs. Static ones are simple and quick to reach by index, but they waste space or fill up.
+
+> The highest index is not always the number of items. An array [0:9] has ten items and its last index is 9.
+? DECLARE A : ARRAY[0:7] OF REAL. How many items can it hold?
+- 7
++ 8
+- 9
+- 0
+~ 0 to 7 is eight positions.
+?t cols=i,big Trace the search for the largest value.
+:::code
+DECLARE A : ARRAY[1:4] OF INTEGER
+A ← [6, 9, 3, 11]
+big ← A[1]
+FOR i ← 2 TO 4
+    IF A[i] > big THEN
+        big ← A[i]
+    ENDIF
+NEXT i
+:::
+~ big starts with the first item, so the method also works for negative numbers.
+? What happens if you read A[12] in an array A[1:10]?
+- You get 0
+- You get A[10]
++ A runtime error: the index is out of range
+- A syntax error
+~ The line is written correctly but cannot be done.
+? Which is an advantage of a static structure?
+- It can grow at any time
++ Any item is reached directly by its index
+- It never wastes memory
+- It can hold different data types
+~ The place of each item can be worked out at once.
+# a-2 | Subroutines and parameters | 3.3 Algorithm design; modular programming
+*Parameters* are the values that a subroutine works with. The names in the heading are the *formal* parameters. The values in the call are the *actual* parameters, or arguments.
+
+| | By value | By reference |
+| What is passed | A copy | The address of the variable itself |
+| Changes inside | Do not reach the caller | Change the caller's variable |
+
+:::run cols=x,y,a,b,t
+PROCEDURE Swap(BYREF a : INTEGER, BYREF b : INTEGER)
+    t ← a
+    a ← b
+    b ← t
+ENDPROCEDURE
+
+x ← 5
+y ← 9
+CALL Swap(x, y)
+OUTPUT x, y
+:::
+
+Take away both words BYREF in the Lab and run it again. Now x and y do not change, because Swap only swapped its own copies.
+
+*Local* variables live only inside their subroutine. *Global* variables can be used everywhere. Use local ones where you can: then a change in one module cannot break another.
+
+## Structure charts
+A *structure chart* shows modules as boxes, from the main one at the top to the smaller ones below. Small arrows show the data (○→) and control flags (●→) that pass between them. A diamond shows selection and a curved arrow shows repetition.
+
+> The value of a function replaces the call. `total ← Tax(100) + 5` first runs Tax, and then adds 5 to its answer.
+? A subroutine must change the caller's variable. How do you pass it?
+- By value
++ By reference
+- As a constant
+- As a comment
+~ It then works on the variable itself.
+?o What is printed?
+:::code
+PROCEDURE Grow(n : INTEGER)
+    n ← n * 2
+ENDPROCEDURE
+size ← 6
+CALL Grow(size)
+OUTPUT size
+:::
+~ n is a copy, so size stays 6.
+?t in=3,4 cols=A,B,C Trace this function for the inputs 3 and 4.
+:::code
+FUNCTION TotalOf(A, B)
+    C ← A + B
+    WHILE A < C
+        A ← A + 1
+        B ← B - A
+    ENDWHILE
+    RETURN B
+ENDFUNCTION
+INPUT p
+INPUT q
+OUTPUT TotalOf(p, q)
+:::
+~ C is 7. A goes 4, 5, 6, 7 and B goes 0, -5, -11, -18. This type of question was in the 2025 paper.
+? Why are local variables safer than global ones?
+- They are faster to type
++ Other parts of the program cannot change them by accident
+- They keep their value for ever
+- They use more memory
+~ This makes modules independent.
+# a-3 | Serial and binary search | 3.2 Algorithms: searching
+A *serial* (linear) search looks at each item from the first to the last. It works on any list.
+
+:::run in=36 cols=i,found
+DECLARE A : ARRAY[1:7] OF INTEGER
+A ← [8, 10, 15, 21, 36, 48, 60]
+INPUT target
+found ← FALSE
+i ← 1
+WHILE found = FALSE AND i <= 7 DO
+    IF A[i] = target THEN
+        found ← TRUE
+    ELSE
+        i ← i + 1
+    ENDIF
+ENDWHILE
+IF found THEN
+    OUTPUT "Position ", i
+ELSE
+    OUTPUT "Not in the list"
+ENDIF
+:::
+
+A *binary* search needs a *sorted* list. It looks at the middle item and throws away the half that cannot contain the answer.
+
+:::run in=36 cols=low,high,mid
+DECLARE A : ARRAY[1:7] OF INTEGER
+A ← [8, 10, 15, 21, 36, 48, 60]
+INPUT target
+low ← 1
+high ← 7
+found ← FALSE
+WHILE found = FALSE AND low <= high DO
+    mid ← (low + high) DIV 2
+    IF A[mid] = target THEN
+        found ← TRUE
+    ELSE
+        IF A[mid] < target THEN
+            low ← mid + 1
+        ELSE
+            high ← mid - 1
+        ENDIF
+    ENDIF
+ENDWHILE
+IF found THEN
+    OUTPUT "Position ", mid
+ELSE
+    OUTPUT "Not in the list"
+ENDIF
+:::
+
+| Items | Serial, at most | Binary, at most |
+| 16 | 16 | 5 |
+| 1 000 | 1 000 | 10 |
+| 1 000 000 | 1 000 000 | 20 |
+
+> Each step of a binary search halves the list. Twenty halvings turn a million items into one.
+? What must be true before you can use a binary search?
+- The list has numbers only
++ The list is sorted
+- The list has an even number of items
+- The item is in the list
+~ Without order you cannot know which half to throw away.
+?t in=10 cols=low,high,mid Trace the binary search for 10.
+:::code
+DECLARE A : ARRAY[1:6] OF INTEGER
+A ← [4, 10, 17, 23, 31, 40]
+INPUT target
+low ← 1
+high ← 6
+found ← FALSE
+WHILE found = FALSE AND low <= high DO
+    mid ← (low + high) DIV 2
+    IF A[mid] = target THEN
+        found ← TRUE
+    ELSE
+        IF A[mid] < target THEN
+            low ← mid + 1
+        ELSE
+            high ← mid - 1
+        ENDIF
+    ENDIF
+ENDWHILE
+:::
+~ mid is 3 (17 is too big), then 1 (4 is too small), then 2.
+? A list of 100 names is not sorted and you search it once. Which search do you choose?
++ Serial, because the list is not sorted
+- Binary, because it is always faster
+- Neither can work
+- Both take one step
+~ Sorting first would take more time than one serial search.
+?= At most how many items does a binary search look at in a sorted list of 31 items?
+= 5
+~ 31, 15, 7, 3, 1: five looks.
+# a-4 | Sorting | 3.2 Algorithms
+The *bubble sort* compares neighbours and swaps them if they are in the wrong order. After each pass the largest value has moved to the end. It stops when a pass makes no swap.
+
+:::run cols=Sorted,Count,Temp
+DECLARE A : ARRAY[0:3] OF INTEGER
+A ← [7, 2, 9, 4]
+Sorted ← FALSE
+WHILE Sorted = FALSE DO
+    Sorted ← TRUE
+    FOR Count ← 0 TO 2
+        IF A[Count] > A[Count + 1] THEN
+            Temp ← A[Count]
+            A[Count] ← A[Count + 1]
+            A[Count + 1] ← Temp
+            Sorted ← FALSE
+        ENDIF
+    NEXT Count
+ENDWHILE
+OUTPUT A
+:::
+
+## The swap needs a third box
+If you write A[Count] ← A[Count + 1] first, the old value of A[Count] is lost. `Temp` keeps it safe. Think of swapping tea and juice between two cups: you need a third cup.
+
+## How much work?
+In the worst case, n items need about n × n comparisons. Ten times more data means about a hundred times more work. The flag `Sorted` saves work when the list is nearly in order.
+
+> The loop goes to the last index minus one, because it compares each item with the next one. If it goes to the last index, it reads outside the array.
+? What is Temp for?
+- Counting the passes
++ Keeping one value safe during the swap
+- Ending the loop
+- Holding the largest value
+~ Without it one of the two values is lost.
+? What does it mean when a whole pass makes no swap?
++ The list is sorted
+- There is an error
+- The list is empty
+- It must begin again
+~ So the algorithm can stop early.
+?o What is the list after ONE pass?
+:::code
+DECLARE A : ARRAY[0:3] OF INTEGER
+A ← [6, 3, 8, 1]
+FOR k ← 0 TO 2
+    IF A[k] > A[k + 1] THEN
+        t ← A[k]
+        A[k] ← A[k + 1]
+        A[k + 1] ← t
+    ENDIF
+NEXT k
+OUTPUT A
+:::
+~ 6 and 3 swap, 6 and 8 stay, 8 and 1 swap. The largest value is now last.
+? To sort from high to low, which condition do you use?
+- A[Count] > A[Count + 1]
++ A[Count] < A[Count + 1]
+- A[Count] = A[Count + 1]
+- Count > Count + 1
+~ Swap when the left one is smaller.
+# a-5 | Stacks and queues | 2.1 Data structures
+A *stack* is Last In, First Out (LIFO), like a pile of plates. You *push* onto the top and *pop* from the top. One pointer is enough: `top`.
+
+A *queue* is First In, First Out (FIFO), like people at a bank. You add at the back (*enqueue*) and remove at the front (*dequeue*). It needs two pointers: `front` and `rear`.
+
+:::run cols=top,item
+DECLARE S : ARRAY[1:4] OF INTEGER
+top ← 0
+
+PROCEDURE Push(value)
+    IF top = 4 THEN
+        OUTPUT "Stack is full"
+    ELSE
+        top ← top + 1
+        S[top] ← value
+    ENDIF
+ENDPROCEDURE
+
+FUNCTION Pop()
+    IF top = 0 THEN
+        OUTPUT "Stack is empty"
+        RETURN 0
+    ENDIF
+    item ← S[top]
+    top ← top - 1
+    RETURN item
+ENDFUNCTION
+
+CALL Push(25)
+CALL Push(40)
+OUTPUT Pop()
+CALL Push(7)
+OUTPUT Pop()
+OUTPUT Pop()
+:::
+
+| Error | Meaning |
+| Overflow | Push onto a full stack |
+| Underflow | Pop from an empty stack |
+
+## Where they are used
+Stacks: Undo, the Back button, remembering where to return to after a subroutine. Queues: print jobs, key presses waiting in a buffer.
+
+In a *circular queue* the rear goes back to index 1 (or 0) after the last place, so that empty places are used again: `rear ← rear MOD size + 1`.
+
+> After a pop the old value is often still in the array. Only the pointer moved. Examiners like to ask this.
+? 3, 8 and 5 are pushed onto an empty stack. Then two values are popped. What is on top now?
++ 3
+- 8
+- 5
+- Nothing
+~ 5 leaves first, then 8.
+? A, B and C join an empty queue. Which one leaves first?
++ A
+- B
+- C
+- Any of them
+~ First in, first out.
+? What must you test before a pop?
+- Whether the stack is full
++ Whether the stack is empty
+- Whether the value is positive
+- Nothing
+~ Popping an empty stack is underflow.
+?o What is printed?
+:::code
+size ← 5
+rear ← 5
+rear ← rear MOD size + 1
+OUTPUT rear
+:::
+~ 5 MOD 5 = 0, plus 1 is 1. The rear goes round to the front.
+# a-6 | Linked lists | 2.1 Data structures
+A *linked list* is made of *nodes*. Each node holds data and a *pointer*: the index or address of the next node. A *start pointer* shows where to begin. The last node has a *null* pointer.
+
+| Index | Data | Next |
+| 1 | Gobabis | 4 |
+| 2 | Arandis | 1 |
+| 3 | (free) | |
+| 4 | Outjo | 0 |
+
+Start = 2. Follow the pointers: Arandis, Gobabis, Outjo. The list is in alphabetical order, although the data is not in order in memory. Here 0 means null.
+
+:::run cols=p
+DECLARE town : ARRAY[1:4] OF STRING
+DECLARE link : ARRAY[1:4] OF INTEGER
+town ← ["Gobabis", "Arandis", "", "Outjo"]
+link ← [4, 1, 0, 0]
+p ← 2
+WHILE p <> 0 DO
+    OUTPUT town[p]
+    p ← link[p]
+ENDWHILE
+:::
+
+## Inserting Karibib
+1. Put the data in a free node: node 3 gets "Karibib".
+2. Set its pointer to the node that must come after it: 4 (Outjo).
+3. Change the pointer of the node before it: Gobabis now points to 3.
+
+No data moves. In an array you would have to shift every item after it. To *delete* a node, let the node before it point to the node after it.
+
+> Do step 2 before step 3. If you change the old pointer first, you lose the rest of the list.
+? What does a null pointer show?
+- An error
++ The end of the list
+- The start of the list
+- An empty data field
+~ There is no next node.
+? Which is an advantage of a linked list over an array?
+- You can reach item 50 at once
++ Items can be inserted without moving the others
+- It uses less memory for each item
+- It needs no start pointer
+~ Only pointers change.
+? Which is a disadvantage of a linked list?
+- It cannot grow
++ You must follow the pointers from the start to reach an item
+- It must be sorted
+- It can hold only numbers
+~ An array gives direct access by index.
+? You delete Gobabis from the original list. Which pointer changes?
++ Arandis now points to 4
+- Outjo now points to 1
+- Start becomes 1
+- None
+~ The node before it must skip it.
+# a-7 | Testing, tools and translators | 3.3, 3.4 and 3.5 Programming tools; 1.2.2 Translators
+| Test | What it checks |
+| Dry run | The logic, on paper |
+| White box | Every path through the code |
+| Black box | Outputs for given inputs, without looking at the code |
+| Integration | Modules working together |
+| Alpha, beta | Tested inside the company, then by chosen users |
+
+## Translators
+| | Compiler | Interpreter |
+| Translates | The whole program at once | One line at a time, while it runs |
+| Result | A file with machine code that runs by itself | No separate file |
+| Errors | A list after translation | Stops at the first one |
+| Speed when running | Fast | Slower |
+| Source code needed to run? | No | Yes |
+
+An *assembler* translates assembly language, where each instruction is one machine instruction.
+
+*Interpreters* are good while you develop, because you find errors one by one. *Compilers* are good when you sell the program: it is faster and customers cannot read your source code.
+
+## Version management
+Give each version a number and a date, and write what changed. If version 1.4 breaks, you go back to 1.3. Teams use tools such as Git for this.
+
+> "Explain two differences" means two pairs. Say what the compiler does *and* what the interpreter does for each point.
+? Which translator makes a file that runs without the source code?
++ Compiler
+- Interpreter
+- Editor
+- Debugger
+~ The machine code file stands on its own.
+? You are still finding mistakes. Why is an interpreter handy?
+- It hides errors
++ It stops at the line with the error and you can go on from there
+- It makes the program smaller
+- It needs no memory
+~ You need not translate everything again after each change.
+? Which test checks that modules work together?
+- Dry run
+- White box
++ Integration testing
+- Validation
+~ Each module may work alone and still fail together.
+? Which test needs a knowledge of the code?
++ White box
+- Black box
+- Beta
+- User acceptance
+~ You choose data so that each path is used.
+== Logic and data (Themes 3.1 and 2.2)
+# a-8 | Logic with three inputs | 3.1 Logic gates and circuits
+At AS level you use seven gates, up to three inputs and up to six gates. XNOR gives 1 when its two inputs are the *same*.
+
+Three inputs give 2 × 2 × 2 = 8 rows. Write them as counting in binary, 000 to 111.
+
+In expressions, `+` means OR, `·` or `•` means AND, and a bar or `'` means NOT. AND comes before OR.
+
+:::gate (A.B)+C
+
+## From a story to an expression
+*A flood warning X sounds if the river is high (R) and it is still raining (W), or if the dam wall sensor (D) shows danger.*
+
+1. Give each input a letter and say what 1 means.
+2. Replace the words: (R AND W) OR D
+3. Draw the last gate first. Here it is OR, on the right.
+
+## Making it simpler
+The same result with fewer gates is cheaper and quicker. Useful rules:
+
+| Rule | |
+| A + A.B = A | A alone decides |
+| A + A'.B = A + B | |
+| (A.B)' = A' + B' | De Morgan |
+| (A + B)' = A'.B' | De Morgan |
+
+> To prove that two expressions are equal, make both truth tables. If all the rows agree, they are equal.
+? When is the output of XNOR 1?
+- When the inputs differ
++ When the inputs are the same
+- Only when both are 1
+- Never
+~ XNOR is XOR turned round.
+? How many rows has a truth table with three inputs?
+- 3
+- 6
++ 8
+- 9
+~ 2 to the power 3.
+?= X = (A + B) . C'. What is X when A = 0, B = 1, C = 1?
+= 0
+~ A + B is 1, but C' is 0. 1 AND 0 is 0.
+? Which one is equal to NOT (A OR B)?
+- NOT A OR NOT B
++ NOT A AND NOT B
+- A AND B
+- NOT A OR B
+~ De Morgan: turn both round, and change OR into AND.
+# a-9 | Negative numbers, BCD and character codes | 2.2 Data representation
+## Two's complement
+In 8 bits the first place is worth -128, the others stay positive: -128, 64, 32, 16, 8, 4, 2, 1. The range is -128 to 127.
+
+*Write -37:* write 37 as 0010 0101. Turn every bit round: 1101 1010. Add 1: 1101 1011. Check: -128 + 64 + 16 + 8 + 2 + 1 = -37.
+
+*Subtract by adding:* 50 - 37 is 50 + (-37).
+
+| | |
+| 0011 0010 | 50 |
+| 1101 1011 | -37 |
+| 1 0000 1101 | 13, when you drop the ninth bit |
+
+## Binary Coded Decimal
+In *BCD* each denary digit has its own four bits. 295 is 0010 1001 0101. It is used where digits are shown one by one, such as clocks and calculators. It wastes some patterns: 1010 to 1111 are never used.
+
+## Characters
+*ASCII* gives each character a number: A is 65, a is 97, 0 is 48. Seven bits give 128 characters. *Unicode* uses more bits and has signs for all the world's languages. The characters follow in order: if A is 65, then D is 68.
+
+> The character "5" is not the number 5. In ASCII "5" is stored as 53.
+?= Write -10 as an 8-bit two's complement number.
+= 11110110
+~ 10 is 0000 1010. Turned round 1111 0101. Add 1: 1111 0110.
+?= The 8-bit two's complement number 1000 0011 is which denary number?
+= -125
+~ -128 + 2 + 1 = -125.
+?= Write 407 in BCD.
+= 010000000111
+~ 4 is 0100, 0 is 0000, 7 is 0111.
+? Why was Unicode needed?
+- ASCII was too slow
++ ASCII has too few codes for the world's writing systems
+- To make files smaller
+- To hide text
+~ Seven bits give only 128 characters.
+? The ASCII code of A is 65. What is the code of F?
+- 66
+- 69
++ 70
+- 71
+~ A 65, B 66, C 67, D 68, E 69, F 70.
+# a-10 | Pictures, sound and compression | 2.2 Data representation
+## Pictures
+A *bitmap* stores the colour of each *pixel*. A *vector* graphic stores drawing instructions: a circle, here, this big, this colour.
+
+| | Bitmap | Vector |
+| Good for | Photos | Logos, plans |
+| When enlarged | Becomes blocky (pixelated) | Stays sharp |
+| File size | Often large | Small for simple drawings |
+
+*Colour depth* is the number of bits for each pixel. n bits give 2 to the power n colours, so 8 bits give 256.
+
+*File size in bits = width × height × colour depth.* A picture of 640 × 480 pixels with 8 bits needs 640 × 480 × 8 bits = 307 200 bytes. The real file is a little larger because of the *header*, which stores the size and the colour depth.
+
+## Sound
+Sound is a smooth wave. The computer measures its height many times each second. This is *sampling*.
+
+- *Sampling rate*: samples per second, in hertz. CD quality is 44 100.
+- *Sampling resolution*: bits per sample. More bits give a more exact height.
+- *File size in bits = sampling rate × resolution × seconds* (× 2 for stereo).
+
+Higher values give better sound and larger files.
+
+## Compression
+*Run-length encoding* (RLE) is lossless. It writes a count and a value: WWWWWBBB becomes 5W3B. It works well for drawings with large areas of one colour, and badly for photos.
+
+> Show your working for file sizes, and end with the unit that the question asks for.
+?= How many colours are possible with a colour depth of 4 bits?
+= 16
+~ 2 to the power 4.
+?= A picture is 100 × 80 pixels with 8 bits for each pixel. How many bytes is it, without the header?
+= 8000
+~ 100 × 80 × 8 bits = 64 000 bits, divided by 8.
+? A logo must be printed on a pen and on a bus. Which kind of graphic?
+- Bitmap
++ Vector
+- Either
+- Sound
+~ Vectors keep their sharpness at any size.
+? What happens if the sampling rate is higher?
+- Smaller file, worse sound
++ Larger file, closer to the real sound
+- Smaller file, better sound
+- No change
+~ More measurements each second.
+?= Use run-length encoding on AAAABBCCCCC.
+= 4A2B5C
+~ A count and a value for each run.
+== The machine (Themes 1.1 and 1.2)
+# a-11 | Inside the processor | 1.1.2 Processor and primary memory
+In the *Von Neumann* architecture, programs and data are in the same memory, and instructions are done one after the other.
+
+Three *buses* join the CPU to memory and devices.
+
+| Bus | Carries | Direction |
+| Address bus | The address of a memory place | One way, from the CPU |
+| Data bus | Data and instructions | Both ways |
+| Control bus | Signals such as read, write, interrupt | Both ways |
+
+The width of the *address bus* decides how much memory can be reached: n lines give 2 to the power n addresses. The width of the *data bus* decides how many bits move at a time.
+
+## The cycle in register transfer notation
+| Step | Meaning |
+| MAR ← [PC] | Address of the next instruction |
+| PC ← [PC] + 1 | Ready for the one after it |
+| MDR ← [[MAR]] | Read memory at that address |
+| CIR ← [MDR] | Put it where it can be decoded |
+
+The *status register* holds flags, such as "the last result was zero" or "an interrupt is waiting". The *index register* helps to walk through an array.
+
+## What makes a computer quicker?
+- *Clock speed*: more cycles in each second, but also more heat.
+- *Cores*: several cores can work on different instructions at the same time, if the program can be divided.
+- *Cache*: the CPU waits less often for slow RAM.
+- *Bus width*: more bits at a time.
+
+> "A faster CPU" is not an answer. Say which feature, and how it helps.
+? Which bus carries data in one direction only?
++ Address bus
+- Data bus
+- Control bus
+- All of them
+~ Only the CPU puts addresses on it.
+?= An address bus has 10 lines. How many memory places can be addressed?
+= 1024
+~ 2 to the power 10.
+? During the fetch, what goes into the MAR?
+- The instruction
++ The contents of the PC
+- The result
+- The contents of the ACC
+~ The PC knows the address of the next instruction.
+? Why does a processor with two cores not always work twice as fast?
+- The second core is slower
++ Some programs cannot be divided into parts that run at the same time
+- It has half the memory
+- The clock stops
+~ Steps that wait for each other cannot run together.
+# a-12 | Addressing modes | 1.1.2 Processor and primary memory
+A machine instruction has an *opcode* (what to do) and an *operand* (with what). The *addressing mode* says how to read the operand.
+
+Suppose memory holds: 200 has 205, 201 has 7, 205 has 33, 203 has 90. The index register IX holds 3.
+
+| Mode | Instruction | What is loaded | ACC |
+| Immediate | LDM #200 | The number itself | 200 |
+| Direct | LDD 200 | What is at address 200 | 205 |
+| Indirect | LDI 200 | Go to 200, find 205, go to 205 | 33 |
+| Indexed | LDX 200 | Go to 200 + IX = 203 | 90 |
+| Relative | jump +4 | An address counted from the present one | - |
+
+*Indexed* addressing is made for arrays: add 1 to IX and the same instruction reads the next item. *Indirect* addressing lets you reach more memory than the operand has bits for.
+
+> The names of the instructions differ from paper to paper. The idea never does. Read the table given in the question.
+? LDD 300 loads the contents of address 300. Which mode is it?
+- Immediate
++ Direct
+- Indirect
+- Indexed
+~ The operand is the address of the data.
+? Memory: 40 holds 60, 60 holds 15. Indirect load from 40. What is in ACC?
+- 40
+- 60
++ 15
+- 100
+~ 40 gives 60, and address 60 gives 15.
+? Which mode is best for walking through an array?
+- Immediate
+- Direct
++ Indexed
+- Relative
+~ Only the index register changes.
+? What is the part of an instruction that says what to do?
++ Opcode
+- Operand
+- Register
+- Flag
+~ Operation code.
+# a-13 | Memory, cache and virtual memory | 1.1.2 Primary memory; 1.1.1 Storage
+| | DRAM | SRAM |
+| Used for | Main memory | Cache |
+| Speed | Slower, must be refreshed all the time | Faster, no refreshing |
+| Cost, space | Cheap, small | Dear, takes more space |
+
+*SDRAM* is DRAM that works in step with the system clock. *Latency* is the waiting time before data begins to arrive.
+
+*Cache* is a small amount of SRAM near the CPU. It keeps the instructions and data that are used often. If the CPU finds them there (a *hit*), it need not wait for RAM.
+
+## Virtual memory
+When RAM is full, the operating system moves parts that are not used now to the hard disk or SSD, and brings them back when they are needed. The part of the disk used for this is *virtual memory*.
+
+- *Paging* divides memory into blocks of the same size.
+- *Segmentation* divides it into logical parts of different sizes, such as one module.
+
+If the computer spends more time moving pages than working, it is called *disk thrashing*. More RAM helps.
+
+> Virtual memory lets a program run that is larger than the RAM. It never makes the computer faster.
+? Which memory is used for cache?
+- DRAM
++ SRAM
+- ROM
+- SSD
+~ It is faster and needs no refreshing.
+? What is the difference between paging and segmentation?
++ Pages have one fixed size; segments follow the parts of the program
+- Paging is on paper
+- Segments are always larger
+- There is none
+~ Fixed size against logical size.
+? A computer becomes very slow and its disk is busy all the time. What is the probable reason?
+- Too much cache
++ Too little RAM, so pages move in and out all the time
+- The monitor
+- Too many cores
+~ This is disk thrashing.
+# a-14 | Operating systems, utilities and languages | 1.2.2 Languages; 1.2.3 System software
+| Type of OS | Main feature |
+| Batch | Jobs wait and run without people |
+| Real-time | Answers within a fixed time |
+| Multi-user | Many people share one computer |
+| Multitasking | Several programs seem to run at the same time |
+| Network, distributed | Work and files are shared across computers |
+
+*Memory management* gives each program its own space, so that they cannot damage each other. *Process scheduling* decides who gets the CPU next.
+
+## Levels of languages
+*Machine code* is binary. *Assembly* has short words such as ADD, one for each machine instruction. *High-level* languages such as Python are close to English and work on many kinds of computers.
+
+## Ways of thinking: paradigms
+| Paradigm | Idea | Example |
+| Procedural | A list of steps in subroutines | C, Pascal, Python |
+| Event-driven | Code waits for events such as clicks | Visual Basic |
+| Object-oriented | Objects with data and methods | Java, Python, C++ |
+| Declarative, logic | You give facts and rules, and ask questions | Prolog, SQL |
+| Functional | Everything is a function | Haskell |
+
+## Object-oriented words
+A *class* is the plan. An *object* is made from it. *Attributes* are its data. *Methods* are what it can do. *Encapsulation* keeps data and methods together and protects the data. *Inheritance* lets a class take over everything from another and add to it.
+
+> Learner is a class. Selma and Festus are two objects of that class.
+? Which language level is closest to English?
+- Machine code
+- Assembly
++ High-level
+- Binary
+~ One line can stand for many machine instructions.
+? A class Teacher takes over name and phone from the class Person. What is this called?
+- Encapsulation
++ Inheritance
+- Compilation
+- Paging
+~ Teacher inherits from Person.
+? What is a method?
+- The data of an object
++ Something an object can do
+- The plan of a program
+- A type of file
+~ Methods are subroutines that belong to a class.
+? A program reacts when the user clicks a button. Which paradigm is this?
++ Event-driven
+- Logic
+- Functional
+- Assembly
+~ The click is the event.
+== Networks and databases (Themes 1.1, 1.2 and 1.4)
+# a-15 | How data finds its way | 1.4 Networking; 1.1 Network hardware
+| Device | Task |
+| Repeater | Makes a weak signal strong again |
+| Switch | Sends frames to one device in a LAN by its MAC address |
+| Bridge | Joins two parts of a LAN that use the same protocol |
+| Router | Joins networks, sends packets by IP address |
+| Gateway | Joins networks with different protocols |
+| Firewall | Allows or blocks traffic by rules |
+| Proxy server | Stands between users and the Internet; keeps copies of pages, filters and hides addresses |
+
+## Packet switching and circuit switching
+| | Packet switching | Circuit switching |
+| Path | Each packet may go another way | One fixed path during the whole call |
+| Line | Shared by many | Reserved for two |
+| If a line fails | Packets take another road | The connection is lost |
+| Good for | Files, web pages, email | Voice without delay |
+
+A packet has a *header* with the sender's address, the receiver's address, a packet number and a checksum. The receiver uses the numbers to put the packets back in order.
+
+## Protocols
+| Protocol | For |
+| HTTP, HTTPS | Web pages; HTTPS is encrypted |
+| FTP | Moving files |
+| SMTP | Sending email |
+| POP3 | Fetching email to one device |
+| TCP | Packets, order, sending again |
+| IP | Addresses and the way |
+
+*IPv4* has 32 bits and is nearly full. *IPv6* has 128 bits.
+
+## On the wire
+*Ethernet* uses *CSMA/CD*: listen first, send when it is quiet, and if two messages collide, both wait a random time and try again. *Bit rate* is bits per second. *Baud rate* is signal changes per second. If each change carries more than one bit, the bit rate is higher.
+
+*Bit streaming* plays video while it still arrives. A buffer keeps some seconds ready. *On demand*: you may stop and go back. *Real time*: it happens now.
+
+> The Internet is the network. The web is a service on it. HTTP brings the pages, TCP/IP brings the packets.
+? Which device uses IP addresses to send packets to another network?
+- Switch
+- Repeater
++ Router
+- NIC
+~ A switch works with MAC addresses in one LAN.
+? Which protocol sends an email from your program to the mail server?
++ SMTP
+- POP3
+- FTP
+- HTTP
+~ Simple Mail Transfer Protocol pushes mail out. POP3 fetches it.
+? What happens after a collision in CSMA/CD?
+- The network stops
++ Both wait a random time and send again
+- The data is thrown away for ever
+- The switch chooses
+~ The random time makes a second collision unlikely.
+? Why can a packet-switched network survive a broken line?
+- Packets are encrypted
++ Packets can take another route
+- It has only one path
+- It uses fibre
+~ Each packet finds its own way.
+# a-16 | Relational databases and normalisation | 1.2.1 Database software
+A table with repeated facts causes trouble. If a teacher's phone number is written 200 times, you must change it 200 times. *Normalisation* divides the data into tables until each fact is stored once.
+
+| Form | Rule |
+| 1NF | No repeating groups: one value in each cell, and a primary key |
+| 2NF | 1NF, and every non-key field depends on the *whole* primary key |
+| 3NF | 2NF, and no non-key field depends on another non-key field |
+
+A sentence to remember: every field depends on the key, the whole key, and nothing but the key.
+
+## An example
+Start: LOAN(LearnerNo, BookNo, LearnerName, Class, ClassTeacher, Title, DateOut), with the key LearnerNo + BookNo.
+
+- LearnerName depends only on LearnerNo. Title depends only on BookNo. That breaks 2NF.
+- ClassTeacher depends on Class, which is not a key. That breaks 3NF.
+
+Result in 3NF:
+- LEARNER(*LearnerNo*, LearnerName, Class)
+- CLASS(*Class*, ClassTeacher)
+- BOOK(*BookNo*, Title)
+- LOAN(*LearnerNo*, *BookNo*, DateOut)
+
+## The DBMS
+A *Database Management System* gives access rights, makes backups, keeps the rules (*referential integrity*: you cannot lend a book that does not exist), lets many people work at the same time, and has a *data dictionary* that describes every table.
+
+| Key | Meaning |
+| Primary | Identifies each record |
+| Composite | A primary key of two or more fields |
+| Candidate | Any field that could be the primary key |
+| Foreign | Primary key of another table |
+| Secondary | A field indexed to search faster |
+
+> Name every table, underline its primary key, and check each other field against the sentence.
+? A table has a repeating group of phone numbers in one cell. Which form does it break?
++ 1NF
+- 2NF
+- 3NF
+- None
+~ Each cell must hold one value.
+? The primary key is OrderNo + ItemNo. ItemPrice depends on ItemNo only. Which form does it break?
+- 1NF
++ 2NF
+- 3NF
+- None
+~ It depends on a part of the key.
+? The key is LearnerNo. Hostel decides HostelPhone. Which form does it break?
+- 1NF
+- 2NF
++ 3NF
+- None
+~ A non-key field decides another non-key field.
+? What does referential integrity prevent?
+- Slow searches
++ A foreign key that points to a record that does not exist
+- Two tables in one database
+- Long names
+~ Every foreign key value must exist as a primary key.
+# a-17 | SQL | 1.2.1 Database software: SQL
+*SQL* (Structured Query Language) is used to ask and change databases. You say what you want, not how to find it.
+
+:::code
+SELECT Name, Town FROM Learner WHERE Town = 'Rundu' ORDER BY Name;
+INSERT INTO Learner VALUES (7, 'Hilma', 'Outapi', 11);
+UPDATE Learner SET Town = 'Tsumeb' WHERE LearnerNo = 7;
+DELETE FROM Learner WHERE LearnerNo = 7;
+:::
+
+| Word | Meaning |
+| SELECT | Which fields to show. * means all |
+| FROM | Which table |
+| WHERE | Which records |
+| ORDER BY ... DESC | Sort, from high to low |
+| AND, OR, LIKE 'A%' | Join conditions; begins with A |
+| COUNT, SUM, AVG | Work out one value |
+
+## Two tables
+:::code
+SELECT Learner.Name, Loan.DateOut
+FROM Learner, Loan
+WHERE Learner.LearnerNo = Loan.LearnerNo;
+:::
+The last line joins the tables: the foreign key must be equal to the primary key.
+
+Go to *Lab, SQL* to run your own statements on a small school database.
+
+> UPDATE and DELETE without WHERE change every record in the table. Write the WHERE first, and test it with SELECT.
+? Which statement shows only the names from the table Learner?
+- SHOW Name IN Learner
++ SELECT Name FROM Learner
+- SELECT Learner FROM Name
+- GET Name
+~ Fields after SELECT, table after FROM.
+? What does DELETE FROM Learner; do?
+- Nothing
+- Deletes the first record
++ Deletes every record
+- Asks which one
+~ There is no WHERE.
+? How do you change the town of learner 12?
+- INSERT INTO Learner Town = 'Opuwo'
++ UPDATE Learner SET Town = 'Opuwo' WHERE LearnerNo = 12
+- SELECT Town = 'Opuwo'
+- CHANGE Town
+~ UPDATE ... SET ... WHERE.
+? Which condition joins the tables Class and Learner?
+- Class.Name = Learner.Name
++ Class.ClassCode = Learner.ClassCode
+- Class = Learner
+- ClassCode > 0
+~ Primary key equals foreign key.
+# a-18 | Files and hashing | 2.1 and 2.3 File organisation
+| File | Order of records | Access | Good for |
+| Serial | As they arrive | From the start | Logs, a day's sales |
+| Sequential | Sorted by key | From the start | Working through all records, such as salaries |
+| Indexed sequential | Sorted, with an index | Jump by the index, then read on | Both kinds of work |
+| Random (direct) | Place is calculated from the key | At once | Fast enquiries, bookings |
+
+## Hashing
+A *hashing algorithm* turns the key into a disk address. A simple one: `address ← key MOD 100`. Record 4 571 goes to address 71.
+
+If another record already has that address, it is a *collision*. The usual solution is to use the next free place or an overflow area.
+
+:::run in=4571,3271 cols=key,address
+FOR n ← 1 TO 2
+    INPUT key
+    address ← key MOD 100
+    OUTPUT key, " goes to ", address
+NEXT n
+:::
+
+## Master and transaction files
+A *master file* has the permanent records. A *transaction file* has the changes of one period. Updating makes a new master file. The old ones are kept as *grandfather, father, son*, so that you can go back if something fails.
+
+> For "which file organisation", ask two questions. Do you use most of the records, or one? How fast must the answer come?
+?= A hashing algorithm is key MOD 50. Which address does key 1234 get?
+= 34
+~ 24 × 50 = 1200, and 34 are left.
+? Two keys give the same address. What is this called?
+- An overflow
++ A collision
+- A transaction
+- An index
+~ The second record must go somewhere else.
+? Every month, all 5 000 workers are paid. Which organisation fits?
+- Random
++ Sequential
+- Serial without order
+- None
+~ Nearly every record is needed, in order.
+? What is kept as grandfather, father, son?
+- Users
++ Three generations of the master file
+- Three printers
+- Three keys
+~ With the transaction files you can build the newest one again.
+== Keeping data safe and true (Theme 4)
+# a-19 | Encryption, signatures and proof | 4.1 Security, privacy and integrity
+| Word | Meaning |
+| Security | Protecting data from loss and from people without permission |
+| Privacy | The right to decide who may know your data |
+| Integrity | The data is correct, complete and up to date |
+
+## Encryption
+*Plain text* goes through an encryption algorithm with a *key* and becomes *cipher text*.
+
+- *Symmetric*: the same key locks and unlocks. Quick, but how do you send the key safely?
+- *Asymmetric*: each person has a pair of keys. The *public key* may be known to all. The *private key* is known only to the owner. What one locks, only the other unlocks.
+
+To send Tuli a secret: lock it with *Tuli's public key*. Only Tuli's private key opens it.
+
+## Digital signature
+1. The sender makes a *hash* (a short fingerprint) of the message.
+2. The sender locks the hash with their own *private* key. This is the signature.
+3. The receiver opens it with the sender's *public* key, makes a new hash of the message, and compares.
+
+If they are equal, the message came from the sender and was not changed.
+
+## Proving who you are
+Passwords are stored as hashes, never as plain text. *Two-step verification* asks for two different kinds of proof. *Biometrics* cannot be forgotten, but also cannot be changed when they are stolen.
+
+> For secrecy use the receiver's public key. For a signature use the sender's private key. Do not mix them up.
+? Anna sends Ben a secret message. Which key locks it?
+- Anna's private key
+- Anna's public key
++ Ben's public key
+- Ben's private key
+~ Only Ben has the key that opens it.
+? What does a digital signature prove?
+- That the message is secret
++ Who sent it, and that it was not changed
+- That it arrived fast
+- That it has no virus
+~ It does not hide the message.
+? Why are passwords stored as hashes?
+- To save space
++ A thief who gets the file still does not have the passwords
+- To make login faster
+- So that the school can read them
+~ A hash cannot be turned back.
+? Which two make a proper two-step verification?
+- Password and PIN
++ Password and a code on your phone
+- Two passwords
+- Name and surname
+~ Something you know and something you have.
+# a-20 | Finding and repairing errors | 4.1 Data integrity
+Validation and verification at the keyboard are in the Grade 11 lesson. Here is what happens during *transfer*.
+
+| Method | How | Weakness |
+| Echo back | The receiver sends the data back and the sender compares | Twice the traffic; the error may be in the echo |
+| Parity bit | Even or odd number of 1s | Misses two changed bits |
+| Parity block | Parity for each row and each column | Can find and repair one wrong bit |
+| Checksum | A calculated value goes with the block | Does not say where the error is |
+| ARQ | Acknowledgement and timeout, then send again | Needs time |
+
+## Parity block
+Even parity. Find the row and the column where the number of 1s is odd. The bit where they cross is wrong.
+
+| | b1 | b2 | b3 | b4 | parity |
+| byte 1 | 1 | 0 | 1 | 0 | 0 |
+| byte 2 | 0 | 1 | 1 | 1 | 0 |
+| byte 3 | 1 | 1 | 0 | 0 | 0 |
+| parity | 0 | 0 | 1 | 1 | 0 |
+
+Byte 2 has three 1s, so it is odd. Column b3 has three 1s, column b4 has two. The wrong bit is byte 2, b3: it must be 0.
+
+> Detecting an error and correcting it are different things. A single parity bit can only detect.
+? Which method can show exactly which bit is wrong?
+- Parity bit
+- Checksum
++ Parity block
+- Echo back
+~ The row and the column cross at the wrong bit.
+? Even parity: 1011 0110 arrives. What do you know?
++ There was an error, because it has five 1s
+- It is correct
+- It has two errors for certain
+- It is negative
+~ 1, 1, 1, 1, 1: five is odd.
+? What does a checksum not tell you?
+- That there is an error
++ Where the error is
+- That the blocks differ
+- Anything
+~ So the whole block must be sent again.
+? Why is echo back slow?
+- It uses encryption
++ All the data travels twice
+- It needs a printer
+- It sorts the data
+~ Once there and once back.

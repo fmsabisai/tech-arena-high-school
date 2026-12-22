@@ -1,0 +1,2 @@
+{ "name": "Tech Arena High School", "file": "Tech-Arena-HS", "version": "1.0, December 2026", "site": "tech-arena-high-school.web.app", "icon": "icon.svg", "repo": "https://github.com/fmsabisai/tech-arena-high-school", "back": "Back to Tech Arena High School", "heading": "Guides",
+  "css": "@font-face{font-family:AHN;src:url(../fonts/ahn-400.woff2)}@font-face{font-family:AHN;font-weight:700;src:url(../fonts/ahn-700.woff2)}@font-face{font-family:Bric;font-weight:200 800;src:url(../fonts/bricolage.woff2)}:root{--c:#0b6b4c;--f:AHN;--h:Bric}" }
