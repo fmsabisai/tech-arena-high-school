@@ -10,10 +10,10 @@ export function parseLessons(txt, track) {
 }
 export function parseBody(src) {
   const L = src.split('\n'), b = [], q = []; let i = 0, para = [], cur = null; const flush = () => { if (para.length) b.push({ k: 'p', t: para.join(' ') }); para = []; };
-  const grab = () => { const o = []; for (i++; i < L.length && L[i].trim() !== ':::'; i++) o.push(L[i]); return o.join('\n').replace(/\s+$/, ''); };
+  const grab = () => { const o = []; let deep = 0; for (i++; i < L.length; i++) { const t = L[i].trim(); if (t === ':::' && !deep--) break; if (/^:::(?!gate|fig|photo)\w/.test(t)) deep++; o.push(L[i]); } return o.join('\n').replace(/\s+$/, ''); };
   for (; i < L.length; i++) {
     const l = L[i], s = l.trim(); let m;
-    if ((m = /^:::(\w+)\s*(.*)$/.exec(s))) { flush(); const a = attrs(m[2]), code = m[1] === 'gate' ? m[2] : grab(); (cur && cur.k !== 'mcq' && cur.k !== 'short' && !cur.code ? Object.assign(cur, { code }) : b.push({ k: m[1], a, code })); continue; }
+    if ((m = /^:::(\w+)\s*(.*)$/.exec(s))) { flush(); const a = m[1] === 'ex' ? { t: m[2] } : attrs(m[2]), one = /^(gate|fig|photo)$/.test(m[1]), code = one ? m[2] : grab(); (!one && cur && cur.k !== 'mcq' && cur.k !== 'short' && !cur.code ? Object.assign(cur, { code }) : b.push({ k: m[1], a, code })); continue; }
     if ((m = /^\? (.+)$/.exec(s))) { flush(); q.push(cur = { k: 'mcq', q: m[1], o: [], why: '' }); continue; }
     if ((m = /^\?= (.+)$/.exec(s))) { flush(); q.push(cur = { k: 'short', q: m[1], a: [], why: '' }); continue; }
     if ((m = /^\?(t|o)\s*((?:\w+=(?:"[^"]*"|\S+)\s*)*)(.*)$/.exec(s))) { flush(); const a = attrs(m[2]); q.push(cur = { k: m[1] === 't' ? 'trace' : 'out', q: m[3] || (m[1] === 't' ? 'Complete the trace table.' : 'What does this algorithm print?'), in: list(a.in), cols: list(a.cols), flow: a.flow === '1', why: '' }); continue; }

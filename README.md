@@ -14,7 +14,7 @@ If that address does not open, use the copy on GitHub: [fmsabisai.github.io/tech
 
 ## What is inside
 
-- **81 lessons:** Grade 8, Grade 9, NSSCO 6134, NSSCAS 8231 and Python, each with questions
+- **81 lessons:** Grade 8, Grade 9, NSSCO 6134, NSSCAS 8231 and Python. Each has goals, definitions, a full explanation with drawings or photos, worked examples, common mistakes, a summary, videos and reading, and questions
 - **Lab:** step through pseudocode with a live flowchart and trace table, run Python, race algorithms, move pointers, practise number systems, draw logic circuits, ask a database in SQL
 - **37 exercises** that are tested at once, in pseudocode and in Python
 - **Exams:** four practice papers with a clock and marking points, and an index of 13 real papers from 2020 to 2025 that shows which lesson helps with which question

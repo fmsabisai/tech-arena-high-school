@@ -1,5 +1,22 @@
 == Computers and how they are built
 # g8-1 | What a computer does | Introduction to computers
+
+:::goals
+Say what a computer is, in your own words
+Name the four things every computer does, with an example of each
+Tell data from information, and hardware from software
+:::
+:::def
+Computer | An electronic machine that follows stored instructions to work on data
+Data | Raw facts and figures with no meaning yet
+Information | Data that has been worked on so that it means something to a person
+Program | A list of instructions that a computer can follow
+Hardware | The parts of a computer that you can touch
+Software | The programs that tell the hardware what to do
+:::
+You meet computers all day, also when you do not see them. There is one in your phone, in the till at the shop, in the cash machine, in a modern car, and in the machine that sells prepaid electricity. They look different, but underneath they all work in the same way.
+:::fig ipos | The four jobs of every computer. Follow the arrows: data goes in on the left and a result comes out on the right.
+
 A computer is an electronic machine that follows instructions. It takes in data, works on it, and gives back something useful. It is fast and exact, but it cannot think. It only does what its program tells it.
 
 Everything a computer does fits four steps.
@@ -16,6 +33,39 @@ Everything a computer does fits four steps.
 *Hardware* is the parts you can touch: screen, keyboard, printer. *Software* is the instructions that tell the hardware what to do: Windows, a browser, a game.
 
 > Remember: input, processing, output, storage. You will use these four words in every algorithm you write.
+
+## Why are computers so useful?
+- *Speed.* A computer does billions of simple steps in a second. Adding up the marks of a whole school takes less time than a blink.
+- *Accuracy.* It does not get tired or bored. If the program is right, the thousandth answer is as good as the first.
+- *Storage.* A flash drive the size of your thumb can hold more pages than a library.
+- *Sharing.* A result in Oshakati can be read in Windhoek one second later.
+There are also things that it cannot do. It has no common sense. If you type your age as 150, it will accept 150, unless a programmer told it to check. People say *garbage in, garbage out*: wrong data gives wrong results.
+:::photo scanner | A barcode scanner is an input device. It turns black and white lines into a number that the till can use.
+:::ex a cash machine
+Let us find input, processing, output and storage when Meme Ndapewa draws N$ 200.
+| Step | What happens |
+| Input | She puts in her card, types her PIN and chooses N$ 200 |
+| Processing | The machine checks the PIN and whether there is enough money |
+| Output | Notes come out, and the screen shows the new balance |
+| Storage | The bank keeps a record of the withdrawal |
+Notice that *checking* and *comparing* are processing too. Processing is not only sums.
+:::
+:::miss
+Do not call the screen "the computer". The screen is only an output device.
+A touch screen is both input and output. Say so if you are asked.
+Do not write "information goes in". What goes in is data.
+:::
+:::sum
+A computer takes input, processes it, gives output and stores data.
+Data becomes information when it gets meaning.
+Hardware can be touched. Software cannot.
+:::
+:::watch
+yt | AkFi90lZmXA | Inside your computer | TED-Ed
+yt | O5nskjZ_GoI | Early Computing | CrashCourse
+web | https://edu.gcfglobal.org/en/computerbasics/ | Computer basics, step by step | GCFGlobal
+:::
+
 ? Which one is output?
 - Typing your name
 - Scanning a barcode
@@ -38,6 +88,23 @@ Everything a computer does fits four steps.
 - Storage
 ~ Adding is working on the data, so it is processing.
 # g8-2 | Bits, bytes and binary | Introduction to computers: binary digits
+
+:::goals
+Explain what a bit and a byte are
+Put KB, MB, GB and TB in order
+Change small numbers from binary to denary and back
+:::
+:::def
+Bit | One binary digit: 0 or 1. The smallest piece of data
+Byte | Eight bits
+Binary | The number system with two digits, 0 and 1 (base 2)
+Denary | The number system with ten digits, 0 to 9 (base 10)
+Place value | What a digit is worth because of where it stands
+:::
+Why only two digits? Because two states are easy to build and hard to confuse. A wire has electricity or it has none. A spot on a disk is magnetised one way or the other. If a machine had to tell ten different voltages apart, a little noise on the wire would turn a 6 into a 7. With only on and off, mistakes are very rare.
+Everything in a computer is made of these bits: your name, a photo, a song, a video game. The bits are the same. The program decides whether a group of bits is a letter, a colour or a sound.
+:::fig bits | One byte, drawn as eight switches. Here two switches are on.
+
 Inside a computer there are millions of tiny switches. Each one is off or on. We write off as 0 and on as 1. One 0 or 1 is called a *bit*, short for *binary digit*.
 
 Eight bits make one *byte*. One byte can hold one letter, such as A.
@@ -58,6 +125,34 @@ We count in tens because we have the digits 0 to 9. That is the *denary* system.
 There is a 1 under 4 and a 1 under 2, so 0110 is 4 + 2 = 6.
 
 > To change denary to binary, start at the biggest place value that fits, write 1, take it away, and carry on with what is left.
+
+:::fig units | Each unit is 1 024 times as big as the one before it (a byte is 8 bits).
+Why 1 024 and not 1 000? Because computers count in twos, and 2 × 2 × 2 ... ten times is 1 024. Sellers of flash drives often use 1 000, so a "16 GB" drive shows a little less on your computer.
+:::ex change 45 from denary to binary
+1. Write the place values: 128, 64, 32, 16, 8, 4, 2, 1.
+2. The biggest one that fits into 45 is 32. Write 1 under 32. Left: 45 - 32 = 13.
+3. 16 does not fit into 13. Write 0. 8 fits. Write 1. Left: 5.
+4. 4 fits. Write 1. Left: 1. 2 does not fit. Write 0. 1 fits. Write 1. Left: 0.
+5. The answer is 0010 1101.
+*Check it* by adding back: 32 + 8 + 4 + 1 = 45. A check takes five seconds and saves marks.
+:::
+:::fig dentobin | The same example as a picture.
+:::miss
+Read binary place values from the right: 1, 2, 4, 8. Beginners often begin on the left.
+A small b means bit and a big B means byte. An Internet speed of 8 Mb per second is only 1 MB per second.
+Do not leave out the zeros in the middle. 101 and 11 are different numbers.
+:::
+:::sum
+A bit is 0 or 1, and eight bits are a byte.
+The units go up in steps of 1 024: KB, MB, GB, TB.
+In binary each place is worth twice the place on its right.
+:::
+:::watch
+yt | 1GSjbWt0c9M | Representing numbers and letters with binary | CrashCourse
+yt | OyY4fhxX3tM | Convert between denary, binary and hexadecimal | Mr Mohammad
+web | https://www.khanacademy.org/computing/computers-and-internet | Computers and the Internet | Khan Academy
+:::
+
 ? How many bits are in one byte?
 - 2
 - 4
@@ -77,6 +172,23 @@ There is a 1 under 4 and a 1 under 2, so 0110 is 4 + 2 = 6.
 - 5 000 bytes
 ~ A gigabyte is 1 024 megabytes.
 # g8-3 | Inside the box: CPU and memory | Computer systems: CPU and memory
+
+:::goals
+Say what the CPU does, and name its two main sections
+Tell RAM from ROM, and memory from storage
+Follow one small instruction through the machine
+:::
+:::def
+CPU | Central Processing Unit: the chip that carries out the instructions of programs
+Control Unit | The section of the CPU that fetches, decodes and directs instructions
+ALU | Arithmetic and Logic Unit: the section that calculates and compares
+RAM | Random Access Memory: holds what is in use now, and is lost without power
+ROM | Read Only Memory: holds the start-up instructions, and is kept without power
+Volatile | Loses its contents when the power goes off
+:::
+If you open a computer case, you see one large green or black board. This is the *motherboard*. All the other parts are plugged into it, and thin copper lines on the board carry the signals between them.
+:::photo motherboard | A motherboard. The parts of the computer are plugged into it and talk to each other through it.
+
 The *Central Processing Unit* (CPU) is the part that carries out instructions. It has two main sections.
 
 - *Control Unit (CU)*: fetches each instruction, works out what it means, and tells the other parts what to do.
@@ -92,6 +204,33 @@ The *Central Processing Unit* (CPU) is the part that carries out instructions. I
 RAM is like the top of your desk: fast to reach, but cleared at the end of the day. A hard disk or flash drive is like your school bag: slower to reach, but it keeps things. This is *secondary storage*.
 
 > If the power goes off before you save, your work was only in RAM. Save early and save often.
+
+:::fig cpu | How the parts work together. The CPU works with RAM all the time, and only goes to the disk when it must.
+:::photo ram | RAM comes on small boards like these, which click into slots on the motherboard.
+:::ex what happens when you open a game
+1. You double-click on the icon. The mouse sends a signal: *input*.
+2. The game is on the hard disk, which is slow. It is copied into *RAM*, which is fast.
+3. The *control unit* fetches the first instruction from RAM and works out what it means.
+4. If the instruction is a sum, such as "add 1 to the score", the *ALU* does it.
+5. This happens again and again, billions of times a second, and the screen shows the result.
+This is why a computer with little RAM becomes slow when many programs are open: there is no space left on the "desk".
+:::
+:::miss
+RAM is not the same as the hard disk. If you read "500 GB of memory" in an advertisement, it is nearly always storage.
+ROM is not where you save your files. It holds only the instructions for starting up.
+The CPU is a chip inside the case. The whole box is not the CPU.
+:::
+:::sum
+The CPU has a control unit, which directs, and an ALU, which calculates and compares.
+RAM is fast and volatile. ROM is kept without power.
+Secondary storage, such as a disk, keeps your work.
+:::
+:::watch
+yt | AkFi90lZmXA | Inside your computer | TED-Ed
+yt | FZGugFqdr60 | The Central Processing Unit (CPU) | CrashCourse
+web | https://edu.gcfglobal.org/en/computerbasics/ | Inside a computer, with pictures | GCFGlobal
+:::
+
 ? Which part of the CPU compares two numbers?
 - Control Unit
 + Arithmetic and Logic Unit
@@ -114,6 +253,22 @@ RAM is like the top of your desk: fast to reach, but cleared at the end of the d
 - The Control Unit
 ~ Secondary storage keeps data when the computer is off.
 # g8-4 | Kinds of computers, and care for the lab | Types of computers; lab safety
+
+:::goals
+Name six kinds of computers and what each is used for
+Choose the right kind of computer for a job, and give a reason
+Work safely, and look after your eyes and back
+:::
+:::def
+Supercomputer | One of the fastest computers in the world, made for huge calculations
+Mainframe | A large, very reliable computer that serves thousands of users
+Server | A computer that gives files or services to other computers
+Embedded computer | A small computer built into another machine to do one job
+Ergonomics | Arranging a workplace so that it does not hurt the body
+:::
+There is no "best" computer. There is only the right one for the job. A supercomputer would be useless in your pocket, and a phone cannot work out next week's weather for the whole of Africa. When you compare computers, ask about four things: size, speed, cost, and the number of people it serves.
+:::photo super | A supercomputer fills a large hall. It is thousands of processors that work on one problem together.
+
 Computers come in many sizes, and each is made for a purpose.
 
 | Kind | Used for |
@@ -134,6 +289,32 @@ Good programmers keep good order. These rules protect you and the machines.
 - Log out, push in your chair, and leave the place tidier than you found it.
 
 > Treat every machine as if the next learner to use it is your own brother or sister.
+
+:::photo raspi | A Raspberry Pi is a complete computer on a board as small as a bank card. Schools use it to learn programming.
+## Embedded computers are everywhere
+Most of the computers in the world are not on desks. They are hidden inside other machines: washing machines, traffic lights, prepaid meters, watches. An embedded computer has one program that never changes. That makes it cheap, small and reliable.
+## Sit well, and rest your eyes
+:::fig posture | The right way to sit. Your body will thank you when you are forty.
+Follow the *20-20-20 rule*: every 20 minutes, look at something at least 20 feet (6 metres) away for 20 seconds. The muscles in your eyes relax, and you blink again. People blink much less when they look at a screen, and that is why eyes become dry and sore.
+:::ex choose the computer
+*A clinic needs one machine that keeps the patient records for ten nurses, who each have a laptop.* Which kind of computer is it?
+The key words are "one machine" and "for ten nurses". It gives a service to other computers on a network. So it is a *server*. A mainframe would also work, but it is made for thousands of users and would cost far too much. Always finish with the *because*.
+:::
+:::miss
+Do not mix up supercomputer and mainframe. A supercomputer does one enormous calculation. A mainframe does many small jobs for many people.
+"Because it is good" is not a reason. Say what the job needs: small, cheap, fast, or many users.
+:::
+:::sum
+From large to small: supercomputer, mainframe, server, desktop or laptop, tablet or phone, embedded.
+Choose by the job, and give the reason.
+Sit straight, keep the screen at arm's length, and rest your eyes every 20 minutes.
+:::
+:::watch
+yt | AXVjzqyvBwQ | Every type of computer explained | Simply Decoded
+web | https://edu.gcfglobal.org/en/computerbasics/ | What is a computer? | GCFGlobal
+web | https://www.raspberrypi.org/ | The small computer made for learners | Raspberry Pi Foundation
+:::
+
 ? Which computer would a national weather office use for forecasting?
 - Tablet
 - Embedded computer
@@ -153,6 +334,23 @@ Good programmers keep good order. These rules protect you and the machines.
 - Move the computer
 ~ Never touch damaged cables.
 # g8-5 | System software and application software | Computer systems; operating systems
+
+:::goals
+Tell system software from application software
+Say what an operating system does for you
+Compare a GUI with a command line
+Explain the kinds of software licences
+:::
+:::def
+System software | Programs that run and look after the computer itself
+Application software | Programs that help a person to do a task
+Operating system | The main system program: it manages the hardware and runs the other programs
+User interface | The way in which a person and a computer communicate
+Licence | The permission that says how you may use a program
+:::
+Think of a school. The teachers do the work that the school is for: teaching. But somebody must open the gates, ring the bell, and give each class a room. Without that person there is chaos. In a computer, applications are the teachers and the operating system is the person with the keys.
+:::fig layers | You work with applications. They ask the operating system, and only the operating system touches the hardware.
+
 Software is divided into two groups.
 
 *System software* runs the computer itself. The most important is the *operating system* (OS), such as Windows, Linux or Android. *Application software* helps a person do a task, such as writing a letter, editing a photo or doing accounts.
@@ -175,6 +373,34 @@ A *Graphical User Interface* (GUI) uses windows, icons, menus and a pointer. It 
 | Open source | You may use it, read its code and change it |
 
 > Copying software without a licence is *piracy*. It is against the law. Free and open source programs are a legal choice.
+
+:::fig hwsw | The four layers. Take away one, and everything above it stops working.
+:::ex which kind is it?
+| Program | Kind | Because |
+| Android | System software | It manages the phone |
+| WhatsApp | Application | You use it for a task: sending messages |
+| Anti-virus | System software (a utility) | It looks after the computer |
+| Spreadsheet | Application | You use it for calculations |
+Ask yourself: *does it help me, or does it help the computer?*
+:::
+## Which interface would you choose?
+A learner who uses a computer for the first time needs a GUI, because pictures explain themselves. A network technician who must do the same job on 200 servers uses a command line: one typed line can be repeated 200 times. Nobody wants to click 200 times.
+:::miss
+A web browser is application software, even though it came with the operating system.
+Freeware and open source are not the same. With freeware you cannot see or change the code.
+"Free" software from a strange website may contain a virus. Get it from the maker.
+:::
+:::sum
+System software looks after the computer. Application software helps the person.
+The operating system shares out memory, processor time, files and devices.
+A GUI is easy to learn. A CLI is quick for experts.
+:::
+:::watch
+yt | oFl14nQUl6M | Types of software: system, application and utility | YieStudio
+yt | 9bRmg6krzeU | Freeware, open source, proprietary | Explore Today
+yt | 26QPDBe-NB8 | Operating Systems | CrashCourse
+:::
+
 ? Which one is application software?
 - Windows
 - Linux
@@ -198,6 +424,23 @@ A *Graphical User Interface* (GUI) uses windows, icons, menus and a pointer. It 
 ~ Open source means the code itself is shared.
 == Thinking in steps
 # g8-6 | What is an algorithm? | Programming: define an algorithm
+
+:::goals
+Say what an algorithm is, and test whether a list of steps is a good one
+Read pseudocode with INPUT, OUTPUT and the arrow
+Write your first algorithm
+:::
+:::def
+Algorithm | A list of clear steps, in the right order, that solves a problem and comes to an end
+Pseudocode | A way to write algorithms in short, plain instructions for people
+Sequence | Steps that are done one after the other, in order
+Assignment | Putting a value into a named place, written with an arrow
+:::
+The word *algorithm* comes from the name of al-Khwarizmi, who wrote about arithmetic in Baghdad about 1 200 years ago. So algorithms are much older than computers. A recipe, the way to school, the rules for long division: all are algorithms.
+:::fig algo | Making oshifima as an algorithm. Step 3 is repeated until the porridge is thick.
+A person can fill in what you forgot. If a recipe says "stir", you know that you need a spoon. A computer knows nothing. This is why programmers learn to write down *every* step, and it is good training for the mind.
+:::photo ada | Ada Lovelace. In 1843 she published an algorithm meant for a machine, a hundred years before the first electronic computers.
+
 An *algorithm* is a list of clear steps, in the right order, that solves a problem and then stops.
 
 You already follow algorithms. Making oshifima is one: boil the water, stir in the mahangu flour, keep stirring until it is thick, serve. If you change the order, or leave out a step, it goes wrong. Computers are the same, but stricter.
@@ -224,6 +467,36 @@ OUTPUT area
 - `*` means times.
 
 > The computer does one line at a time, from top to bottom. It never looks ahead and never guesses.
+
+:::ex write an algorithm for change
+*A customer buys something and pays with a note. Work out the change.*
+1. *What goes in?* The price and the money that is paid.
+2. *What comes out?* The change.
+3. *What must be worked out?* Money paid minus price.
+:::run in=35,50 cols=price,paid,change
+INPUT price
+INPUT paid
+change ← paid - price
+OUTPUT change
+:::
+Step through it. The change can only be worked out *after* both inputs. If you move line 3 to the top, there is nothing to subtract yet. That is what "the right order" means.
+:::
+:::miss
+Do not use a value before it has been put in or worked out.
+The arrow points to the name that gets the value. `paid - price → change` is not how we write it.
+OUTPUT "change" with quotes prints the word change. Without quotes it prints the value.
+:::
+:::sum
+An algorithm has clear steps, in the right order, gives the right answer, and ends.
+INPUT gets a value, the arrow stores one, OUTPUT shows one.
+Plan with three questions: what goes in, what comes out, what must be worked out?
+:::
+:::watch
+yt | 6hfOvs8pY1k | What's an algorithm? | TED-Ed
+yt | S-ws2W6UbPU | What is an algorithm and why should you care? | Khan Academy
+web | https://www.khanacademy.org/computing/computer-science/algorithms | Algorithms | Khan Academy
+:::
+
 ? What is an algorithm?
 - A computer that solves sums
 + A list of clear steps, in order, that solves a problem and stops
@@ -252,6 +525,22 @@ OUTPUT c
 :::
 ~ The first value goes into a and the second into b. 5 - 3 = 2.
 # g8-7 | Drawing the steps: flowcharts | Programming: flowcharts
+
+:::goals
+Name the five flowchart shapes and draw them correctly
+Change pseudocode into a flowchart
+Read a flowchart with a decision in it
+:::
+:::def
+Flowchart | A drawing of an algorithm, made of standard shapes joined by arrows
+Terminator | The shape with rounded ends that shows START or STOP
+Process | A rectangle in which something is worked out
+Decision | A diamond with a question that has two answers
+Flow line | An arrow that shows which step comes next
+:::
+Why draw? Because eyes are quicker than reading. In a drawing you see at once where the road splits and where something repeats. Engineers, nurses and airlines use flowcharts for the same reason: everybody must be able to follow the steps, also in a hurry.
+:::fig shapes | The five shapes. Each has only one meaning.
+
 A *flowchart* shows an algorithm as a drawing. Each shape has a fixed meaning, so anybody can read it.
 
 | Shape | Name | Used for |
@@ -272,6 +561,46 @@ OUTPUT cost
 You may have noticed that this website uses the same shapes. A button with rounded ends starts something. A diamond asks you to decide.
 
 > In an exam you lose marks for a wrong shape. Learn the five shapes until you can draw them without looking.
+
+:::ex from pseudocode to flowchart
+*A learner needs 50 to pass.* Here is the pseudocode, and then how each line becomes a shape.
+| Line | Shape |
+| (begin) | Terminator: START |
+| INPUT mark | Slanted box |
+| IF mark >= 50 | Diamond: mark >= 50 ? |
+| OUTPUT "Pass" | Slanted box on the Yes road |
+| OUTPUT "Fail" | Slanted box on the No road |
+| (end) | Terminator: STOP |
+:::flow
+INPUT mark
+IF mark >= 50 THEN
+    OUTPUT "Pass"
+ELSE
+    OUTPUT "Fail"
+ENDIF
+:::
+Only a diamond has two arrows going out. Every other shape has one. Write Yes and No on the two arrows of the diamond.
+:::
+## Neat drawings earn marks
+- Use a ruler or a flowchart stencil, and a pencil.
+- Let the flow go from top to bottom.
+- Keep the shapes about the same size and leave space between them.
+- Do not let lines cross.
+:::miss
+INPUT and OUTPUT go in the slanted box, not in the rectangle.
+A diamond without Yes and No on its arrows cannot be followed.
+Every road must reach STOP. Look for arrows that end nowhere.
+:::
+:::sum
+Rounded ends start and stop, slanted boxes are input and output, rectangles are work, diamonds are questions.
+Arrows show the order.
+A flowchart and pseudocode can say exactly the same thing.
+:::
+:::watch
+yt | L2HC1pv4ue8 | Understanding and writing flowcharts | MrBrownCS
+yt | CWS6TmyFpKs | Flowcharts | CSNewbs
+:::
+
 ? Which shape is used for a decision?
 - Rectangle
 + Diamond
@@ -299,6 +628,22 @@ OUTPUT n
 :::
 ~ 7 + 3 = 10, then 10 * 2 = 20.
 # g8-8 | Variables and the dry run | Programming: variables, trace tables
+
+:::goals
+Explain what a variable is, and choose good names
+Say how a variable differs from a constant
+Do a dry run and fill in a trace table
+:::
+:::def
+Variable | A named place in memory whose value can change while the program runs
+Constant | A named value that stays the same while the program runs
+Assign | To put a value into a variable
+Dry run | Working through an algorithm by hand, line by line
+Trace table | A table that shows the value of each variable after each step
+:::
+A program needs to remember things: the score, the name of the player, the number of lives. Each of them gets its own box in memory. You never see the box, but you use it by its name.
+:::fig varbox | One box, three moments. The name stays the same and the contents change.
+
 A *variable* is a named place in memory that holds one value. The value can change while the program runs. Think of a labelled box: the label stays, the contents change.
 
 :::run cols=score
@@ -320,6 +665,39 @@ A *constant* is a named value that does not change while the program runs, such 
 A *dry run* means playing the part of the computer with a pencil. You make a *trace table*: one column for each variable, and a new line when something changes. This is the most useful skill in the whole subject. It appears in nearly every exam paper.
 
 > When a new value goes into a variable, the old value is gone. A variable has no memory of the past.
+
+:::ex a dry run on paper
+What does this print if the input is 4?
+:::run in=4 cols=n,double,answer
+INPUT n
+double ← n * 2
+n ← n + 1
+answer ← double + n
+OUTPUT answer
+:::
+| Line | n | double | answer | Output |
+| INPUT n | 4 | | | |
+| double ← n * 2 | | 8 | | |
+| n ← n + 1 | 5 | | | |
+| answer ← double + n | | | 13 | |
+| OUTPUT answer | | | | 13 |
+Look carefully at line 3. When `n` becomes 5, `double` stays 8. It was worked out *before* `n` changed, and it does not know about the change. Most wrong answers come from this point.
+:::
+:::miss
+`score + 5` alone changes nothing. You must store it: `score ← score + 5`.
+Never do two lines in your head at once. Write after each line.
+Names must match exactly: `total` and `totl` are two different boxes.
+:::
+:::sum
+A variable is a labelled box with one value. A new value replaces the old one.
+A constant does not change.
+In a dry run you are the computer: one line, one change, write it down.
+:::
+:::watch
+yt | jqegERorXPI | Trace tables explained | GCSE GURU
+yt | 9QIFXyBYJQY | Data types, variables and constants | MrBrownCS
+:::
+
 ? What is a variable?
 - A value that never changes
 + A named place in memory whose value can change
@@ -349,6 +727,21 @@ y ← x - y
 :::
 ~ x is 3, y is 5, then x is 10, then y is 10 - 5 = 5.
 # g8-9 | Making decisions: IF | Programming: selection
+
+:::goals
+Explain selection and give examples from daily life
+Read and write IF ... THEN ... ELSE ... ENDIF
+Use the six comparison signs correctly
+:::
+:::def
+Selection | Choosing which steps to do, depending on a condition
+Condition | A question that is either true or false
+Comparison operator | A sign that compares two values, such as > or =
+Edge value | A value exactly on the border of a condition
+:::
+You make selections all day. *If* it is raining, take a jacket. *If* the taxi is full, wait for the next one, or *else* get in. A program without selection does exactly the same thing every time. Selection is what makes a program seem clever.
+:::fig selection | Two roads leave the diamond. The computer takes one of them, and then the roads join again.
+
 Sometimes the next step depends on a question. This is called *selection*. We write it with `IF`.
 
 :::run in=43 cols=mark
@@ -382,6 +775,43 @@ ENDIF
 :::
 
 > Always test the edge. Ask yourself: what happens if the mark is exactly 50? With >= it passes. With > it fails.
+
+:::ex the price at the pool
+*The swimming pool costs N$ 10 for children under 13 and N$ 25 for everybody else.*
+The question is: is the age under 13? Two answers, so two roads.
+:::run in=12 cols=age,price
+INPUT age
+IF age < 13 THEN
+    price ← 10
+ELSE
+    price ← 25
+ENDIF
+OUTPUT "Pay N$", price
+:::
+Now test the edge. Age 12 pays 10. Age 13 is *not* under 13, so it pays 25. If you wrote `age <= 13`, the thirteen-year-old would pay the wrong price. Words help you to choose the sign:
+| Words | Sign |
+| under, below, less than | < |
+| over, above, more than | > |
+| at least, from ... up | >= |
+| at most, up to, no more than | <= |
+:::
+## IF without ELSE
+Sometimes there is nothing to do when the answer is no. Then leave out ELSE: *IF total > 100 THEN OUTPUT "Free delivery" ENDIF*. If the total is smaller, the computer just goes on with the next line.
+:::miss
+Write a condition in full: `mark >= 50`, not only `>= 50`.
+"At least 50" includes 50. Use >=.
+Do not forget ENDIF. It shows where the choice ends.
+:::
+:::sum
+Selection means that a condition decides which steps are done.
+THEN is for true, ELSE is for false. Never both.
+Always test the value on the edge.
+:::
+:::watch
+yt | rJCRGiEidZ4 | Algorithms and selection | Khan Academy
+yt | eSYeHlwDCNA | Sequences, selections and loops | LearnFree
+:::
+
 ? The mark is 50. What does IF mark > 50 THEN give?
 - True
 + False
@@ -415,6 +845,21 @@ fare ← fare + 5
 :::
 ~ 30 is not less than 12, so fare stays 20 and then becomes 25.
 # g8-10 | Doing it again: loops | Programming: iteration
+
+:::goals
+Explain why loops are useful
+Read and write a FOR loop
+Use a loop to add up a total
+:::
+:::def
+Loop | Steps that are repeated
+Iteration | Repeating steps. Also: one round of a loop
+Loop counter | The variable that counts the rounds
+Accumulator | A variable that collects a total, round after round
+:::
+Imagine that your teacher asks for the numbers from 1 to 1 000 on the board. You would need the whole day. A computer needs three lines. Loops are the reason why computers are so powerful: you write a step once and it is done a million times.
+:::fig loop | A loop. After the steps, the arrow goes back to the question. When the answer is No, the loop ends.
+
 A *loop* repeats steps. This is called *iteration*. Without loops you would have to write the same line a hundred times.
 
 :::run cols=i
@@ -438,6 +883,38 @@ OUTPUT total
 :::
 
 > If you put total ← 0 inside the loop, the total is wiped each time round. This is one of the most common mistakes in the subject.
+
+:::ex the 7 times table
+:::run cols=i,answer
+FOR i ← 1 TO 5
+    answer ← i * 7
+    OUTPUT i, " x 7 = ", answer
+NEXT i
+:::
+How to read it: `i` is 1, so answer is 7 and the first line is printed. At NEXT the counter becomes 2 and we go back to the top. After round 5 the counter would be 6. That is more than 5, so the loop ends.
+Want the table up to 12? Change one number. Without the loop you would write seven more lines.
+:::
+## Before, inside or after?
+Ask of each line: *how often must this happen?*
+| How often | Where | Example |
+| Once, at the beginning | Before the loop | total ← 0 |
+| Every round | Inside the loop | INPUT, total ← total + goats |
+| Once, at the end | After the loop | OUTPUT total |
+:::miss
+Setting the total to 0 inside the loop wipes it in every round.
+Printing the total inside the loop prints it many times.
+FOR i ← 1 TO 4 does 4 rounds, not 3.
+:::
+:::sum
+A loop repeats steps. A FOR loop is for a known number of rounds.
+The counter goes up by one at NEXT.
+Total: start at 0 before, add inside, print after.
+:::
+:::watch
+yt | eSYeHlwDCNA | Sequences, selections and loops | LearnFree
+yt | vurKa11CH9U | FOR loops for IGCSE Computer Science | Huw Mawson
+:::
+
 ? What is iteration?
 - Choosing between two paths
 + Repeating steps
@@ -468,6 +945,23 @@ NEXT i
 - It does not matter
 ~ It must happen once, before the adding starts.
 # g8-11 | Testing and debugging | Programming: testing and debugging
+
+:::goals
+Explain what a bug and debugging are
+Find a mistake with a dry run
+Choose normal, edge and wrong test data
+:::
+:::def
+Bug | A mistake in a program
+Debugging | Finding and removing mistakes
+Test data | Values chosen to find out whether a program works
+Expected result | The answer that you worked out by hand before the test
+:::
+In 1947 the team of the Harvard Mark II computer found a real moth stuck in the machine. They taped it into their logbook and wrote that it was the first actual case of a bug being found. The word was already used by engineers before that, but the story is too good to forget.
+:::photo bug | The page from the logbook of 9 September 1947, with the moth under the tape.
+Do not feel bad about bugs. Professional programmers spend a large part of their time finding them. The skill is not to make no mistakes. The skill is to find them calmly.
+:::fig debug | Debugging is itself an algorithm, with a loop in it.
+
 A mistake in a program is called a *bug*. Finding and fixing it is *debugging*. Every programmer makes bugs every day. What makes a good programmer is order: they look for the bug step by step instead of changing things at random.
 
 ## Three steps to find a bug
@@ -496,6 +990,30 @@ ENDIF
 It works for 8 and 3, but not for 3 and 8. One test is never enough.
 
 > "It worked once" does not mean "it works".
+
+:::ex use a test table
+Write the expected result *first*. Here are tests for "print the larger of two numbers".
+| Test | a | b | Expected | Got | Pass? |
+| 1 | 8 | 3 | 8 | 8 | Yes |
+| 2 | 3 | 8 | 8 | 3 | No |
+| 3 | 5 | 5 | 5 | 5 | Yes |
+Test 2 fails. Trace it: a is 3, b is 8, the condition `a > b` is false, so we go to ELSE. There it says OUTPUT a. It should be OUTPUT b. One letter, and the program is right. Now run *all three* tests again, because a repair can break something else.
+:::
+:::miss
+Do not change three things at once. You will not know which one helped.
+Do not test only the easy values.
+Do not hide a bug from your teacher or your team. Show it. Two pairs of eyes are better than one.
+:::
+:::sum
+A bug is a mistake. Debugging is finding and fixing it.
+See it, trace it, fix one thing, test again.
+Test normal values, edge values and wrong values.
+:::
+:::watch
+yt | uNG1X6y6S5M | Common errors and trace tables | CompSci Corner
+yt | tPD6j29tU94 | Syntax and logic errors | CSNewbs
+:::
+
 ? What is debugging?
 - Writing a program
 + Finding and fixing mistakes
@@ -522,6 +1040,22 @@ It works for 8 and 3, but not for 3 and 8. One test is never enough.
 ~ The trace shows you the exact line where it goes wrong.
 == From blocks to code
 # g8-12 | Block programming and what it teaches | Programming in a block-based environment
+
+:::goals
+Match Scratch blocks with pseudocode
+Use the words sprite, script, event and coordinates
+Plan a small program before you build it
+:::
+:::def
+Block language | A language in which you build programs by joining blocks
+Sprite | A character or object on the stage
+Script | A stack of blocks that belongs to a sprite
+Event | Something that starts a script, such as a click
+Coordinates | Two numbers that give a position: x across, y up and down
+:::
+*Scratch* was made at a university in the USA, the Massachusetts Institute of Technology (MIT), so that young people could program without typing errors. Blocks only fit together when it makes sense, like pieces of a puzzle. You can use it free in a browser, or install it and work without Internet.
+:::fig scratch | The same algorithm twice: on the left as blocks, on the right as pseudocode.
+
 In Grade 8 you may use a block language such as Scratch, Snap! or Blockly. Each block is an instruction. You click them together instead of typing. The ideas are exactly the same as in pseudocode.
 
 | Block | Pseudocode |
@@ -541,6 +1075,32 @@ In Grade 8 you may use a block language such as Scratch, Snap! or Blockly. Each 
 - *Coordinates*: x says how far left or right, y says how far up or down. The middle of the stage is x = 0, y = 0.
 
 > If you can write the pseudocode first, the blocks are easy. If you begin with the blocks, you often get lost. Plan first.
+
+:::fig stage | The stage. In Scratch, x goes from -240 to 240 and y from -180 to 180.
+:::ex a chase game
+*A cat follows the mouse pointer. When it catches the dog, the score goes up.* Plan first:
+1. Sprites: cat and dog. Variable: score.
+2. Event: when flag clicked, set score to 0.
+3. Loop: forever, move the cat to the mouse pointer.
+4. Selection: if the cat touches the dog, change score by 1 and move the dog to a random place.
+You can see the three building blocks of every program: *sequence*, *selection* and *iteration*. Games, banks and rockets are made of the same three.
+:::
+:::miss
+"Set score to 1" and "change score by 1" are different. Set replaces, change adds.
+Set the score to 0 at the start. If not, the old score of the last game is still there.
+A script without an event block on top never starts.
+:::
+:::sum
+Blocks and pseudocode say the same thing.
+Every program is made of sequence, selection and iteration.
+Plan on paper, then build.
+:::
+:::watch
+yt | VIpmkeqJhmQ | Scratch tutorial 1: make your first program | Kevin Briggs
+web | https://scratch.mit.edu/ | Make your own project in the browser | Scratch
+web | https://projects.raspberrypi.org/en | Step-by-step projects | Raspberry Pi Foundation
+:::
+
 ? Which pseudocode matches the block "change score by 1"?
 - score ← 1
 + score ← score + 1
@@ -560,6 +1120,21 @@ In Grade 8 you may use a block language such as Scratch, Snap! or Blockly. Each 
 - Off the stage
 ~ Both coordinates are measured from the middle.
 # g8-13 | Your first project | Programming project
+
+:::goals
+Divide a project into five steps
+Write a plan with inputs, process and outputs
+Test your work and explain it
+:::
+:::def
+Project | A piece of work with a goal, a plan and an end date
+Design | Deciding how something will work before you make it
+Version | A saved copy of your work at one moment
+Backup | A second copy, kept in another place
+:::
+Nobody builds a house by putting bricks on each other and hoping for the best. First there is a plan. Software is the same. The cheapest moment to find a mistake is while it is still on paper.
+:::fig project | The five steps. If a test fails, go back and build again.
+
 Your project shows that you can plan, build and test. Work in this order, and keep every page. A neat folder of planning earns marks even if the program has a bug.
 
 1. *Understand.* Write the problem in one sentence. List the inputs, what must be worked out, and the outputs.
@@ -587,6 +1162,38 @@ ENDIF
 Make one folder for the project. Save a new copy after each working step: `project-v1`, `project-v2`. If something breaks, go back one step.
 
 > Begin early and do a little each day. Twenty minutes a day for two weeks beats one long night.
+
+:::ex a two-week plan
+| Days | Work | What you can show |
+| 1 - 2 | Understand and choose the problem | One sentence, and a list of inputs and outputs |
+| 3 - 5 | Design | Pseudocode, flowchart, list of variables |
+| 6 - 9 | Build in small parts | A version that works after each part |
+| 10 - 11 | Test | A test table with at least six tests |
+| 12 - 13 | Improve and write up | Neat pages in order |
+| 14 | Rest | Nothing left to do on the last night |
+Twenty minutes a day is enough. Discipline is only this: to do today what you planned for today, also when you do not feel like it.
+:::
+## Good small ideas for a project
+- A quiz about Namibian towns that counts the points
+- A calculator for the cost of a braai: number of people, price of meat
+- A program that says how many litres of water a garden needs in a week
+- A game in which a springbok jumps over bushes
+Choose something small. A small project that is finished is worth more than a big one that is not.
+:::miss
+Do not begin with colours and pictures. First make it work.
+Do not test only once at the end. Test after each part.
+Keep more than one copy. A lost flash drive has ended many projects.
+:::
+:::sum
+Understand, design, build, test, explain.
+Work a little each day and save versions.
+Keep every page of your planning.
+:::
+:::watch
+yt | O753uuutqH8 | Software engineering | CrashCourse
+web | https://projects.raspberrypi.org/en | Ideas and guided projects | Raspberry Pi Foundation
+:::
+
 ? What do you do first in a project?
 - Build
 - Test
@@ -606,6 +1213,21 @@ Make one folder for the project. Save a new copy after each working step: `proje
 - Shape, colour, size
 ~ Comparing expected with actual is what testing means.
 # g8-14 | Documents and spreadsheets | Word processing and spreadsheets
+
+:::goals
+Choose the right program: word processor, desktop publishing or spreadsheet
+Format a document so that it is easy to read
+Write simple formulas with cell names
+:::
+:::def
+Word processor | A program for writing and formatting text
+Formatting | Changing how a document looks, not what it says
+Spreadsheet | A program with a grid of cells for numbers and calculations
+Cell | One box in a spreadsheet, named by its column and row
+Formula | A calculation in a cell. It begins with =
+:::
+A teacher, a shop owner and a nurse all use these programs. If you know them well, you already have a skill that people pay for. The secret is the same in all of them: first think about *what the reader needs*, then about how it looks.
+
 A *word processor* is for documents that are mostly text: letters, reports, essays. *Desktop publishing* is for pages where the layout matters most: posters, newsletters. A *spreadsheet* is for numbers in a table.
 
 ## In a word processor
@@ -623,9 +1245,46 @@ Columns have letters, rows have numbers, and each box is a *cell*. The cell in c
 | 3 | Milk | 24 | 1 | =B3*C3 |
 | 4 | Total | | | =SUM(D2:D3) |
 
+:::fig cell | A formula uses the names of cells, not the numbers in them.
+
 If you change a price, every answer that depends on it changes by itself. That is why businesses use spreadsheets.
 
 > A formula is a very small algorithm: input cells, a calculation, an output cell.
+
+:::ex a class outing
+*There are 32 learners. The bus costs N$ 1 600 and each lunch costs N$ 35. What must each learner pay?*
+| | A | B |
+| 1 | Learners | 32 |
+| 2 | Bus | 1600 |
+| 3 | Lunch each | 35 |
+| 4 | Total | =B2+B1*B3 |
+| 5 | Each pays | =B4/B1 |
+B4 is 1600 + 32 × 35 = 2 720. B5 is 2 720 ÷ 32 = 85. Now two learners fall ill. Change B1 to 30, and both answers change by themselves. If you had typed 2 720, you would have to do everything again.
+:::
+## Signs in formulas
+| Sum | You type | Remember |
+| Add, take away | + and - | |
+| Times | * | not x |
+| Divide | / | not ÷ |
+| First this | ( ) | brackets are done first |
+## A page that is easy to read
+Use one or two fonts, not five. Make headings bold and a little larger. Leave white space. Left-align long text. Check the spelling, and then read it aloud, because the spelling checker does not know that you wrote "form" when you meant "from".
+:::miss
+Without the = sign the spreadsheet thinks that your formula is only text.
+Do not type numbers into a formula when they are already in a cell.
+Do not make space with many presses of the space bar. Use alignment and tabs.
+:::
+:::sum
+Text goes in a word processor, layout in desktop publishing, numbers in a spreadsheet.
+Cells have names such as B3.
+Formulas begin with = and change when the cells change.
+:::
+:::watch
+yt | fOkdhwesDnw | Excel tips for beginners | Finally Learn
+web | https://edu.gcfglobal.org/en/word/ | Word, step by step | GCFGlobal
+web | https://edu.gcfglobal.org/en/excel/ | Excel, step by step | GCFGlobal
+:::
+
 ?= Which character must every formula begin with?
 = =|equals|equals sign
 ~ Without the = the spreadsheet treats it as text.

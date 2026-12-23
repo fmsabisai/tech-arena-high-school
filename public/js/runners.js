@@ -9,6 +9,7 @@ export async function runPython(code, { input, output, stopped = () => false, ms
     output: t => { out += t; output && output(t); }, read: f => { if (Sk.builtinFiles.files[f] !== undefined) return Sk.builtinFiles.files[f]; if (/\.(js|py)$/.test(f) && f.includes('/')) throw new Error(`File not found: '${f}'`); return files[f] ?? ''; },
     fileopen: f => { const m = Sk.ffi.remapToJs(f.mode) || 'r'; if (m[0] === 'r' && files[f.name] === undefined) throw new Sk.builtin.IOError(`No such file: '${f.name}'`); if (m[0] === 'w' || files[f.name] === undefined) files[f.name] = ''; },
     filewrite: (f, s) => { files[f.name] += s.v; }, inputfun: async p => { const a = Date.now(), v = await input(p); if (v === null || v === undefined) throw 'no-input'; t0.v += Date.now() - a; return String(v); } });
+  Sk.builtins.FileNotFoundError = Sk.builtin.IOError; /* the name that Python 3 uses */
   Sk.inBrowser = false; /* files live in this page, not in the document */
   const guard = () => { if (stopped()) throw 'stop'; if (Date.now() - t0.v > ms) throw 'slow'; };
   try { await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true), { '*': guard }); return { ok: true, out }; }

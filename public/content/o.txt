@@ -1,5 +1,21 @@
 == Algorithms and programs (Theme 4.4 and 4.5)
 # o-1 | Totals, counts, averages, highest and lowest | 4.4 Algorithm design and problem solving
+
+:::goals
+Write the five standard patterns: total, count, average, highest, lowest
+Give each variable the right starting value
+Protect an average against division by zero
+:::
+:::def
+Totalling | Adding each new value to a running total
+Counting | Adding 1 each time that something happens
+Average (mean) | The total divided by the number of values
+Maximum, minimum | The largest and the smallest value in a set
+Initial value | The value of a variable before the loop begins
+:::
+Imagine a cashier with a notebook. After each customer they add the amount to a running total, make a tally mark, and compare the amount with the largest so far. They never look back at the old slips. An algorithm works in the same way: it remembers only what it needs, and it updates it with every new value.
+:::fig patterns | The three parts of every pattern: before, inside and after the loop.
+
 Almost every algorithm question in Paper 1 is built from five small patterns. Learn them until your hand writes them by itself.
 
 | Pattern | Before the loop | In the loop | After the loop |
@@ -34,6 +50,47 @@ OUTPUT "Lowest: ", min
 :::
 
 > Use two separate IFs for highest and lowest. If you join them with ELSE, the first mark never reaches the second test.
+
+## Which starting value for max and min?
+There are two safe ways.
+1. *Use the limits.* If marks go from 0 to 100, start max at 0 and min at 100. Any real mark will be at least as good.
+2. *Use the first value.* Read the first value, and put it in both max and min. This always works, also when you do not know the limits.
+With temperatures, max ← 0 is a trap: on a frosty night in Aus all values may be below zero, and then the answer 0 is wrong.
+:::ex only count some values
+*Read 5 prices. Print the average of those above N$ 100.*
+:::run in=80,120,300,60,150 cols=price,total,count
+total ← 0
+count ← 0
+FOR i ← 1 TO 5
+    INPUT price
+    IF price > 100 THEN
+        total ← total + price
+        count ← count + 1
+    ENDIF
+NEXT i
+IF count > 0 THEN
+    OUTPUT "Average: ", total / count
+ELSE
+    OUTPUT "No price above 100"
+ENDIF
+:::
+Total is 570 and count is 3, so the average is 190. Two things are easy to miss. We divide by `count`, not by 5. And if no price is above 100, count is 0 and a division by 0 stops the program, so we test first.
+:::
+:::miss
+Dividing by the number of rounds when only some values were counted.
+Working out the average inside the loop. It is needed once, after the loop.
+Starting min at 0. No mark is lower than 0, so it stays 0.
+:::
+:::sum
+Total: add the value. Count: add 1.
+Average: total / count, after the loop, and only if count is not 0.
+Max and min: compare each value with the best so far.
+:::
+:::watch
+yt | XJZL0mLmVWw | Totalling and average using a WHILE loop | Faraz Alam CS Academy
+yt | USUZmyCRXVA | Max, min and mean | Computer Science Tutorials
+:::
+
 ? Why must min start at a high value such as 100?
 - So the loop ends
 + So that the first real mark is lower and replaces it
@@ -69,6 +126,21 @@ ENDWHILE
 - None, because 50 is even
 ~ Give the reason too. The reason is a mark on its own.
 # o-2 | Validation loops | 4.4 Algorithm design; 3.2 Organisation of data
+
+:::goals
+Write a validation loop with WHILE and with REPEAT
+Give the user a clear message
+Limit the number of tries
+:::
+:::def
+Validation | An automatic check that data is sensible before it is used
+Range check | Tests whether a value lies between two limits
+Prompt | A message that tells the user what to type
+Boundary value | A value exactly on a limit
+:::
+People make typing mistakes. If a clerk types 670 in place of 67, the average of the whole class is wrong, and nobody knows why. So a good program is a polite doorkeeper: it checks each value at the door, explains what is wrong, and asks again.
+:::fig validloop | The loop goes round as long as the value is wrong.
+
 *Validation* means that the program checks whether the data is sensible before it uses it. In an algorithm we keep asking until the value is acceptable.
 
 :::run in=120,-4,67 cols=mark
@@ -108,6 +180,41 @@ ENDIF
 :::
 
 > A loop with two reasons to stop needs an IF after it, to find out which reason it was.
+
+:::ex a menu choice
+*The user must choose 1, 2 or 3.* First list what is wrong: less than 1, or more than 3. That becomes the WHILE condition.
+:::run in=7,0,2 cols=choice
+OUTPUT "Choose 1, 2 or 3"
+INPUT choice
+WHILE choice < 1 OR choice > 3 DO
+    OUTPUT "Please type 1, 2 or 3"
+    INPUT choice
+ENDWHILE
+OUTPUT "You chose ", choice
+:::
+For words it works too: `WHILE answer <> "yes" AND answer <> "no"`. Here it is AND, because the answer is wrong only if it is not "yes" *and* also not "no". With OR the loop would never end: every word differs from at least one of the two.
+:::
+## WHILE or REPEAT?
+| | WHILE | REPEAT |
+| The condition describes | wrong values | right values |
+| INPUT is written | twice | once |
+| A message for wrong values | easy | needs an extra IF |
+Both are accepted in the exam. Choose the one that you can write without mistakes.
+:::miss
+`mark < 0 AND mark > 100` is never true. No number is both.
+Forgetting the INPUT inside the loop. Then the value never changes and the loop is infinite.
+Writing IF in place of WHILE. An IF asks again only once.
+:::
+:::sum
+Validation keeps asking until the value is acceptable.
+WHILE describes wrong values, UNTIL describes right values.
+If a loop has two reasons to stop, test afterwards which one it was.
+:::
+:::watch
+yt | wHFP_5YuJgU | Validation in pseudocode | Comp Sci
+yt | djimB8BMbF8 | Validation checks | CSNewbs
+:::
+
 ? Which condition belongs in WHILE to refuse ages outside 18 to 60?
 - age > 18 AND age < 60
 + age < 18 OR age > 60
@@ -141,6 +248,27 @@ ENDIF
 - Format check
 ~ It counts the characters.
 # o-3 | Finding and fixing errors | 4.4 and 4.5 Errors in algorithms and programs
+
+:::goals
+Tell syntax, runtime and logic errors apart
+Find the errors in a given algorithm
+Write corrections that earn the marks
+:::
+:::def
+Syntax error | A line breaks the rules of the language, so the program cannot be translated
+Runtime error | The program starts but stops at an impossible task, such as dividing by zero
+Logic error | The program runs to the end but gives a wrong answer
+Correction | The whole line as it should be
+:::
+:::fig errors3 | Three kinds of error. The third is the dangerous one, because nobody warns you.
+Compare it with a letter. A spelling mistake is a syntax error: the reader sees it at once. "Meet me on 31 February" is a runtime error: it is well written, but it cannot be done. "Meet me on Monday", when you meant Tuesday, is a logic error. The letter is perfect and you still wait alone.
+| Example in Python | Kind | Why |
+| `print("Hi"` | Syntax | A bracket is missing |
+| `10 / 0` | Runtime | Division by zero |
+| `int("ten")` | Runtime | The text is not a number |
+| `average = total * count` | Logic | Should be divided |
+## The three kinds side by side
+
 | Error | What it is | When you see it | Example |
 | Syntax | A rule of the language is broken | Before the program runs | IF without ENDIF |
 | Runtime | An impossible task | While it runs: it stops | Dividing by zero |
@@ -165,6 +293,34 @@ OUTPUT highest
 It prints 100. Step through it and look: nothing ever beats 100. And the line inside the IF is the wrong way round, so even a higher mark would be thrown away. The corrections are `highest ← 0` and `highest ← mark`.
 
 > When you answer, give the line and write the whole corrected line. "Change line 1" earns nothing.
+
+:::ex a method for these questions
+Use this order, because most errors in exam questions are in the same few places:
+1. *Starting values.* Is total 0? Is the lowest value started high enough?
+2. *The loop.* Right number of rounds? Does the WHILE condition ever change?
+3. *Conditions.* Is < used in place of >? Is the edge value included?
+4. *Assignments.* Is the name on the left the one that must change?
+5. *Position.* Is something inside the loop that should be outside, or the other way round?
+*The question:* `count ← 1` stands before a loop that counts goats. *The answer:* "count ← 1 must be count ← 0, because no goats have been counted yet." Line, correction, reason.
+:::
+## Help from the translator
+A translator finds syntax errors for you and gives the line number. It cannot find logic errors, because it does not know what you wanted. Only you know that. For logic errors you use a dry run, test data with expected results, or extra OUTPUT lines that show the variables while the program runs.
+:::miss
+Do not call every error a "syntax error".
+Do not only say what is wrong. Write the corrected line.
+Do not "correct" lines that are right. It costs time and marks.
+:::
+:::sum
+Syntax: breaks the rules. Runtime: stops while running. Logic: wrong answer.
+Translators find syntax errors only.
+Check starting values, loop, conditions, assignments, position.
+:::
+:::watch
+yt | baC_PXrfbaI | Types of errors | Craig'n'Dave
+yt | uNG1X6y6S5M | Common errors and trace tables | CompSci Corner
+yt | tPD6j29tU94 | Syntax and logic errors | CSNewbs
+:::
+
 ? The program runs, but the average is always 0. Which kind of error is it?
 - Syntax
 - Runtime
@@ -190,6 +346,21 @@ It prints 100. Step through it and look: nothing ever beats 100. And the line in
 - Restarting
 ~ The trace shows the first wrong value.
 # o-4 | Loops in loops, and counting steps | 4.4 Algorithm design: nested loops, analysis
+
+:::goals
+Trace a nested loop
+Work out how many times the inside runs
+Compare two algorithms by their number of steps
+:::
+:::def
+Nested loop | A loop inside another loop
+Outer loop | The loop that contains the other one
+Inner loop | The loop inside. It runs completely in every round of the outer one
+Infinite loop | A loop that never ends
+Efficiency | How much time and memory an algorithm needs
+:::
+A clock is a nested loop. The minute hand goes round completely, from 0 to 59, and only then does the hour move on by one. The hours are the outer loop, and the minutes are the inner loop. In a day the inside happens 24 × 60 = 1 440 times.
+
 A *nested loop* is a loop inside a loop. The inner loop runs completely each time the outer loop goes round once.
 
 :::run cols=row,seat,OUTPUT
@@ -212,6 +383,41 @@ Two algorithms can give the same answer, and one can still be better. Compare th
 A single loop over 1 000 learners does about 1 000 steps. A nested loop that compares each learner with each other learner does about 1 000 000. In the Lab you can race two algorithms and see it happen.
 
 > An *infinite loop* never ends, because its condition can never change. Look for the line that changes the loop variable. If it is missing, the loop is infinite.
+
+:::fig grid | Outer loop: the row. Inner loop: the place in the row. In each cell stand the values of both counters.
+:::ex a times table
+:::run cols=a,b,OUTPUT
+FOR a ← 1 TO 3
+    FOR b ← 1 TO 3
+        OUTPUT a, " x ", b, " = ", a * b
+    NEXT b
+NEXT a
+:::
+The inner counter `b` begins again at 1 in every round of `a`. How many lines? 3 × 3 = 9. For 12 × 12 it would be 144 lines, and the algorithm is still five lines long.
+:::
+:::fig growth | What happens when the data grows. The curve of the nested loop leaves the page first.
+## Why it matters
+| Learners | One loop | Nested loop |
+| 10 | 10 | 100 |
+| 1 000 | 1 000 | 1 000 000 |
+| 100 000 | 100 000 | 10 000 000 000 |
+If one step takes a millionth of a second, one loop over 100 000 learners takes a tenth of a second. The nested loop takes nearly three hours. A faster computer helps a little. A better algorithm helps a lot.
+:::miss
+NEXT must close the inner loop first, and then the outer one.
+Use different counters. If both are `i`, they disturb each other.
+A total for each row must be set to 0 inside the outer loop, before the inner loop. A total for everything is set before both.
+:::
+:::sum
+The inner loop runs completely in each round of the outer loop.
+Number of times = outer rounds × inner rounds.
+Compare algorithms by correctness, by whether they end, and by steps.
+:::
+:::watch
+yt | rL8X2mlNHPM | Introduction to algorithms | CrashCourse
+yt | J3f5nxQSRI0 | Two-dimensional arrays and nested loops | MrBrownCS
+web | https://visualgo.net/en/sorting | Watch nested loops at work | VisuAlgo
+:::
+
 ? The outer loop runs 5 times and the inner loop 4 times. How often does the line inside both run?
 - 9
 + 20
@@ -247,6 +453,22 @@ NEXT x
 :::
 ~ With x = 1, y goes 1, 2, 3, 4. With x = 2, y goes 2, 4.
 # o-5 | Test data and test plans | 4.4 and 6.2 Testing
+
+:::goals
+Choose normal, extreme and abnormal test data
+Write a test plan with expected results
+Say what a failed test tells you
+:::
+:::def
+Normal data | Sensible values that must be accepted
+Extreme data | The largest and smallest values that must be accepted
+Abnormal data | Values that must be refused
+Test plan | A table with tests, reasons, expected and actual results
+Dry run | A test on paper, without a computer
+:::
+A bridge is not tested with one bicycle. Engineers put on the heaviest load that is allowed, and then they make sure that lorries that are too heavy are stopped. Test your program in the same way: easy values, values at the limit, and values that must not get through.
+:::fig testline | A number from 1 to 30 is allowed. The mistakes hide at the borders.
+
 You cannot test everything, so choose data that is likely to find mistakes.
 
 | Kind | Meaning | For a rule "1 to 30 learners" |
@@ -263,6 +485,34 @@ You cannot test everything, so choose data that is likely to find mistakes.
 Test 2 failed. The programmer probably wrote `< 30` in place of `<= 30`.
 
 > Write the expected result before you run the test. If you write it afterwards, you will believe whatever the screen shows.
+
+:::ex a test plan for a password
+*A password must have 8 to 12 characters.*
+| Test | Data | Type | Expected |
+| 1 | windhoek26 (10) | Normal | Accepted |
+| 2 | etosha26 (8) | Extreme | Accepted |
+| 3 | keetmanshoop (12) | Extreme | Accepted |
+| 4 | rundu26 (7) | Abnormal | Refused, with a message |
+| 5 | (empty) | Abnormal | Refused, with a message |
+For text the limit is the *length*, so choose words whose length is exactly on the limit, and just outside it. Always give an example value *and* the type *and* the expected result.
+:::
+## Who tests, and when?
+The programmer tests each module alone, then all modules together. After that the user tests the whole system with real data. Real users do things that no programmer would think of, and that is exactly why we need them.
+:::miss
+31 is not extreme data for the range 1 to 30. It is abnormal. Extreme data is still accepted.
+"The program works" is not an expected result. Write what appears on the screen.
+Do not choose five normal values. They all test the same thing.
+:::
+:::sum
+Normal and extreme data must be accepted. Abnormal data must be refused.
+Write the expected result first.
+Most errors are at the borders.
+:::
+:::watch
+yt | yYJ7wnB_BTU | Test data | CSNewbs
+yt | uNG1X6y6S5M | Common errors and trace tables | CompSci Corner
+:::
+
 ? A form accepts temperatures from 10 to 40. Which one is extreme data?
 - 25
 + 40
@@ -282,6 +532,23 @@ Test 2 failed. The programmer probably wrote `< 30` in place of `<= 30`.
 - Input only
 ~ Comparing expected with actual is the point of testing.
 # o-6 | Programs, procedures and an IDE | 4.5 Translate algorithms into programs
+
+:::goals
+Divide a program into procedures and functions
+Write code that somebody else can read
+Say what the parts of an IDE are for
+:::
+:::def
+Module | A part of a program that does one job
+Procedure | A module that does something. It is started with CALL
+Function | A module that works out one value and gives it back with RETURN
+Parameter | A value that a module receives when it is called
+IDE | Integrated Development Environment: the program in which you write programs
+Breakpoint | A line at which the program stops so that you can look at the variables
+:::
+In a restaurant one person takes orders, one cooks and one washes up. Each has one job, and does it well. If the soup is too salty, you know whom to ask. Modules do the same for a program: if the discount is wrong, you look in the module that works out the discount, and nowhere else.
+:::fig modules | A structure diagram. Large tasks are divided until each box is easy to write.
+
 A program becomes hard to read when it grows. We divide it into *modules*. A module that does a job is a *procedure*. A module that gives back a value is a *function*.
 
 :::run in=80,3 cols=price,number,cost
@@ -314,6 +581,38 @@ CALL Slip(cost)
 An *Integrated Development Environment* is the program in which you write programs. It has an editor that colours the code, a translator, error messages, and a debugger with *breakpoints* (stop here), *stepping* (one line at a time) and a *watch* window (show this variable).
 
 > The Lab on this website has stepping and a watch table too.
+
+:::ex procedure or function?
+| Job | Which? | Because |
+| Print a line of stars | Procedure | It does something, and there is no answer |
+| Work out the VAT on a price | Function | It gives back one value |
+| Show the menu | Procedure | It only shows |
+| Say whether a year is a leap year | Function | It gives back TRUE or FALSE |
+A function is used inside another line: `total ← price + Vat(price)`. A procedure stands alone: `CALL ShowMenu()`.
+:::
+:::fig func | A function takes a value, works on it, and returns an answer.
+## Before and after
+| Hard to read | Easy to read |
+| x ← y * 0.15 | vat ← price * VAT_RATE |
+| no spaces before lines | lines inside a loop are moved in |
+| // x times 0.15 | // VAT is not charged on bread |
+A good comment says *why*. The code already says *what*.
+:::miss
+A function without RETURN gives nothing back.
+OUTPUT inside a function is not the same as RETURN.
+The number and the order of the values in the call must match the heading.
+:::
+:::sum
+A procedure does a job. A function gives back a value.
+Modules can be used again, shared out in a team, and tested alone.
+An IDE has an editor, a translator and debugging tools.
+:::
+:::watch
+yt | NnRL8P-3ZHM | Procedures and functions | CSFeedbySirNisarAli
+yt | l26oaHV7D40 | Statements and functions | CrashCourse
+web | https://thonny.org/ | Thonny, a free IDE for beginners | Thonny
+:::
+
 ? What is the difference between a procedure and a function?
 - There is none
 + A function gives back a value
@@ -347,6 +646,21 @@ OUTPUT WithDiscount(price * number)
 ~ It also makes the code easier to read.
 == Data inside the computer (Themes 4.1 to 4.3)
 # o-7 | Binary, denary and hexadecimal | 4.1 Data representation
+
+:::goals
+Change numbers between binary, denary and hexadecimal
+Say why people use hexadecimal
+Give three places where you meet hexadecimal
+:::
+:::def
+Base | How many different digits a number system has
+Hexadecimal | The number system with sixteen digits, 0 to 9 and A to F (base 16)
+Nibble | Four bits, half a byte
+Most significant bit | The bit on the left, which is worth the most
+Overflow | The result is too large for the number of bits
+:::
+All three systems write the same amounts in different ways, just as "twelve", "12" and "a dozen" are the same number of eggs. In denary the places are worth 1, 10, 100. In binary they are worth 1, 2, 4, 8. In hexadecimal they are worth 1, 16, 256.
+
 Each place in a binary number is worth double the one to its right. For 8 bits: 128, 64, 32, 16, 8, 4, 2, 1.
 
 *Denary 77 to binary:* 77 = 64 + 8 + 4 + 1, so 0100 1101.
@@ -359,10 +673,43 @@ Each place in a binary number is worth double the one to its right. For 8 bits: 
 
 So 1101 0110 is D6. In denary: 13 × 16 + 6 = 214.
 
+:::fig nibbles | From binary to hexadecimal: cut into groups of four, and change each group.
+
 ## Why programmers use hexadecimal
 It is shorter than binary, people make fewer mistakes with it, and it changes to binary easily. You find it in *MAC addresses* (5C-F9-38-A1-0B-22), in *HTML colours* (#FFCC00 is red FF, green CC, blue 00), in memory addresses and in error codes.
 
 > The computer itself only uses binary. Hexadecimal is for people.
+
+:::ex all the ways round
+*Denary 200 to binary.* 200 - 128 = 72. 72 - 64 = 8. 8 - 8 = 0. So 1 under 128, 64 and 8: 1100 1000.
+*Binary to hexadecimal.* 1100 is 12, which is C. 1000 is 8. So C8.
+*Hexadecimal to denary.* C8 is 12 × 16 + 8 × 1 = 192 + 8 = 200. We are back where we began, so all three are right.
+*Denary to hexadecimal without binary.* 200 ÷ 16 = 12, remainder 8. 12 is C, so C8.
+:::
+| Denary | Binary | Hexadecimal |
+| 9 | 1001 | 9 |
+| 10 | 1010 | A |
+| 15 | 1111 | F |
+| 16 | 0001 0000 | 10 |
+| 255 | 1111 1111 | FF |
+## Adding in binary
+The rules are 0 + 1 = 1, 1 + 1 = 10 (write 0, carry 1) and 1 + 1 + 1 = 11 (write 1, carry 1). For example 0011 + 0110 = 1001, which is 3 + 6 = 9. If the answer needs a ninth bit and there are only eight, that is *overflow*.
+:::miss
+Make the groups of four from the right. If the left group is too short, add zeros in front.
+Hexadecimal 10 is not ten. It is sixteen.
+"Hexadecimal takes less memory" is wrong. In the computer it is binary anyway. It is only shorter for people.
+:::
+:::sum
+Binary places double, hexadecimal places go up by 16 times.
+Four bits are one hexadecimal digit.
+MAC addresses, colours and error codes are written in hexadecimal.
+:::
+:::watch
+yt | OyY4fhxX3tM | Convert between denary, binary and hexadecimal | Mr Mohammad
+yt | QNeWSFauAW0 | Binary and denary to hexadecimal | How 2 Computer Science
+yt | 1GSjbWt0c9M | Numbers and letters in binary | CrashCourse
+:::
+
 ?= Write 0110 1010 in denary.
 = 106
 ~ 64 + 32 + 8 + 2 = 106.
@@ -385,6 +732,23 @@ It is shorter than binary, people make fewer mistakes with it, and it changes to
 - White
 ~ Red is at its highest value (FF), green and blue are 0.
 # o-8 | The fetch-decode-execute cycle | 4.1 Data representation: registers and the CPU
+
+:::goals
+Describe the fetch-decode-execute cycle in order
+Say what PC, MAR, MDR, IR and ACC hold
+Explain what an interrupt is
+:::
+:::def
+Register | A very small and very fast store inside the CPU
+Program Counter (PC) | Holds the address of the next instruction
+MAR | Memory Address Register: holds the address that is being read or written
+MDR | Memory Data Register: holds the data or instruction that comes from or goes to memory
+Accumulator (ACC) | Holds the result of the ALU
+Interrupt | A signal that asks the CPU to stop and deal with something
+:::
+Think of a cook who follows a recipe book. A finger points at the line (PC). The cook reads the line (fetch), understands it (decode) and does it (execute). Then the finger moves to the next line. A computer does the same with very small steps, and it never stops.
+:::fig fde | Three steps in a circle, for as long as the computer is on.
+
 The CPU repeats one small algorithm billions of times each second.
 
 1. *Fetch.* The address in the PC is copied to the MAR. The instruction at that address is copied from memory to the MDR and then to the IR. The PC goes up by one.
@@ -404,6 +768,38 @@ A *register* is a very small and very fast store inside the CPU.
 An *interrupt* is a signal that asks the CPU to stop for a moment and deal with something, such as a key press or a printer without paper. The CPU saves what it was doing, deals with the interrupt, and then carries on.
 
 > Remember it as a sentence: PC gives the address to MAR, memory gives the instruction to MDR, MDR gives it to IR.
+
+:::fig registers | Fetching the instruction at address 105. Follow the numbers 1 to 5.
+:::ex follow one instruction
+The PC holds 105. At address 105 stands ADD 7. The ACC holds 20.
+| Step | PC | MAR | MDR | IR | ACC |
+| Start | 105 | | | | 20 |
+| Copy PC to MAR | 105 | 105 | | | 20 |
+| Memory to MDR | 105 | 105 | ADD 7 | | 20 |
+| MDR to IR | 105 | 105 | ADD 7 | ADD 7 | 20 |
+| PC goes up | 106 | 105 | ADD 7 | ADD 7 | 20 |
+| Execute | 106 | 105 | ADD 7 | ADD 7 | 27 |
+Here ADD 7 means: add the number 7. Notice that the PC already points to the next instruction before this one is done.
+:::
+## Why interrupts?
+Without them the CPU would have to ask the keyboard all the time: has a key been pressed? With interrupts the keyboard raises its hand. The CPU finishes its instruction, saves its registers, runs the small program for this interrupt, puts the registers back, and goes on as if nothing had happened.
+:::photo cpu | A processor. All the registers, the control unit and the ALU are inside this one chip.
+:::miss
+The PC holds an *address*, not an instruction and not a count of programs.
+MAR is for addresses, MDR is for data. Do not mix them up.
+"It fetches data from the hard disk" is wrong. Instructions are fetched from RAM.
+:::
+:::sum
+Fetch, decode, execute, and again.
+PC → MAR, memory → MDR → IR, PC + 1.
+An interrupt stops the CPU for a moment. Its work is saved first.
+:::
+:::watch
+yt | 38TYy8fS9Sw | The fetch-decode-execute cycle | ComputerScienceUK
+yt | FZGugFqdr60 | The Central Processing Unit | CrashCourse
+yt | npQGVosd5jg | Interrupts in the FDE cycle | csrevise
+:::
+
 ? Which register holds the address of the next instruction?
 + Program Counter
 - Accumulator
@@ -426,6 +822,22 @@ An *interrupt* is a signal that asks the CPU to stop for a moment and deal with 
 = decode
 ~ Fetch, decode, execute.
 # o-9 | Files, compression and transmission errors | 4.1 and 4.2 Data storage
+
+:::goals
+Tell lossy from lossless compression, and choose the right one
+Match file types with their use
+Explain parity, checksum, check digit and ARQ
+:::
+:::def
+Compression | Making a file smaller
+Lossy | Some detail is removed for ever
+Lossless | Nothing is lost. The original can be made again exactly
+Checksum | A value worked out from a block of data and sent with it
+ARQ | Automatic Repeat Request: the receiver asks for the data again when something is wrong
+Buffer | Memory that holds data while one device waits for another
+:::
+Why make files smaller? A smaller file needs less space, travels faster, and costs less mobile data. One minute of music in CD quality is about 10 MB. As an MP3 it is about 1 MB. On a prepaid bundle that is a big difference.
+
 | File type | Used for | Compression |
 | MP3 | Sound | Lossy |
 | MP4 | Video with sound | Lossy |
@@ -435,6 +847,8 @@ An *interrupt* is a signal that asks the CPU to stop for a moment and deal with 
 | ZIP | Any files | Lossless |
 
 *Lossy* compression throws away detail that people hardly notice. The file is much smaller, but the original can never be made again. *Lossless* compression makes the file smaller without losing anything. Use it for text and programs, because one wrong character can ruin them.
+
+:::fig lossy | Lossless gives back the original. Lossy gives back something that looks almost the same.
 
 ## Did the data arrive correctly?
 - *Parity check*: an extra bit makes the number of 1s even (or odd). It misses errors where two bits have changed.
@@ -446,6 +860,36 @@ An *interrupt* is a signal that asks the CPU to stop for a moment and deal with 
 A *buffer* is memory that holds data for a while, because one device is faster than the other. *Spooling* puts print jobs in a queue on the disk so that you can go on working. *Cache* is very fast memory that keeps what the CPU uses often.
 
 > A check digit finds mistakes made by people who type. A checksum finds mistakes made on the wire.
+
+:::ex choose the compression
+| File | Choose | Because |
+| Photos for a website | Lossy (JPEG) | Pages open faster, and nobody sees the difference |
+| A program that you send by email | Lossless (ZIP) | One wrong bit and it does not run |
+| A school logo with few colours | Lossless (PNG or GIF) | Sharp edges stay sharp |
+| X-ray for a doctor | Lossless | A lost detail could be the illness |
+Look for words such as "exact", "text" or "program" in the question. They tell you: lossless.
+:::
+:::ex work out a check digit
+Books and shop goods have a 13-digit code. The last digit is the check digit. Multiply the first twelve digits by 1, 3, 1, 3 and so on, and add up. Take the last digit of the sum away from 10.
+For 600123456789: 6 + 0 + 0 + 3 + 2 + 9 + 4 + 15 + 6 + 21 + 8 + 27 = 101. The last digit is 1, and 10 - 1 = 9. So the full code is 6001234567899. (If the last digit is 0, the check digit is 0.)
+If a cashier types two digits in the wrong order, the sum usually changes and the till beeps.
+:::
+:::miss
+Do not use lossy compression for text or programs.
+Parity detects an error. It does not repair it.
+A check digit belongs to a code number, a checksum to a block of data.
+:::
+:::sum
+Lossy is smaller, lossless is exact.
+Parity, checksum and ARQ look after data on its way.
+Check digits catch typing mistakes.
+:::
+:::watch
+yt | OtDxDvCpPL4 | Compression | CrashCourse
+yt | Jco6ANUD6GY | Error detection: parity, checksum, ARQ | Mr Bulmer's Learning Zone
+yt | x6k-kYUfHUg | Check digits | ReWiser
+:::
+
 ? Which compression must you use for a program file?
 - Lossy
 + Lossless
@@ -471,6 +915,21 @@ A *buffer* is memory that holds data for a while, because one device is faster t
 - Range check
 ~ It is worked out from the other digits.
 # o-10 | Logic gates and truth tables | 4.3 Logic gates and circuits
+
+:::goals
+Draw the symbols of six gates and give their truth tables
+Change a sentence into a logic expression and a circuit
+Fill in a truth table column by column
+:::
+:::def
+Logic gate | A tiny electronic circuit that gives one output for one or two inputs
+Truth table | A table with the output for every possible input
+Logic circuit | Several gates joined together
+Boolean | With only two values: 1 or 0, TRUE or FALSE
+:::
+A CPU has billions of tiny switches called transistors. A few of them together make a gate. A few gates make a circuit that can add. So the whole computer, with all its games and films, is built from these simple things. You already know them from pseudocode: they are the words AND, OR and NOT.
+:::fig gates | The six gates. The small circle always means NOT.
+
 A *logic gate* takes 0s and 1s in and gives one 0 or 1 out.
 
 | A | B | A AND B | A OR B | A NAND B | A NOR B | A XOR B |
@@ -493,6 +952,35 @@ A *logic gate* takes 0s and 1s in and gives one 0 or 1 out.
 Fill in the truth table one gate at a time, with a column for each gate. Do not try to do it in your head.
 
 > Write the rows as counting in binary: 00, 01, 10, 11. Then you never forget one.
+
+:::ex an alarm with three gates
+*An alarm X sounds if the system is switched on (S) and a door (D) or a window (W) is open.*
+1. The logic words are *and* and *or*. "A door or a window" belongs together: (D OR W).
+2. X = S AND (D OR W).
+3. Draw from the right: the last gate is AND.
+:::gate S AND (D OR W)
+Read one row aloud: the system is on (1), the door is closed (0), the window is open (1). D OR W is 1, and 1 AND 1 is 1. The alarm sounds. Now find the rows with S = 0. The output is always 0, and that makes sense: the system is off.
+:::
+## Gates in daily life
+- *AND:* a car starts if the key is in *and* the seat belt is on.
+- *OR:* the inside light goes on if the left *or* the right door is open.
+- *XOR:* a light with two switches, at the top and bottom of the stairs. If you change either one, the light changes.
+:::miss
+OR and XOR differ in one row only: 1 and 1. OR gives 1, XOR gives 0.
+AND has a flat back, OR has a curved back. Draw it clearly.
+Forgetting the small circle turns NAND into AND.
+:::
+:::sum
+AND needs all, OR needs one, NOT turns round, XOR wants them different.
+Two inputs give 4 rows and three give 8.
+Underline the logic words, write the expression, then draw from the right.
+:::
+:::watch
+yt | gI-qXk7XojA | Boolean logic and logic gates | CrashCourse
+yt | 70W2Ae6rWm0 | Completing truth tables | MrBrownCS
+web | https://logic.ly/demo/ | Build circuits in the browser | Logicly
+:::
+
 ? When is the output of a NOR gate 1?
 + Only when both inputs are 0
 - When both inputs are 1
@@ -516,6 +1004,22 @@ Fill in the truth table one gate at a time, with a column for each gate. Do not 
 ~ In a fire the door must open without a card.
 == Building a system (Themes 1 and 6)
 # o-11 | From problem to plan: systems analysis | 1.1 System analysis
+
+:::goals
+Name the stages of the system life cycle in order
+Compare four ways to find facts
+Say what a feasibility study asks
+:::
+:::def
+System | People, machines, data and rules that work together for a purpose
+Systems analyst | The person who studies the old system and plans the new one
+Feasibility study | A report that says whether the project is possible and worth it
+User requirements | What the users need the new system to do
+Data flow diagram | A drawing that shows how data moves through a system
+:::
+A clinic keeps its patient cards in boxes. Cards get lost, and people wait for hours. Somebody says: "We need a computer!" But which one? What must it do? Who will use it? If you buy first and think afterwards, the money is gone. The systems analyst asks the questions first.
+:::fig lifecycle | The system life cycle. It is a circle, because every system becomes old one day.
+
 Large projects follow fixed stages, the *system life cycle*: analysis, design, development and testing, implementation, documentation, evaluation and maintenance.
 
 ## Finding the facts
@@ -531,6 +1035,36 @@ A *feasibility study* asks, before any money is spent: is it possible with our t
 The analyst draws *data flow diagrams* and *system flowcharts*, writes down the *user requirements* and proposes solutions.
 
 > An analyst who listens well saves more money than a programmer who types fast.
+
+:::ex the clinic
+| What the analyst wants to know | Best way | Because |
+| What does the head nurse need? | Interview | One person, and new questions can follow |
+| What do 300 patients think? | Questionnaire | Many people, quickly and without names |
+| Why is the queue so long? | Observation | You see what people do, not what they say |
+| Which facts are on a card? | Looking at documents | The card itself shows it |
+Then come the requirements. *Weak:* "It must be easy." *Strong:* "A nurse must find a card in less than ten seconds, using the surname or the number."
+:::
+## The five questions of a feasibility study
+1. *Technical:* do we have, or can we get, the machines and skills?
+2. *Economic:* will it bring or save more than it costs?
+3. *Operational:* will the staff be able and willing to use it?
+4. *Legal:* does it obey the laws, for example on private data?
+5. *Time:* can it be ready when we need it?
+:::miss
+Do not say "ask people" for a fact-finding method. Name it: interview or questionnaire.
+Do not list advantages without saying of which method.
+Analysis comes before design. First understand the old system.
+:::
+:::sum
+Analysis, design, development and testing, implementation, documentation, evaluation and maintenance.
+Interviews for few people, questionnaires for many.
+A feasibility study is done before money is spent.
+:::
+:::watch
+yt | O753uuutqH8 | Software engineering | CrashCourse
+yt | PVoLPgIr8vw | How new systems are introduced | Do you know this?
+:::
+
 ? 2 000 customers must give their opinion. Which method fits best?
 - Interview
 + Questionnaire
@@ -550,6 +1084,23 @@ The analyst draws *data flow diagrams* and *system flowcharts*, writes down the 
 - It needs the Internet
 ~ So the analyst may get a false picture.
 # o-12 | Design, test, change over, look after | 1.2 System specification and design
+
+:::goals
+Say what is decided in the design stage
+Choose between direct, parallel, pilot and phased changeover
+Tell user from technical documentation
+:::
+:::def
+Implementation | Putting the new system to work
+Direct changeover | The old system stops and the new one starts on the same day
+Parallel running | Old and new run side by side for a time
+Pilot running | The new system is first used in one part of the organisation
+Phased implementation | The new system is brought in part by part
+Maintenance | Looking after the system once it is in use
+:::
+You would not repair an aeroplane while it is flying. But a shop or a hospital cannot close for a month because the software changes. So the way in which you change over is a serious decision, about cost and about risk.
+:::fig changeover | Four ways to change from the old system to the new one.
+
 ## Design
 Decide on the input forms and their validation, the files or tables, the processing (flowcharts or pseudocode), the output reports, and the screens. A good screen is clear, uses few colours, has help, and gives useful error messages.
 
@@ -567,6 +1118,34 @@ Decide on the input forms and their validation, the files or tables, the process
 *Evaluation* compares the system with the user requirements. *Maintenance* corrects mistakes, adapts to changes (such as a new law), and improves it.
 
 > Ask who will read the document. If the answer is a programmer, it is technical.
+
+:::ex choose the changeover
+*A bank with 40 branches gets a new system. Which method?*
+- Direct: a mistake would hit all customers on one day. Too dangerous.
+- Parallel: everybody does all work twice, in 40 branches. Safe, but very expensive.
+- *Pilot:* begin in one branch. If something goes wrong, only that branch has a problem. The staff there can train the others afterwards.
+So: pilot running, *because* the risk stays in one branch and the experience helps the others. For a small shop with one computer, direct is good enough and cheapest.
+:::
+## Three kinds of maintenance
+| Kind | Example |
+| Corrective | The report prints the wrong date, so it is repaired |
+| Adaptive | The VAT rate or a law changes |
+| Perfective | Users would like a faster search |
+:::miss
+"Parallel" needs both systems at the same time. "Phased" brings in parts. Do not mix them up.
+Program code does not belong in the user guide.
+Evaluation needs the user requirements. Without them there is nothing to compare with.
+:::
+:::sum
+Design covers input, storage, processing, output and screens.
+Direct is cheap and risky. Parallel is safe and dear. Pilot and phased are in between.
+User documentation is for using, technical documentation is for repairing.
+:::
+:::watch
+yt | acbRskgNS9o | Direct, parallel, pilot and phased | Olumide
+yt | PVoLPgIr8vw | Software implementation methods | Do you know this?
+:::
+
 ? A hospital cannot risk being without a system for one minute. Which method is best?
 - Direct
 + Parallel
@@ -592,6 +1171,22 @@ Decide on the input forms and their validation, the files or tables, the process
 + Maintenance
 ~ Work after the system is in use is maintenance.
 # o-13 | Your coursework project | 6 Coursework (Paper 2)
+
+:::goals
+Know what each part of the coursework needs
+Write objectives that can be measured
+Plan two years of work
+:::
+:::def
+Coursework | A project that you do yourself and that counts for your final mark
+Objective | Something that the system must do, written so that you can measure it
+Client | The person for whom you make the system
+Evidence | Screenshots, printouts and tables that prove what you did
+Gantt chart | A chart with bars that show when each task happens
+:::
+Coursework is the one part of the exam where you decide the question. You have time, you may ask, and you may improve your work. Learners who work on it every week usually get their best marks here. Learners who leave it until the last month usually do not.
+:::fig gantt | A plan over five terms. Documents are written all the time, not at the end.
+
 Coursework is Paper 2. It is worth 50 marks and 30% of your final grade, and you work on it over two years. It rewards order more than genius: a simple system with complete documents beats a clever program without them.
 
 | Part | What the examiner wants to see |
@@ -613,6 +1208,37 @@ Weak: "The system must be fast." Strong: "The clerk must find a learner's record
 - Ask your teacher to look at one part at a time, not at everything on the last day.
 
 > The work must be your own. Your teacher signs for it. Learn from examples, but write your own.
+
+:::ex find a client and a problem
+Look for a real person with a real problem, close to home:
+| Client | Problem | System |
+| Your aunt's stall | She never knows what is in stock | A spreadsheet or program for stock and sales |
+| The netball coach | Team lists are on loose papers | A database with players and matches |
+| The school library | Late books are forgotten | A database with loans and reminders |
+| The choir | Nobody knows who has paid | A list with payments and totals |
+Interview the person for ten minutes and write down the answers. You already have the first pages of your analysis.
+:::
+## From objective to evidence
+| Objective | Test | Evidence |
+| The clerk finds a record in less than five seconds | Look for three names with a stopwatch | Table with times, screenshot |
+| No mark above 100 can be typed | Type 101, 100, -1 | Screenshot of the message |
+| The report shows the total of the month | Compare with a sum on paper | Printout next to the sum |
+If you can fill in all three columns for each objective, your evaluation nearly writes itself.
+:::miss
+Choosing a system that is much too large.
+Screenshots without a sentence that explains them.
+Copying from a friend. Both may lose all marks.
+:::
+:::sum
+A real client, a small problem, objectives that can be measured.
+One fixed hour each week, a diary, three copies.
+Every claim needs evidence.
+:::
+:::watch
+yt | O753uuutqH8 | Software engineering | CrashCourse
+web | https://edu.gcfglobal.org/en/word/ | Neat documents with Word | GCFGlobal
+:::
+
 ? Which objective is measurable?
 - The system must be nice
 - The system must be quick
@@ -633,6 +1259,23 @@ Weak: "The system must be fast." Strong: "The clerk must find a learner's record
 ~ Honest evaluation earns marks.
 == Applications and people (Theme 2)
 # o-14 | The Internet, cloud and online trade | 2.1.1 to 2.1.3 Applications
+
+:::goals
+Explain what the cloud is, with good and bad points
+Buy and pay online safely
+Give the effects of online trade on customers and companies
+:::
+:::def
+Cloud computing | Using programs, storage or computers of a provider through the Internet
+E-commerce | Buying and selling on the Internet
+Video conference | A meeting with sound and picture over a network
+Simulation | A computer model of something real
+https | The safe form of http: the data is encrypted on its way
+:::
+The cloud is not in the sky. It is a building full of computers that belong to somebody else. When you save a photo in Google Drive, it travels through cables to such a *data centre* and is stored on several disks, so that one broken disk does no harm.
+:::fig cloud | The same files can be reached from every device, as long as there is Internet.
+:::photo servers | Racks of servers in a data centre. This is what "the cloud" looks like.
+
 | Network | Who can use it |
 | Internet | Everybody |
 | Intranet | Only people inside one organisation |
@@ -655,6 +1298,36 @@ Three levels: *SaaS* gives you ready programs (web mail), *PaaS* a place to buil
 *Computer-aided design* (CAD), *simulation* and *virtual reality* let engineers and pilots try things without danger or cost.
 
 > Examiners ask for "advantages to the customer" or "to the company". Read for whom, or you lose the marks.
+
+:::ex who gains, who loses?
+*A shop in Swakopmund begins to sell online.*
+| For | Good | Bad |
+| The customer | Shops at any time, compares prices, no travel | Cannot touch the goods, waits for delivery, fear of fraud |
+| The company | Customers in the whole country, needs less shop space | Needs a website and delivery, competes with the whole world |
+| The town | New jobs for drivers and packers | Small shops may close |
+In the exam underline *for whom*, and answer only that column.
+:::
+## Safe online payment, step by step
+1. Type the address yourself. Do not follow a link from a message.
+2. Look for *https* and check the spelling of the name.
+3. Pay with a method that asks for a one-time PIN.
+4. Never give your PIN or password to anybody, also not to "the bank".
+5. Keep the slip, and check your account afterwards.
+:::miss
+The padlock means that the connection is encrypted. It does not prove that the seller is honest.
+"Cloud is safer" is not always true. Say why: the provider makes backups.
+Online shopping and online banking are two different things.
+:::
+:::sum
+The cloud is somebody else's computers, reached through the Internet.
+Good: reach it anywhere, backups. Bad: needs Internet, trust and money.
+Always say for whom something is good or bad.
+:::
+:::watch
+yt | SgujaIzkwrE | The three ways to cloud compute | ExplainingComputers
+yt | RLEv_7I1Fdk | IaaS, PaaS and SaaS explained simply | cloudanalyticshub
+:::
+
 ? Suppliers may see part of a company's private network. What is this called?
 - Internet
 - Intranet
@@ -680,6 +1353,22 @@ Three levels: *SaaS* gives you ready programs (web mail), *PaaS* a place to buil
 - No instructors are needed
 ~ Safety and cost are the usual reasons.
 # o-15 | Sensors, control, robots and expert systems | 2.1.4 to 2.1.6 Monitoring, control, automation
+
+:::goals
+Tell monitoring from control
+Describe a control system step by step
+Name the parts of an expert system
+:::
+:::def
+Sensor | A device that measures something, such as heat or light
+Actuator | A device that acts: a motor, valve, heater or pump
+ADC | Analogue to digital converter
+Feedback | The output changes the next input
+Expert system | A program that gives advice like a human expert
+Inference engine | The part of an expert system that applies the rules to the facts
+:::
+A greenhouse near Hardap grows tomatoes. Somebody could walk through it every ten minutes, day and night, read the thermometer and open a window. A computer with a few sensors does this without getting tired. This is *control*: measure, compare, act, and again.
+
 ## Monitoring is watching. Control is acting.
 A hospital monitor watches a patient's heartbeat and sounds an alarm: *monitoring*. A swimming pool heater switches itself on and off: *control*.
 
@@ -690,6 +1379,8 @@ Almost every control question has the same answer structure:
 3. The *microprocessor* compares the value with the stored value.
 4. If the value is too low (or too high), it sends a signal to an *actuator*, such as a heater, motor or valve.
 5. This goes on *without stopping* until the system is switched off.
+
+:::fig control | The control loop. What the heater does changes the temperature that the sensor measures next. This is feedback.
 
 :::run in=25,28,27,99 cols=temp,heater
 stored ← 27
@@ -709,9 +1400,46 @@ ENDWHILE
 ## Expert systems
 An *expert system* gives advice like a human expert, for example about an illness or a fault in a car. Its parts: *knowledge base* (facts), *rule base* (IF ... THEN rules), *inference engine* (applies the rules to the facts) and *user interface* (asks questions and shows the advice and the reasons).
 
+:::fig expert | The parts of an expert system.
+
 *Robots* work without rest, in dangerous places, always the same. They cost much to buy, and they cannot handle surprises well. *Drones*, *GPS*, *RFID* and *CCTV* belong to this theme too.
 
 > Answer in steps, use the word "compares", and say that it repeats. Each of these is usually a mark.
+
+| Situation | Sensor | Actuator |
+| Greenhouse | Temperature, moisture | Heater, window motor, water valve |
+| Street light | Light | Lamp switch |
+| Burglar alarm | Infrared, pressure | Siren |
+| Fish tank | pH, temperature | Valve for acid, heater |
+:::ex a six-mark answer on irrigation
+*Describe how a computer keeps the soil of a field moist.*
+1. A *moisture sensor* in the soil sends readings all the time.
+2. The *ADC* changes them to digital values.
+3. The *microprocessor compares* the reading with the stored value.
+4. If the reading is *lower*, a signal goes to the *actuator*, which opens the water valve.
+5. If the reading is equal or higher, the valve is closed.
+6. The process *repeats* without stopping.
+Learn this skeleton. Only the sensor and the actuator change from question to question.
+:::
+:::photo robot | Industrial robots do the same movement thousands of times with the same exactness.
+## How an expert system reasons
+Facts: the car does not start, and the lights are weak. Rule: IF the car does not start AND the lights are weak THEN the battery is flat. The inference engine finds that both parts of the rule are true and gives the advice. The system can also show the rule that it used, so that a person can judge the advice.
+:::miss
+The sensor does not decide. It only measures. The microprocessor decides.
+Monitoring does not switch anything. If something is switched, it is control.
+Do not forget the word "compares" and the repetition.
+:::
+:::sum
+Sensor, ADC, compare, actuator, repeat.
+Monitoring watches, control acts.
+Expert system: knowledge base, rule base, inference engine, user interface.
+:::
+:::watch
+yt | R5ew4K3FOS4 | Automated systems | Mr Bulmer's Learning Zone
+yt | HUXELR5429I | Automated systems: sensors | CSWITHMRG
+yt | UkIzlJt-HjA | What makes up an expert system | Eddie Chan
+:::
+
 ? Which part changes an analogue temperature to digital?
 - Actuator
 + ADC
@@ -737,6 +1465,21 @@ An *expert system* gives advice like a human expert, for example about an illnes
 - pH sensor
 ~ One sees movement. The other checks that it is dark.
 # o-16 | Crime, protection and right behaviour | 2.2 Impacts of the use of computers
+
+:::goals
+Match computer crimes with the right protection
+Explain two-factor authentication and encryption
+Tell what is illegal from what is unethical
+:::
+:::def
+Hacking | Getting into a computer system without permission
+Authentication | Proving that you are who you say you are
+Encryption | Changing data into a code that only the right key opens
+Copyright | The right of a maker to decide who may copy their work
+Ethics | What is right and wrong, also where there is no law
+:::
+Computer crime is still crime. A person who steals N$ 1 000 with a keyboard is a thief, just like one who takes it from a drawer. The difference is that the online thief can be in another country, and can rob a thousand people in one night.
+
 | Danger | What happens | Protection |
 | Hacking | Entering a system without permission | Strong passwords, firewall, updates |
 | Phishing | A false message leads you to a false site | Do not click links; check the address |
@@ -756,6 +1499,37 @@ Backups must be regular, kept in another place, and tested. Backup protects agai
 Ethics is about what is right, not only what the law says. Plagiarism, cyberbullying, cyber stalking, hate speech and sending private pictures harm real people. Making or sharing such pictures of somebody under 18 is also a crime.
 
 > Name the threat, say how it works, and then the protection that fits. Do not answer "anti-virus" to everything.
+
+:::fig authfactors | Three kinds of proof. Two passwords are not two factors, because both are something you know.
+:::ex Caesar's secret
+The oldest encryption is easy to try. Move every letter three places on: A becomes D, B becomes E.
+| Plain | R | U | N | D | U |
+| Cipher | U | X | Q | G | X |
+The *key* is 3. Whoever knows the key moves the letters back. There are only 25 useful keys, so a computer breaks this at once. Modern keys have so many possible values that all the computers in the world would need longer than the age of the universe to try them. The Lab has a tool to play with this.
+:::
+## Legal or ethical?
+| Action | Against the law? | Unethical? |
+| Copying a paid program for friends | Yes | Yes |
+| Reading a friend's messages without asking | Often | Yes |
+| Handing in a text from the Internet as your own | Usually not a crime, but against the rules | Yes |
+| Posting an ugly photo of a classmate | It can be | Yes |
+Before you post or copy, ask: would I be happy if somebody did this to me?
+:::miss
+Encryption does not prevent hacking. It makes the stolen data useless.
+A backup does not protect privacy.
+"Password" alone earns little. Say what makes it strong, and how often it is changed.
+:::
+:::sum
+Name the threat, how it works, and the protection that fits.
+Know, have, are: use two different kinds.
+Ethics goes further than the law.
+:::
+:::watch
+yt | _GzE99AmAQU | Hackers and cyber attacks | CrashCourse
+yt | jhXCTbFnK8o | Cryptography | CrashCourse
+web | https://haveibeenpwned.com/ | Has your password been stolen somewhere? | Have I Been Pwned
+:::
+
 ? What does encryption do?
 - It stops data from being stolen
 + It makes stolen data unreadable without the key
@@ -782,6 +1556,21 @@ Ethics is about what is right, not only what the law says. Plagiarism, cyberbull
 ~ No honest company asks for your password.
 == Spreadsheets and databases (Theme 3)
 # o-17 | Spreadsheets for the exam | 3.1.2 Spreadsheets
+
+:::goals
+Write IF, nested IF, COUNTIF, SUMIF and VLOOKUP exactly
+Know when a reference needs dollar signs
+Use a spreadsheet as a model
+:::
+:::def
+Function | A ready-made calculation with a name
+Argument | A value between the brackets of a function
+VLOOKUP | A function that looks for a value in the first column of a table and gives a value from the same row
+Model | A copy of a real situation in numbers, used to try things out
+Criterion | The condition that decides what is counted or added
+:::
+In the exam nobody helps you with a yellow hint under the cell. You must know the order of the arguments by heart. So write formulas by hand, and only then test them on the computer.
+
 | Function | Example | Gives |
 | SUM, AVERAGE, MAX, MIN, COUNT | =AVERAGE(C2:C20) | One value from a range |
 | IF | =IF(C2>=50,"Pass","Fail") | One of two answers |
@@ -797,10 +1586,41 @@ Ethics is about what is right, not only what the law says. Plagiarism, cyberbull
 
 The value that you look for must be in the first column of the table. Put dollar signs on the table so that it does not move when you copy the formula.
 
+:::fig vlookup | How VLOOKUP walks: down the first column until it finds the number, then across to the column that you asked for.
+
 ## Other words
 *Freeze panes* keeps headings in view. *Sort* changes the order. *Filter* hides rows that do not match. *Conditional formatting* changes the look when a rule is true. *What-if analysis* changes one value to see what happens to the answers.
 
 > Write brackets, commas and quotes exactly. =IF(C2>=50,Pass,Fail) is wrong because the texts have no quotes.
+
+:::ex read a formula aloud
+`=VLOOKUP(A2,$F$2:$H$50,2,FALSE)`
+"Take the value in A2. Look for it in the first column of the table F2 to H50. When you find it, give me what is in column 2 of that table. It must match exactly."
+Column 2 is counted from the left side of the *table*, so here it is column G. The table has dollar signs. Without them the table would slide down when you copy the formula, and the first rows would be lost.
+:::
+:::ex discount with a nested IF
+*Above 1 000 the discount is 10%, above 500 it is 5%, else 0.* The amount is in B2.
+`=IF(B2>1000,B2*0.1,IF(B2>500,B2*0.05,0))`
+Count the brackets: two are opened and two are closed at the end. Begin with the largest limit, just as in pseudocode.
+:::
+## What if?
+A spreadsheet is a cheap way to try out the future. *What if petrol costs N$ 2 more? What if only 20 learners come?* Put each value that may change in its own cell with a name next to it, and let all formulas use that cell. Then one change shows the whole result.
+:::miss
+A comma too many in =IF(A1>5,,"No") gives an empty answer.
+COUNT counts numbers. COUNTA counts all cells that are not empty.
+TRUE in VLOOKUP means "nearly the same" and needs a sorted table. Use FALSE for exact matches.
+:::
+:::sum
+Learn the order of the arguments by heart.
+Texts in quotes, dollar signs on fixed cells and tables.
+Nested IF: largest limit first.
+:::
+:::watch
+yt | 1le1t5Yj3Z4 | VLOOKUP explained simply | QB Wizard
+yt | HVRXO3Dvdh8 | VLOOKUP for beginners | DKWEBSOLUTIONS
+web | https://www.w3schools.com/excel/ | Excel tutorial with exercises | W3Schools
+:::
+
 ? =VLOOKUP(A2,$F$2:$G$6,2,FALSE). What does the 2 mean?
 - Row 2
 + Take the answer from the second column of the table
@@ -823,9 +1643,28 @@ The value that you look for must be in the first column of the table. Put dollar
 - Sorts the data
 ~ Useful for headings.
 # o-18 | Databases | 3.1.3 Database
+
+:::goals
+Use the words table, record, field and key correctly
+Say why a relational database is better than one large table
+Write a query with criteria
+:::
+:::def
+Database | An organised collection of data
+Record | All the facts about one thing: a row
+Field | One kind of fact: a column
+Primary key | A field that is different for each record
+Foreign key | A primary key of another table, used to join two tables
+Query | A question to the database
+Redundancy | The same data stored more than once without need
+:::
+You use databases every day without seeing them. The till looks up a price. The bank looks up a balance. Home Affairs looks up an identity number. A paper list is good for thirty names. For three million names you need a database that can find one in less than a second.
+
 A *database* is an organised collection of data. A *table* is about one kind of thing. A *record* (row) is one of them. A *field* (column) is one fact about it.
 
 A *primary key* is a field whose value is different for each record, such as a learner number. A *foreign key* is a field that holds the primary key of another table, and so joins them.
+
+:::fig relation | Two tables. The field Class is the primary key on the right and a foreign key on the left.
 
 | LearnerNo (primary key) | Name | ClassCode (foreign key) |
 | 1041 | Amutenya | 11A |
@@ -845,6 +1684,43 @@ A *query* finds records with *criteria*, such as `Town = "Gobabis" AND Age > 16`
 | AutoNumber | The computer gives the next number |
 
 > Phone numbers are text. They can begin with 0, and nobody adds them up.
+
+:::ex why one table is not enough
+Suppose that the name and phone number of the class teacher are written in the record of each learner.
+- *Typing:* 35 times the same.
+- *Mistakes:* one clerk writes Shilongo, another Shilongoh. Now it looks like two people.
+- *Changes:* the teacher gets a new number, and 35 records must be changed. If one is forgotten, nobody knows which number is right.
+With two tables the teacher stands in *one* record. Change it once and it is right everywhere.
+:::
+:::ex write a query
+*Find the names and towns of learners in Grade 11 who do not live in Windhoek.*
+| Field | Name | Town | Grade |
+| Show | Yes | Yes | No |
+| Criteria | | <> "Windhoek" | = 11 |
+Both criteria must be true, so they stand in the same line (AND). For OR you write them in different lines.
+:::
+## Choose the data type
+| Field | Type | Why |
+| Phone number | Text | Begins with 0 |
+| Date of birth | Date | Can be sorted, and the age can be worked out |
+| Has paid? | Yes/No (Boolean) | Only two values |
+| Price | Currency | Two decimals |
+:::miss
+Name is not a good primary key. Two learners can have the same name.
+Do not store the age. It is wrong after the next birthday. Store the date of birth.
+A field is a column, a record is a row.
+:::
+:::sum
+Table, record, field, key.
+In a relational database each fact is stored once.
+A query finds records that fit the criteria.
+:::
+:::watch
+yt | FCtGbrou5DM | Tables, primary keys and foreign keys | minderchen
+yt | 8wUUMOKAK-c | Database keys made easy | Decomplexify
+web | https://sqlbolt.com/ | First steps with queries | SQLBolt
+:::
+
 ? Which field makes the best primary key?
 - Surname
 - Date of birth
@@ -870,6 +1746,23 @@ A *query* finds records with *criteria*, such as `Town = "Gobabis" AND Age > 16`
 - It is printed
 ~ Storing the same fact many times is called data redundancy.
 # o-19 | Getting data in, and getting it right | 3.1.4 Data logging and 3.2 Organisation of data
+
+:::goals
+Choose a way to get data into the computer
+Name the validation checks, with an example for each
+Tell validation from verification
+:::
+:::def
+Data capture | Getting data into a computer
+Data logging | Automatic recording by sensors at fixed times
+Validation | The computer checks that data is sensible
+Verification | Checking that data was copied correctly
+OMR | Optical Mark Recognition: reads marks, such as crosses on an answer sheet
+OCR | Optical Character Recognition: turns printed letters into text
+RFID | Radio Frequency Identification: reads a chip without touching it
+:::
+Typing is slow, and people make mistakes. So wherever possible, machines read the data themselves. Each method suits one situation, and in the exam you must say *why* it suits.
+
 | Method | Reads | Example |
 | OMR | Marks on a form | Multiple-choice answer sheets |
 | OCR | Printed letters | Turning a page into text |
@@ -891,7 +1784,43 @@ A *query* finds records with *criteria*, such as `Town = "Gobabis" AND Age > 16`
 ## Verification: is it copied correctly?
 *Double entry*: type it twice and compare. *Visual check*: compare the screen with the paper.
 
+:::fig verify | Verification looks at the copying. Validation looks at the value.
+
 > Validation cannot tell whether data is true. If you are 16 and type 17, every validation check says yes.
+
+## Good and bad points
+- *Barcode:* fast and with very few mistakes, but a damaged code cannot be read.
+- *RFID:* reads through dirt and several at once, such as ear tags for cattle, but the tags cost more.
+- *OMR:* thousands of sheets in an hour, but marks must be made very exactly.
+- *OCR:* no typing, but bad with untidy handwriting.
+- *Magnetic stripe or chip:* quick, such as a bank card, but a stripe can be damaged or copied.
+:::photo weather | An automatic weather station. It logs wind, rain and temperature day and night, also where nobody lives.
+:::ex which checks for this form?
+| Field | Check | Refuses |
+| Surname | Presence check | an empty field |
+| Mark, 0 to 100 | Range check | 130 |
+| Cell number | Length check: 10 digits | 081123 |
+| Date of birth | Format check: dd/mm/yyyy | 2010-5-3 |
+| Age | Type check | "twelve" |
+| ISBN of a book | Check digit | two digits in the wrong order |
+Most fields need more than one check. A mark needs a type check first and a range check next.
+:::
+:::miss
+Verification does not prove that the data is true. It proves only that the copy equals the original.
+Saying "I checked it" is not a method. Write double entry or visual check.
+How often must a logger measure? Choose sensibly: rain each hour, a heartbeat many times a second.
+:::
+:::sum
+Let machines read the data where you can.
+Validation: sensible? Verification: copied correctly?
+Name the check and give a value that it would refuse.
+:::
+:::watch
+yt | Qa7ZDrTrarw | OMR and OCR compared | ICT with Tatchen
+yt | Z1qxCliAMQY | Validation and verification | StudyStream+
+yt | djimB8BMbF8 | Validation checks | CSNewbs
+:::
+
 ? A learner types 61 in place of 16 for an age. The rule is 10 to 20. Which check finds it?
 - Presence
 + Range
@@ -918,6 +1847,21 @@ A *query* finds records with *criteria*, such as `Town = "Gobabis" AND Age > 16`
 ~ It also measures at exact times.
 == Machines and networks (Theme 5)
 # o-20 | Devices and storage | 5.1 to 5.3 Hardware
+
+:::goals
+Choose input and output devices for a situation
+Compare magnetic, optical and solid state storage
+Explain what 3G, 4G and 5G mean for the user
+:::
+:::def
+Peripheral | A device that is joined to a computer, such as a printer
+Primary storage | Memory that the CPU reaches directly: RAM and ROM
+Secondary storage | Storage that keeps data without power, such as an SSD
+Off-line storage | Storage that can be taken away from the computer
+Resolution | The number of dots or pixels in a picture, screen or print
+:::
+There are always several devices that could do a job. The mark is not for the name of the device. It is for the *reason*. So for each device learn one strong point and one weak point.
+
 | Input | Output | Both |
 | Keyboard, mouse, microphone, scanner, camera, sensor | Monitor, printer, speaker, projector, actuator | Touch screen, interactive whiteboard |
 
@@ -930,6 +1874,8 @@ A *query* finds records with *criteria*, such as `Town = "Gobabis" AND Age > 16`
 ## Storage
 *Primary storage* (RAM, ROM) is reached directly by the CPU. *Secondary storage* (HDD, SSD) keeps data without power. *Off-line storage* (flash drive, DVD) can be taken away from the computer.
 
+:::fig platter | Inside a hard disk. The head floats above the platter, closer than the thickness of a hair.
+
 | Kind | How | Example |
 | Magnetic | Magnetised spots on a turning disk | Hard disk |
 | Optical | A laser reads pits on a disc | DVD, Blu-ray |
@@ -941,6 +1887,29 @@ An SSD is faster, lighter, silent and survives a fall better than a hard disk. A
 GPRS (G) and EDGE (E) are slow. 3G and HSPA (H, H+) are quicker. 4G and 5G are fastest. A *SIM card* identifies you to the network, a *PIN* protects it, and a *PUK* opens it after too many wrong PINs.
 
 > When you must choose a device, always join it to the situation: "a dot matrix printer, *because* the workshop needs carbon copies".
+
+:::photo print3d | A 3D printer builds an object in thin layers, one on top of the other.
+:::photo hdd | A real hard disk with its lid removed. You see the platter and the arm.
+:::ex choose the storage
+*A photographer travels through the Namib and saves thousands of pictures on a laptop.*
+Choose an SSD. *Because* it has no moving parts, it survives bumps on gravel roads, it uses less battery, and it is fast with large files. At home the photographer keeps a second copy on a large hard disk, *because* that is cheaper for each gigabyte.
+:::
+:::miss
+RAM is not secondary storage.
+"Fast" and "cheap" need a comparison: faster than what?
+A flash drive is not magnetic. It is solid state.
+:::
+:::sum
+Device plus reason that fits the situation.
+Magnetic is cheap for much data, solid state is fast and strong, optical is for giving away copies.
+Each generation of mobile network is faster than the one before.
+:::
+:::watch
+yt | _0KIfGxp37E | Secondary storage | MrBrownCS
+yt | ICxSbMlfe9E | How does a hard disk work? | Comp Franklin
+yt | TQCr9RV7twk | Memory and storage | CrashCourse
+:::
+
 ? Why do laptops use an SSD?
 - It is cheaper
 + It has no moving parts, so it is faster and survives knocks
@@ -966,6 +1935,22 @@ GPRS (G) and EDGE (E) are slow. 3G and HSPA (H, H+) are quicker. 4G and 5G are f
 - NFC
 ~ Personal Unblocking Key.
 # o-21 | Operating systems and utilities | 5.5 Systems and system software
+
+:::goals
+Name the jobs of an operating system
+Explain interrupt, polling, handshaking and buffer
+Choose the right utility for a problem
+:::
+:::def
+Operating system | The program that manages the hardware and all other programs
+Utility | A small system program for one job, such as compressing files
+Multitasking | Several programs seem to run at the same time
+Polling | The CPU asks each device in turn if it needs something
+Handshaking | Signals by which two devices agree that both are ready
+:::
+You listen to music, write a document, and a file downloads. It looks as if the computer does three things at once. In truth a processor core works on one of them for a few thousandths of a second, then on the next, and so on. The operating system decides who is next. It is so quick that you never notice.
+:::fig osjobs | The jobs of an operating system.
+
 The operating system manages memory, processor time, files, devices, errors, users and security. It also gives the *user interface*: command line, menu-driven or GUI.
 
 | Type | Meaning | Example |
@@ -989,6 +1974,38 @@ The operating system manages memory, processor time, files, devices, errors, use
 | Backup | Makes copies |
 
 > Do not defragment an SSD. It has no moving head, so it gains nothing and wears out sooner.
+
+:::ex printing a long document
+1. You press Print. The computer and the printer do a *handshake*: "Are you ready?" "Yes."
+2. The computer fills the *buffer* of the printer. This takes a second.
+3. The printer prints from the buffer, slowly. Meanwhile the CPU does other work.
+4. When the buffer is empty, the printer sends an *interrupt*: "I need more."
+5. The CPU stops for a moment, fills the buffer again, and goes on with its work.
+With *polling* the CPU would have to ask the printer again and again. That is like a teacher who walks to every learner every minute, when they could just raise a hand.
+:::
+## Which utility?
+| Problem | Utility |
+| The disk is full of large files | Compression |
+| Files on a hard disk are in pieces and open slowly | Defragmenter |
+| Unknown programs start by themselves | Anti-virus |
+| The computer might be stolen | Backup and encryption |
+| A new disk must be prepared | Formatting (it erases everything!) |
+:::miss
+An interrupt is a signal, not an error.
+A buffer is not a cache. A buffer waits for a slow device. A cache keeps what is used often.
+Word is not a utility. It is an application.
+:::
+:::sum
+The operating system manages memory, time, files, devices, users and errors.
+Interrupt: the device calls. Polling: the CPU asks.
+Utilities look after the computer.
+:::
+:::watch
+yt | 26QPDBe-NB8 | Operating systems | CrashCourse
+yt | a7RgPOCNcc4 | Buffers and interrupts | Learn CS with SY
+yt | oFl14nQUl6M | System, application and utility software | YieStudio
+:::
+
 ? Electricity accounts for a whole town are printed at night. Which kind of processing is it?
 - Real-time
 + Batch
@@ -1014,11 +2031,29 @@ The operating system manages memory, processor time, files, devices, errors, use
 - None
 ~ The balance must be right before the money comes out.
 # o-22 | Networks in detail | 5.6 Networking
+
+:::goals
+Say what each network device does
+Compare client-server with peer-to-peer
+Tell a MAC address from an IP address
+:::
+:::def
+Protocol | A set of rules for sending data
+Client | A computer that asks for a service
+Server | A computer that gives a service
+Packet | A small piece of data with an address on it
+MAC address | The number that the factory gives to a network card
+IP address | The number that a network gives to a device
+:::
+Two people who want to talk need the same language and the same manners: one speaks, the other listens, and somebody says goodbye. Computers need this even more, because they cannot guess. Such rules are called *protocols*.
+
 | | Client-server | Peer-to-peer |
 | Centre | One strong server | None, all are equal |
 | Security, backups | In one place | Each user alone |
 | Cost | Dear, needs an expert | Cheap, simple |
 | Best for | Schools, companies | A home or small office |
+
+:::fig clientserver | In a client-server network everything goes through the server. In peer-to-peer all computers are equal.
 
 ## Devices
 *Switch*: sends data to the right computer in the LAN. *Router*: joins networks and finds the way with IP addresses. *WAP* (wireless access point): lets wireless devices join. *NIC*: the network card, with a fixed MAC address. *Modem*: changes digital to analogue signals and back. *Satellite*: brings a connection where there are no cables.
@@ -1034,6 +2069,39 @@ A *protocol* is a set of rules for sending data. *TCP/IP* is used on the Interne
 The *MAC address* is given to the device by the factory. The *IP address* is given by the network and can change when you move.
 
 > Compare the two sides in one sentence: "Client-server has central backup, *whereas* in peer-to-peer each user makes their own".
+
+:::photo router | A home router joins your devices to the Internet. It is usually a router, a switch and a wireless access point in one box.
+:::ex what does a page need?
+You open `https://www.unam.edu.na` on your phone at school.
+1. The phone talks by radio to the *wireless access point*.
+2. The *switch* sends the data to the *router*, using MAC addresses inside the building.
+3. The router sends the packets out to the Internet, using the *IP address* of the server.
+4. *TCP* checks that all packets arrive, and asks again for lost ones.
+5. *HTTPS* is the language of the page itself, and it is encrypted.
+So several protocols work on top of each other. Each does one job.
+:::
+## MAC and IP, like a person
+Your MAC address is like your fingerprint: it stays with you. Your IP address is like your home address: it changes when you move, and it tells the post where to find you.
+| | MAC address | IP address |
+| Given by | The factory | The network |
+| Example | 5C-F9-38-A1-0B-22 | 192.168.1.14 |
+| Used | Inside the LAN | Between networks |
+:::miss
+A switch and a router are not the same.
+Peer-to-peer does not mean "without cables". It means "without a server".
+An IP address has four numbers from 0 to 255. 300 is not possible.
+:::
+:::sum
+Switch inside a LAN, router between networks.
+Client-server: central and safe, but costs more. Peer-to-peer: cheap and simple, for a few computers.
+MAC stays, IP can change.
+:::
+:::watch
+yt | AEaKrq3SpW8 | The Internet | CrashCourse
+yt | zbqrNg4C98U | Network topologies, animated | PowerCert
+yt | 7_LPdttKXPc | How the Internet works in 5 minutes | Aaron
+:::
+
 ? A school with 60 computers needs central backup and user accounts. Which network?
 + Client-server
 - Peer-to-peer

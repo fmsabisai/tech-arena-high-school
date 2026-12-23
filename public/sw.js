@@ -1,7 +1,7 @@
 /* Keeps the site working without internet after the first visit. Raise the number when you change files. */
-const V = 'tahs-1';
+const V = 'tahs-2';
 const FILES = ['./', 'index.html', 'privacy.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'css/app.css',
-  ...['config', 'app', 'ui', 'lab', 'store', 'content', 'pseudo', 'flow', 'logic', 'numbers', 'runners', 'life', 'past'].map(f => `js/${f}.js`),
+  ...['config', 'app', 'ui', 'lab', 'store', 'content', 'pseudo', 'flow', 'logic', 'numbers', 'runners', 'life', 'past', 'figures', 'photos'].map(f => `js/${f}.js`),
   ...['g8', 'g9', 'o', 'as', 'py', 'tasks', 'papers'].map(f => `content/${f}.txt`),
   ...['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js', 'skulpt.min.js', 'skulpt-stdlib.js', 'sql-wasm.js', 'sql-wasm.wasm'].map(f => 'vendor/' + f),
   ...['ahn-400', 'ahn-700', 'ahm-400', 'ahm-700', 'bricolage'].map(f => `fonts/${f}.woff2`)];

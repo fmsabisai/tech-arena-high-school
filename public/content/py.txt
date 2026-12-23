@@ -1,5 +1,21 @@
 == First steps
 # p-1 | Hello, Python | Print, comments and order
+
+:::goals
+Run your first Python program
+Use print with text, sums and commas
+Read an error message without fear
+:::
+:::def
+Python | A programming language that is easy to read, made by Guido van Rossum and published in 1991
+Statement | One instruction in a program
+String | Text in quotes
+Comment | A note for people. Python skips it
+Console | The window in which the output appears
+:::
+The name does not come from the snake. Guido van Rossum was reading the scripts of a British comedy group called Monty Python, and wanted a short, unusual name. Today Python is used at NASA, by film studios, in banks, and by most people who work on artificial intelligence. And it is free.
+:::photo guido | Guido van Rossum, who made Python.
+
 You can read an algorithm, trace it and write one. Now you make the computer do it for real. *Python* was made by Guido van Rossum to be easy to read. The same language runs websites, science and artificial intelligence.
 
 Press *Run*. Then change the words and run it again.
@@ -19,6 +35,43 @@ print("=" * 20)
 Errors are not a punishment. They tell you the line and the reason. Read the last line of the message first, then go to that line. Often the mistake is one line higher.
 
 > Type the examples yourself. Fingers learn too. Copying and pasting teaches you nothing.
+
+:::ex what do quotes change?
+:::py
+print("5 + 3")
+print(5 + 3)
+print("5" + "3")
+print("ha" * 3)
+:::
+| Line | Prints | Because |
+| "5 + 3" | 5 + 3 | It is text, so it is shown as it is |
+| 5 + 3 | 8 | Without quotes it is a sum |
+| "5" + "3" | 53 | + joins two texts |
+| "ha" * 3 | hahaha | A text times a number repeats it |
+:::
+## The errors that you will meet first
+| Message | What it usually means |
+| SyntaxError | A bracket, quote or colon is missing |
+| NameError | Python does not know this name. Look for a spelling mistake or missing quotes |
+| IndentationError | The spaces at the start of the line are wrong |
+| TypeError | You mixed text and number |
+Try them on purpose: take away a quote in the example above and press Run. If you have made an error yourself once, you will recognise it for ever.
+:::miss
+Print with a capital P does not work.
+Quotes must be the same at both ends: "Hello' is wrong.
+Do not write a number with a comma. 3,5 is two numbers. Write 3.5.
+:::
+:::sum
+print shows things. Text in quotes, sums without.
+# starts a comment.
+Read the last line of an error first.
+:::
+:::watch
+yt | kqtD5dpn9C8 | Python for beginners: one hour | Programming with Mosh
+web | https://docs.python.org/3/tutorial/index.html | The official tutorial | python.org
+web | https://www.w3schools.com/python/python_intro.asp | Python tutorial | W3Schools
+:::
+
 ? What does print("4 + 4") show?
 - 8
 + 4 + 4
@@ -38,6 +91,21 @@ Errors are not a punishment. They tell you the line and the reason. Read the las
 - Give up
 ~ A missing bracket on line 5 is often noticed only on line 6.
 # p-2 | Variables and input | Data types, input and conversion
+
+:::goals
+Store values in variables and read input
+Change text into numbers with int and float
+Print neatly with f-strings
+:::
+:::def
+Variable | A name for a value in memory
+int, float, str, bool | The Python types for whole numbers, decimals, text, and True or False
+Conversion | Changing a value to another type (also: casting)
+f-string | A text with f in front, in which {names} are replaced by values
+:::
+In pseudocode you declare a variable first. Python looks at the value and works out the type by itself. That is comfortable, but the responsibility is yours: Python does not warn you if you put text into a variable in which you wanted a number.
+:::fig varbox | A variable in Python is the same labelled box that you know. Only the arrow becomes an equals sign.
+
 | Pseudocode | Python |
 | DECLARE age : INTEGER | not needed |
 | age ← 15 | `age = 15` |
@@ -63,6 +131,42 @@ The letter `f` before the quotes lets you put values into the text with curly br
 | bool | BOOLEAN | True |
 
 > If "5" + "3" gives 53, you forgot int(). Python joined two texts.
+
+:::ex sharing a restaurant bill
+:::py in=450,4
+bill = float(input("Bill: "))
+people = int(input("How many people? "))
+tip = bill * 0.1
+each = (bill + tip) / people
+print(f"Tip:  N${tip:.2f}")
+print(f"Each: N${each:.2f}")
+:::
+Bill is a float, because of the cents. People is an int, because there are no half people. The brackets in line 4 are needed: without them only the tip would be divided. Check: 450 + 45 = 495, and 495 / 4 = 123.75.
+:::
+## Sums in Python
+| Sign | Does | Example |
+| + - * / | the usual four | 7 / 2 is 3.5 |
+| // | whole times (DIV) | 7 // 2 is 3 |
+| % | what is left (MOD) | 7 % 2 is 1 |
+| ** | power | 2 ** 8 is 256 |
+| round(x, 2) | rounds to two decimals | round(3.14159, 2) is 3.14 |
+Good names in Python are written in small letters with underscores: `price_per_kg`.
+:::miss
+int("3.5") gives an error. Use float.
+age + 1 fails if age is still text.
+name = input without brackets does not ask anything.
+:::
+:::sum
+input gives text. Convert it with int or float.
+f"...{x}..." puts values into text.
+// is DIV and % is MOD.
+:::
+:::watch
+yt | k9TUPpGqYTo | Strings and working with text | Corey Schafer
+web | https://www.w3schools.com/python/python_variables.asp | Variables | W3Schools
+web | https://pythontutor.com/ | See the variables change step by step | Python Tutor
+:::
+
 ? What does input() give?
 - An int
 + A str
@@ -82,6 +186,21 @@ The letter `f` before the quotes lets you put values into the text with curly br
 - print("price:2")
 ~ .2f means two digits after the point.
 # p-3 | Decisions | Selection: if, elif, else
+
+:::goals
+Write if, elif and else with correct spaces
+Combine conditions with and, or and not
+Test all the paths of a program
+:::
+:::def
+if, elif, else | The words for selection in Python
+Indentation | Spaces at the start of a line that show what belongs together
+Block | Lines with the same indentation
+Comparison | An expression that is True or False, such as age >= 18
+:::
+You know selection from pseudocode. The only thing that is new is how it is written. Remember the shape: *a condition line that ends with a colon, and under it a block that is moved in*. You will see this shape again with loops and functions.
+:::fig selection | The same picture as always. Python writes THEN as a colon and ENDIF as "no more spaces".
+
 :::py in=72
 mark = int(input("Mark: "))
 if mark < 0 or mark > 100:
@@ -102,6 +221,38 @@ else:
 Python can do something that pseudocode cannot: `if 13 <= age <= 18:` works just as in mathematics.
 
 > The colon and the spaces are not decoration. They are how Python knows what is inside the if.
+
+:::ex may I drive?
+*In Namibia you may drive a car with a licence, and you must be at least 18.*
+:::py in=19,yes
+age = int(input("Age: "))
+licence = input("Licence, yes or no? ").lower()
+if age >= 18 and licence == "yes":
+    print("You may drive. Wear your seat belt.")
+elif age >= 18:
+    print("Old enough, but you need a licence.")
+else:
+    print("Too young. You have", 18 - age, "year(s) to go.")
+:::
+Try 19 and yes, 19 and no, 15 and yes. Three paths, three tests. In the `elif` we need not ask about the licence again: if we get there, we already know that it is not "yes". `.lower()` makes small letters of the answer, so "YES" and "Yes" also work.
+:::
+## Truth is a value
+You can store a condition: `passed = mark >= 50`. Then `passed` is True or False, and you write `if passed:`. This reads like English.
+:::miss
+= in a condition gives a SyntaxError. Use ==.
+`if age >= 13 and <= 18` is wrong. Write `if 13 <= age <= 18`.
+`if x == 1 or 2` is always true. Write `if x == 1 or x == 2`.
+:::
+:::sum
+Colon at the end, four spaces in the block.
+elif is only tested if everything above was false.
+One test for every path.
+:::
+:::watch
+yt | DZwmZ8Usvnk | Conditionals and Booleans | Corey Schafer
+web | https://www.w3schools.com/python/python_conditions.asp | If ... else, with exercises | W3Schools
+:::
+
 ? What is wrong with: if x = 5:
 - Nothing
 + It needs == in place of =
@@ -122,6 +273,22 @@ Python can do something that pseudocode cannot: `if 13 <= age <= 18:` works just
 ~ It is checked only when all the conditions above it were false.
 == Loops and text
 # p-4 | Loops | Iteration: for and while
+
+:::goals
+Use range to count up, down and in steps
+Write while loops with a sentinel value
+Leave a loop with break
+:::
+:::def
+for loop | Repeats for each value in a sequence
+while loop | Repeats while a condition is True
+range | Makes a row of numbers. It stops before the last one
+break | Leaves the loop at once
+Accumulator | A variable that collects a total
+:::
+In other languages a FOR loop counts. In Python it does something more general: it takes *each thing out of a row of things*. The row can be numbers from range, the letters of a word, or the towns of a list. `for letter in "Oshana":` is a loop too.
+:::fig range | range(1, 6): five numbers, and 6 is not one of them.
+
 | Pseudocode | Python |
 | FOR i ← 1 TO 5 | `for i in range(1, 6):` |
 | FOR i ← 0 TO 4 | `for i in range(5):` |
@@ -154,6 +321,44 @@ print("Thank you,", n)
 `break` leaves the loop at once.
 
 > range stops one before its last number. range(1, 6) is 1, 2, 3, 4, 5. Say it aloud until it is boring.
+
+:::ex a savings plan
+*You save N$ 50 in the first week, and each week N$ 10 more. After how many weeks do you have N$ 500?*
+We do not know the number of weeks, so we use while.
+:::py
+saved = 0
+amount = 50
+week = 0
+while saved < 500:
+    week += 1
+    saved += amount
+    amount += 10
+    print(f"Week {week}: {saved}")
+print("Reached after", week, "weeks")
+:::
+The condition says how long we go on. When it becomes False, `saved` is at least 500. The order in the loop matters: first add the amount, and only then make it larger for next week.
+:::
+## Which range?
+| You want | Write |
+| 0, 1, 2 | range(3) |
+| 1, 2, 3 | range(1, 4) |
+| 2, 4, 6, 8 | range(2, 9, 2) |
+| 5, 4, 3, 2, 1 | range(5, 0, -1) |
+:::miss
+A while loop whose condition never changes runs for ever. Press Stop on this website, or Ctrl+C on a computer.
+Lines after the loop that are still moved in belong to the loop.
+Do not change the counter of a for loop yourself. Python does it.
+:::
+:::sum
+for: each thing in a row. while: as long as a condition is True.
+range stops before the end.
+break ends the loop now.
+:::
+:::watch
+yt | 6iF8Xb7Z3wQ | Loops and iterations | Corey Schafer
+web | https://www.w3schools.com/python/python_while_loops.asp | While loops | W3Schools
+:::
+
 ? Which numbers does range(4) give?
 - 1, 2, 3, 4
 + 0, 1, 2, 3
@@ -173,10 +378,27 @@ print("Thank you,", n)
 - repeat n:
 ~ The body runs once at least, and break leaves at the end.
 # p-5 | Working with text | Strings
+
+:::goals
+Take out parts of a text with an index and a slice
+Use the most important string methods
+Check whether an input has the right form
+:::
+:::def
+String | A row of characters
+Index | The number of a character. The first is 0
+Slice | A part of a string, such as s[1:4]
+Method | A function that belongs to a value, written with a dot: s.upper()
+Immutable | It cannot be changed. You can only make a new one
+:::
+Names, ID numbers, messages, passwords, web addresses: most of the data in the world is text. If you can cut, search and check text, you can write many useful programs.
+
 A string is a row of characters. The first one has index 0.
 
 | | H | i | l | m | a |
 | Index | 0 | 1 | 2 | 3 | 4 |
+
+:::fig strindex | Think of the index as the number of steps from the beginning. The first letter is zero steps away.
 
 :::py
 name = "Hilma"
@@ -205,6 +427,51 @@ else:
 :::
 
 > In pseudocode MID(s, 1, 1) is the first letter. In Python it is s[0]. Watch out when you translate.
+
+| Slice of "Hilma" | Gives | Means |
+| s[1:4] | ilm | from 1, stop before 4 |
+| s[:2] | Hi | from the beginning |
+| s[2:] | lma | to the end |
+| s[-1] | a | the last one |
+| s[::-1] | amliH | backwards |
+:::ex is it a palindrome?
+A palindrome reads the same in both directions, such as *level*. We ignore capitals and spaces.
+:::py in=Never odd or even
+text = input("Text: ")
+clean = text.lower().replace(" ", "")
+if clean == clean[::-1]:
+    print("Yes, a palindrome")
+else:
+    print("No")
+:::
+Follow it: "Never odd or even" becomes "neveroddoreven", and backwards it is the same. Methods can be written one after another: first lower, then replace.
+:::
+:::ex count the vowels
+:::py in=Otjiwarongo
+word = input("Word: ").lower()
+vowels = 0
+for letter in word:
+    if letter in "aeiou":
+        vowels += 1
+print(vowels, "vowels")
+:::
+`letter in "aeiou"` is a short way to write five comparisons with or.
+:::
+:::miss
+s.upper() does not change s. Write s = s.upper().
+name[5] fails for "Hilma". The last index is len(name) - 1.
+input() keeps spaces that somebody typed by accident. Use .strip().
+:::
+:::sum
+Index from 0, slice stops before the end.
+Methods give back a new text.
+Test the length and the characters of an input.
+:::
+:::watch
+yt | k9TUPpGqYTo | Strings and working with text | Corey Schafer
+web | https://www.w3schools.com/python/python_strings.asp | Strings, with exercises | W3Schools
+:::
+
 ?= s = "Etosha". What is s[2]?
 = o
 ~ E is 0, t is 1, o is 2.
@@ -222,6 +489,21 @@ else:
 ~ It is True only if every character is a digit.
 == Structures and modules
 # p-6 | Lists | Arrays in Python
+
+:::goals
+Make lists and change them
+Walk through a list in two ways
+Use a list as a stack, a queue and a table
+:::
+:::def
+List | A row of values in one variable, written in square brackets
+append | Adds a value at the end
+pop | Takes a value out and gives it back
+Two-dimensional list | A list of lists: a table
+:::
+A list is a train with wagons. Each wagon has a number, beginning at 0, and carries one value. You can hang on another wagon at the end, take one out, or walk through the whole train.
+:::fig arrayfig | Arrays in pseudocode often begin at 1, as here. In Python the first index is always 0.
+
 A *list* is Python's array. It begins at index 0 and can grow.
 
 :::py
@@ -244,6 +526,58 @@ for i in range(len(towns)):
 | `[[1, 2], [3, 4]]` | A two-dimensional list: `a[1][0]` is 3 |
 
 > In an exam, write the loop for the total or the maximum yourself, unless the question allows sum() or max(). The marks are for the algorithm.
+
+:::ex above the average
+:::py
+marks = [62, 45, 90, 71, 38]
+total = 0
+for m in marks:
+    total += m
+average = total / len(marks)
+print("Average:", average)
+above = []
+for m in marks:
+    if m > average:
+        above.append(m)
+print("Above average:", above)
+:::
+Why two loops? The average is known only after *all* marks have been added. So the first loop makes the average, and the second one uses it. `above` begins as an empty list and grows.
+:::
+## for value or for index?
+| Use | When |
+| `for m in marks:` | you need only the values |
+| `for i in range(len(marks)):` | you need the place, or want to change the values |
+| `for i, m in enumerate(marks):` | you need both |
+:::ex a table
+:::py
+seats = [[0, 1, 0],
+         [1, 1, 0]]
+free = 0
+for row in seats:
+    for seat in row:
+        if seat == 0:
+            free += 1
+print("Free seats:", free)
+print("Row 1, seat 2:", seats[1][2])
+:::
+The first index is the row and the second one the column. Both begin at 0.
+:::
+:::miss
+marks[len(marks)] does not exist. The last index is len(marks) - 1.
+b = a does not copy a list. Both names mean the same list. Use b = a.copy().
+Do not remove items from a list while you loop through it.
+:::
+:::sum
+Lists begin at 0 and can grow.
+append and pop at the end: a stack. append and pop(0): a queue.
+A list of lists is a table: a[row][column].
+:::
+:::watch
+yt | W8KRzm-HUcc | Lists, tuples and sets | Corey Schafer
+web | https://www.w3schools.com/python/python_lists.asp | Lists | W3Schools
+web | https://visualgo.net/en/list | How stacks and queues move | VisuAlgo
+:::
+
 ? a = [4, 8, 15]. What is a[1]?
 - 4
 + 8
@@ -263,6 +597,22 @@ for i in range(len(towns)):
 - sum() and max()
 ~ Add at the end, remove from the end: last in, first out.
 # p-7 | Functions | Subroutines and parameters
+
+:::goals
+Write functions with parameters and return
+Tell return from print
+Divide a program into small functions
+:::
+:::def
+Function | A named block of code that can be called
+Parameter | A name in the brackets of def
+Argument | The value that you give in the call
+return | Ends the function and gives back a value
+Local variable | A variable that lives only inside its function
+:::
+You have already used functions: print, input, int, len. Somebody wrote them once, and millions of people use them without knowing how they work inside. Now you write your own. A good function is like a good tool: it has a clear name, and does one job.
+:::fig func | The argument goes in, the result comes back, and the program goes on with it.
+
 :::py in=80,3
 def with_discount(amount):
     """Members get 10% off above N$200."""
@@ -286,6 +636,51 @@ slip(with_discount(price * number))
 Good functions are short and do one thing. If you need the word "and" to describe a function, it should probably be two functions.
 
 > return is not print. print shows a value to a person. return gives a value to the program.
+
+:::ex the same function, used three times
+:::py
+def grade(mark):
+    if mark >= 80:
+        return "A"
+    if mark >= 60:
+        return "B"
+    return "C"
+
+for name, mark in [("Tuli", 85), ("Ben", 64), ("Anna", 41)]:
+    print(name, grade(mark))
+:::
+Why is there no else? Because `return` *ends* the function at once. If the mark is 85, Python never reaches the second if.
+You can test a function alone: `grade(80)`, `grade(79)`, `grade(60)`. If these are right, you need not think about it any more.
+:::
+## return or print?
+:::py
+def add_print(a, b):
+    print(a + b)
+
+def add_return(a, b):
+    return a + b
+
+x = add_return(2, 3) * 10
+print("x is", x)
+y = add_print(2, 3)
+print("y is", y)
+:::
+The second one *shows* 5, but gives nothing back, so y is None. You can go on working with a returned value. You cannot do that with something that was only printed.
+:::miss
+A def alone does nothing. The function must be called.
+Call it with brackets: slip(), not slip.
+A variable made inside is not known outside. Return it.
+:::
+:::sum
+def makes it, brackets call it, return gives back.
+One function, one job.
+Test each function alone.
+:::
+:::watch
+yt | 9Os0o3wzS_I | Functions | Corey Schafer
+web | https://www.w3schools.com/python/python_functions.asp | Functions | W3Schools
+:::
+
 ? What does this print? def f(x): return x * 2 ... print(f(4) + 1)
 - 4
 - 8
@@ -305,6 +700,21 @@ Good functions are short and do one thing. If you need the word "and" to describ
 - To hide errors
 ~ This is the same reason as for modules in Theme 3.
 # p-8 | Dictionaries and records | Records and look-up
+
+:::goals
+Store and look up values with keys
+Loop through a dictionary
+Use a list of dictionaries as a small table
+:::
+:::def
+Dictionary | A collection of pairs: key and value
+Key | The name under which a value is stored. It is unique
+Value | What is stored under the key
+Record | Several facts about one thing
+:::
+In a list you find things by *place*: number 3. In real life we rarely know the place. We know the *name*: what does juice cost, what is Selma's number? A dictionary goes straight from the name to the value, also when it has a million entries.
+:::fig dictfig | Keys on the left, values on the right.
+
 A *dictionary* stores values under names (keys) and not under numbers. It is like a VLOOKUP in one line.
 
 :::py in=pie
@@ -334,6 +744,42 @@ for l in learners:
 :::
 
 > A key can exist only once. If you store it again, the old value is replaced.
+
+:::ex count votes
+*The class votes for a trip. Count the votes for each place.*
+:::py
+votes = ["Etosha", "Swakopmund", "Etosha", "Sossusvlei", "Etosha", "Swakopmund"]
+count = {}
+for place in votes:
+    if place in count:
+        count[place] += 1
+    else:
+        count[place] = 1
+for place, n in count.items():
+    print(f"{place:<12}{n}")
+:::
+The first time that a place appears there is no key yet, so we make it with the value 1. After that we add 1. This pattern is worth learning by heart. It counts words in a book, colours in a picture, or goals of each player.
+:::
+| You want | Write |
+| The value, or 0 if there is no key | d.get("tea", 0) |
+| Take out a pair | del d["tea"] |
+| All keys, all values | d.keys(), d.values() |
+| How many pairs | len(d) |
+:::miss
+d["tea"] gives a KeyError if there is no tea. Test with `in` or use get.
+Keys are exact: "Pie" and "pie" are two keys.
+A dictionary has no index 0. d[0] looks for a key 0.
+:::
+:::sum
+Key to value, quickly.
+Test with in before you read.
+A list of dictionaries is a table with records.
+:::
+:::watch
+yt | daefaLgNkw0 | Dictionaries | Corey Schafer
+web | https://www.w3schools.com/python/python_dictionaries.asp | Dictionaries | W3Schools
+:::
+
 ? d = {"a": 1, "b": 2}. What is d["b"]?
 - 1
 + 2
@@ -353,6 +799,22 @@ for l in learners:
 - A stack
 ~ The name is the key and the price is the value.
 # p-9 | Files and errors | File handling and exceptions
+
+:::goals
+Write to a file, add to it and read it
+Take a line of a CSV file apart
+Catch errors with try and except
+:::
+:::def
+File | Data with a name that stays on the disk
+Mode | r reads, w writes a new file, a appends
+CSV | Comma-separated values: one record in each line, with commas between the fields
+Exception | An error while the program runs
+try, except | Try something, and say what to do if it fails
+:::
+Close a program and everything in RAM is gone. If a game remembers your high score tomorrow, it must have written it into a file. Files are also how programs share data: a spreadsheet can save as CSV, and your Python program can read it.
+:::fig files | RAM forgets and files remember.
+
 Variables are lost when the program ends. A *file* keeps data.
 
 :::py
@@ -386,6 +848,46 @@ except ZeroDivisionError:
 :::
 
 > On this website files live only until you leave the page. On your own computer they stay on the disk.
+
+:::ex a high score that survives errors
+:::py in=80
+def read_best():
+    try:
+        with open("best.txt") as f:
+            return int(f.read())
+    except FileNotFoundError:
+        return 0
+
+score = int(input("Your score: "))
+best = read_best()
+if score > best:
+    with open("best.txt", "w") as f:
+        f.write(str(score))
+    print("New record!", score)
+else:
+    print("The record is still", best)
+:::
+On the first day there is no file. Without try the program would stop. With it we say: no file means a record of 0. Two more details: `f.read()` gives text, so we need int(), and `f.write()` wants text, so we need str().
+:::
+## Which errors should you catch?
+Catch only errors that you *expect* and can do something about: a missing file, letters in place of digits. Do not write `except:` alone. It also hides your own mistakes, and then you search for hours.
+:::miss
+"w" deletes the old contents without asking. For adding use "a".
+Without "\n" all records stand in one line.
+Forgetting .strip(): the invisible "\n" at the end of the line stays on the last field.
+:::
+:::sum
+with open(name, mode) as f, and the file is closed for you.
+Files hold text. Convert numbers.
+try and except for errors that you expect.
+:::
+:::watch
+yt | Uh2ebFW8OYM | Reading and writing files | Corey Schafer
+yt | NIWwJbo-9_8 | Using try and except | Corey Schafer
+web | https://www.w3schools.com/python/python_file_handling.asp | File handling | W3Schools
+web | https://www.w3schools.com/python/python_try_except.asp | Try ... except | W3Schools
+:::
+
 ? Which mode adds to the end of a file and keeps the old data?
 - "w"
 + "a"
@@ -406,6 +908,21 @@ except ZeroDivisionError:
 ~ The type is right (text), but its value cannot become a number.
 == Programs that solve problems
 # p-10 | Searching and sorting in Python | Algorithms in code
+
+:::goals
+Write a binary search and a bubble sort in Python
+Change the indexes correctly from pseudocode to Python
+Compare the work of two algorithms by counting
+:::
+:::def
+Binary search | Halves a sorted list until the target is found
+Bubble sort | Swaps neighbours until nothing changes
+Comparison | One look at whether a value is smaller, equal or larger
+sorted() | A Python function that gives back a sorted copy
+:::
+You have traced these algorithms on paper. Now they run. The most frequent mistake here is not in the idea, but in the indexes: exam pseudocode often begins at 1, and Python always at 0. So the last index is `len(a) - 1`.
+:::fig binsearch | A list of seven numbers and three looks.
+
 Write these by hand until you can do it without looking. Later you may use `sorted()` and `in`.
 
 :::py in=36
@@ -447,6 +964,57 @@ print(marks)
 Python can swap two values in one line. In pseudocode and in most other languages you need Temp.
 
 > A function that finds nothing should say so clearly. Here -1 means "not in the list", because no index is negative.
+
+:::fig bubble | One pass of the bubble sort.
+:::ex measure the difference
+Do not believe that binary search is better. Count it.
+:::py in=777
+def serial(a, t):
+    looks = 0
+    for x in a:
+        looks += 1
+        if x == t:
+            break
+    return looks
+
+def binary(a, t):
+    low, high, looks = 0, len(a) - 1, 0
+    while low <= high:
+        mid = (low + high) // 2
+        looks += 1
+        if a[mid] == t:
+            break
+        if a[mid] < t:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return looks
+
+numbers = list(range(1, 1001))
+t = int(input("Look for (1 to 1000): "))
+print("Serial:", serial(numbers, t))
+print("Binary:", binary(numbers, t))
+:::
+Try 1, 500, 777 and 1000. For which numbers does the serial search win? Only for those at the very beginning. Then change 1001 to 100001 and see how little the binary search minds.
+:::
+## What Python does
+`sorted(a)` uses a much better method than bubble sort. For 100 000 numbers it needs a fraction of a second, and a bubble sort many minutes. In real programs use sorted. In the exam you write the algorithm, because that shows that you *understand* it.
+:::miss
+for i in range(len(a)) in a bubble sort reads a[i + 1] outside the list. Use len(a) - 1.
+/ gives a decimal, and that is no index. Use //.
+a.sort() changes the list and gives back None. sorted(a) gives back a new list.
+:::
+:::sum
+Indexes go from 0 to len(a) - 1.
+Binary search needs a sorted list.
+Count the steps if you want to compare.
+:::
+:::watch
+yt | rL8X2mlNHPM | Introduction to algorithms | CrashCourse
+yt | UC-VpcsvENQ | Linear and binary search | Mr Gauvain
+web | https://visualgo.net/en/sorting | Sorting, animated | VisuAlgo
+:::
+
 ? What must be true of the list before binary_search is called?
 + It is sorted
 - It is short
@@ -466,6 +1034,23 @@ Python can swap two values in one line. In pseudocode and in most other language
 - It is a mistake
 ~ At the last index there is no next item.
 # p-11 | Classes and objects | Object-oriented programming
+
+:::goals
+Write a class with attributes and methods
+Make objects and use them
+Extend a class with inheritance
+:::
+:::def
+Class | A plan for objects
+Object | One thing made from a class (also: instance)
+Attribute | Data that belongs to an object
+Method | A function that belongs to an object
+Constructor | The method __init__ that runs when an object is made
+Inheritance | A new class takes over everything from an old one
+:::
+Until now, data and functions were separate. In a large program with hundreds of functions it becomes hard to know which function may touch which data. *Object-oriented programming* puts together what belongs together. A bank account knows its own balance, and it knows how to change it.
+:::fig classobj | The class is the plan of the house. The objects are the houses in which people live.
+
 A *class* is a plan. An *object* is one thing made from the plan.
 
 :::py
@@ -500,6 +1085,51 @@ print(a.owner, "has N$", a.balance)
 - `SavingsAccount` takes over everything from Account and adds a method.
 
 > The methods protect the data. Nobody should change balance directly: they must use deposit or withdraw. This is encapsulation.
+
+:::fig inherit | Read the arrow as "is a kind of". A savings account is a kind of account.
+:::ex a class for learners
+:::py
+class Learner:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+        self.marks = []
+
+    def add_mark(self, mark):
+        if 0 <= mark <= 100:
+            self.marks.append(mark)
+
+    def average(self):
+        if not self.marks:
+            return 0
+        return sum(self.marks) / len(self.marks)
+
+selma = Learner("Selma", 11)
+festus = Learner("Festus", 12)
+selma.add_mark(74)
+selma.add_mark(82)
+festus.add_mark(130)
+print(selma.name, selma.average())
+print(festus.name, festus.average())
+:::
+Each object has its *own* list of marks. Festus has none, because the method refused 130. This is the use of encapsulation: wrong data cannot get in, since there is only one door and the method guards it.
+What is `self`? When you write `selma.add_mark(74)`, Python calls the method with selma as the first argument. So inside, `self` is selma.
+:::
+:::miss
+Forgetting self: marks.append looks for a variable, self.marks for the attribute.
+__init__ has two underscores on each side.
+Do not make "savings account" a class that contains an account, if it *is* an account. Use inheritance.
+:::
+:::sum
+Class: plan. Object: thing.
+Attributes are what it knows, methods are what it can do.
+Inheritance adds to an old class without copying it.
+:::
+:::watch
+yt | ZDa-Z5JzLYM | Classes and instances | Corey Schafer
+web | https://www.w3schools.com/python/python_classes.asp | Classes and objects | W3Schools
+:::
+
 ? What is self?
 - The class
 + The object that the method works on
@@ -519,6 +1149,21 @@ print(a.owner, "has N$", a.balance)
 - Account is a parameter
 ~ The parent stands between the brackets.
 # p-12 | A complete program: the tuck shop | Project
+
+:::goals
+Read a longer program from the main loop outwards
+Add to a program without breaking it
+Plan your own project
+:::
+:::def
+Main loop | The loop that shows the menu and calls the other functions
+Specification | A description of what a program must do
+Refactoring | Making code clearer without changing what it does
+Bug report | A note that says what was done, what was expected and what happened
+:::
+Real programs are too long to be understood from top to bottom. Nobody reads them like that. First look for the main loop, then see which functions it calls, and open a function only when you need it. That is the reward for good function names.
+:::fig modules | Before you write code, draw the boxes. Each box becomes a function.
+
 A bigger program is only small parts in good order. Read this one from the bottom: the main loop is short, because each job has its own function.
 
 :::py in=1,pie,2,1,juice,1,2,3
@@ -567,6 +1212,49 @@ Copy it to the Lab and add one thing at a time. Test after each change.
 Install Python on a computer from python.org, with an editor such as IDLE, Thonny or VS Code. Build something small that helps somebody you know: a price list for an aunt's stall, a timetable for your team. That teaches you more than ten tutorials.
 
 > A finished small program is worth more than a large one that you never finish.
+
+:::ex change one: refuse "two"
+A sale stops with a ValueError if somebody types a word. Write a function that asks until it gets a number. Then use it wherever you need a number.
+:::py in=two,-1,3
+def ask_number(question):
+    while True:
+        text = input(question)
+        if text.isdigit() and int(text) > 0:
+            return int(text)
+        print("Please type a whole number, 1 or more")
+
+number = ask_number("How many? ")
+print("Thank you:", number)
+:::
+Notice what happened: validation loop, string method, function and return, all in six lines. Each of them was once a lesson. That is how programming grows.
+:::
+## How professionals work on a project
+1. Write down in two sentences what the program must do.
+2. Build the smallest version that works, even if it can only sell a pie.
+3. Add one thing. Test everything. Save a copy with a number.
+4. Show it to somebody and say nothing. Where they hesitate, the program is not clear yet.
+5. Go back to 3.
+## Ideas with a use
+- A stokvel book: who has paid in, and whose turn is it?
+- A quiz that reads its questions from a file, so that your teacher can write them
+- A budget for data: how many days will this bundle last?
+- A water diary for the garden, with the total of each week
+:::miss
+Adding five things at once. If it breaks, you do not know which one did it.
+Copying code that you cannot explain.
+Never finishing. Decide beforehand what "finished" means.
+:::
+:::sum
+Begin to read at the main loop.
+One change, one test, one saved version.
+Small and finished beats large and broken.
+:::
+:::watch
+yt | _uQrJ0TkZlc | Python full course for beginners | Programming with Mosh
+web | https://www.python.org/about/gettingstarted/ | Install Python on your computer | python.org
+web | https://projects.raspberrypi.org/en | Guided projects | Raspberry Pi Foundation
+:::
+
 ? Why is the main loop so short?
 - The program is weak
 + Each job is in its own function

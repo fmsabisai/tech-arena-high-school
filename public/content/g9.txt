@@ -1,5 +1,20 @@
 == Writing real pseudocode
 # g9-1 | Variables, constants and operators | Programming: variables, constants, operators
+
+:::goals
+Declare variables and constants with the right data type
+Use DIV and MOD
+Write pseudocode the way the examiner does
+:::
+:::def
+Declare | To say the name and data type of a variable before you use it
+Data type | The kind of data that a variable holds
+Initialise | To give a variable its first value
+Operator | A sign or word that works on values, such as +, DIV or AND
+Boolean | A data type with only two values, TRUE and FALSE
+:::
+Why does the computer want to know the type? Because it must know how much space to keep and what it may do with the value. You can multiply two integers. You cannot multiply two names. Choosing the type is also a check on your own thinking.
+
 In Grade 9 you write pseudocode the way the examiner does. Begin by saying which names you will use and what kind of data each one holds.
 
 :::run in=7 cols=VAT,price,total
@@ -27,7 +42,44 @@ OUTPUT total
 | 17 DIV 5 | 3 | 17 sweets for 5 friends: each gets 3 |
 | 17 MOD 5 | 2 | and 2 are left over |
 
+:::fig divmod | DIV is how many each friend gets. MOD is what stays on the table.
+
 > To find out if a number is even, ask whether number MOD 2 = 0. You will need this again and again.
+
+:::ex minutes into hours
+*A bus trip from Windhoek to Rundu takes 455 minutes. How many hours and minutes is that?*
+:::run in=455 cols=minutes,hours,rest
+DECLARE minutes : INTEGER
+DECLARE hours : INTEGER
+DECLARE rest : INTEGER
+INPUT minutes
+hours ← minutes DIV 60
+rest ← minutes MOD 60
+OUTPUT hours, " h ", rest, " min"
+:::
+60 goes into 455 seven whole times (420), and 35 is left. So DIV gives 7 and MOD gives 35. *Check:* 7 × 60 + 35 = 455.
+You will use the same trick for cents into dollars, eggs into boxes, and the last digit of a number: `number MOD 10`.
+:::
+## Which comes first?
+Brackets first, then `*`, `/`, DIV and MOD, then `+` and `-`. So `2 + 3 * 4` is 14, and `(2 + 3) * 4` is 20. If you are not sure, use brackets. They cost nothing.
+## Why use a constant?
+If the VAT rate stands in ten places as 0.15 and the law changes, you must find all ten. If you use the constant VAT, you change one line. The name also tells the reader what the number means.
+:::miss
+A phone number is a STRING. It begins with 0 and you never do sums with it.
+Money with cents is REAL, not INTEGER.
+/ and DIV are not the same: 7 / 2 is 3.5 and 7 DIV 2 is 3.
+:::
+:::sum
+Five data types: INTEGER, REAL, STRING, CHAR, BOOLEAN.
+DIV gives whole times, MOD gives the rest.
+Use a constant for a value that does not change.
+:::
+:::watch
+yt | 9QIFXyBYJQY | Data types, variables and constants | MrBrownCS
+yt | 0_Zopez7CW8 | Arithmetic and comparison operators | Revise Computer Science
+yt | sc2hpKiHrco | DIV and MOD in Python | Cyber Czar
+:::
+
 ? What is 23 DIV 4?
 + 5
 - 5.75
@@ -58,6 +110,22 @@ OUTPUT hours, rest
 :::
 ~ 135 DIV 60 = 2 and 135 MOD 60 = 15.
 # g9-2 | Choices with more than two paths | Programming: selection, IF and CASE
+
+:::goals
+Write nested IF statements for more than two choices
+Use CASE when one variable has fixed values
+Combine conditions with AND, OR and NOT
+:::
+:::def
+Nested IF | An IF inside another IF
+CASE | A structure that chooses one of several steps by the value of one variable
+OTHERWISE | The part of CASE that is done when nothing else fits
+Logical operator | AND, OR or NOT, used to join or turn round conditions
+:::
+One IF gives two roads. Life often has more: a mark can be an A, B, C, D or E. The trick is to ask one question after another and to stop at the first *yes*.
+:::fig nested | The conditions are tested from the top. As soon as one is true, the rest is skipped.
+Look at the second question, "mark >= 70?". We do not need to write "and less than 80", because marks of 80 and more have already left at the first diamond. The *order* does that work for us.
+
 You can put one IF inside another. This is a *nested* IF. The computer checks the conditions from the top and stops at the first true one.
 
 :::run in=72 cols=mark
@@ -97,6 +165,42 @@ ENDCASE
 | NOT | the part is false | NOT found |
 
 > Write both conditions in full. "IF age >= 13 AND <= 18" is wrong. Write "IF age >= 13 AND age <= 18".
+
+:::ex who may enter?
+*A youth club is for people from 13 to 18. Members get in free, others pay N$ 20.*
+There are two questions. First: is the age right? Only if it is, ask: are you a member?
+:::run in=15,no cols=age,member
+INPUT age
+INPUT member
+IF age >= 13 AND age <= 18 THEN
+    IF member = "yes" THEN
+        OUTPUT "Free"
+    ELSE
+        OUTPUT "Pay N$ 20"
+    ENDIF
+ELSE
+    OUTPUT "Not for your age"
+ENDIF
+:::
+Test every road: age 15 with yes, 15 with no, 12, and 19. Then the edges 13 and 18. That is six tests for ten lines.
+:::
+## AND or OR?
+AND makes a condition stricter: both must be true. OR makes it easier: one is enough. To *accept* a mark from 0 to 100 you need `mark >= 0 AND mark <= 100`. To *refuse* it you need `mark < 0 OR mark > 100`. If you use AND in the second one, nothing is ever refused, because no number is below 0 and above 100 at the same time.
+:::miss
+If you begin with the lowest grade (mark >= 60), a mark of 95 gets a C. Begin with the highest.
+CASE is for fixed values of one variable.
+Count your ENDIFs: every IF needs one.
+:::
+:::sum
+Nested IFs are tested from the top, and the first true one wins.
+CASE is neater for a menu.
+AND needs both, OR needs one, NOT turns round.
+:::
+:::watch
+yt | rJCRGiEidZ4 | Algorithms and selection | Khan Academy
+yt | l26oaHV7D40 | Programming basics: statements and functions | CrashCourse
+:::
+
 ? The mark is 85 in the first example. How many messages are printed?
 - 0
 + 1
@@ -127,6 +231,22 @@ ENDIF
 - When there is no variable
 ~ A menu is the usual example.
 # g9-3 | Three kinds of loops | Programming: iteration, FOR, WHILE, REPEAT
+
+:::goals
+Choose between FOR, WHILE and REPEAT, and give the reason
+Use a sentinel value to end a list
+Turn a WHILE condition into an UNTIL condition
+:::
+:::def
+Count-controlled loop | A loop with a known number of rounds: FOR
+Condition-controlled loop | A loop that depends on a condition: WHILE or REPEAT
+Pre-condition loop | Tests before each round: WHILE
+Post-condition loop | Tests after each round: REPEAT
+Sentinel value | A special value that means "no more data" (also: rogue value)
+:::
+Think of eating. *FOR* is: eat these three slices. *WHILE* is: while you are hungry, take a slice. If you are not hungry, you do not even take one. *REPEAT* is: take a slice, and then ask whether you have had enough. With REPEAT you always eat at least one.
+:::fig threeloops | Look where the diamond is. Before the steps, or after them?
+
 | Loop | Use it when | Tests | Runs at least |
 | FOR ... NEXT | you know how many times | it counts for you | 0 times |
 | WHILE ... ENDWHILE | you do not know how many times | before each round | 0 times |
@@ -154,6 +274,37 @@ OUTPUT "Tries used: ", tries
 :::
 
 > WHILE goes on while the condition is true. REPEAT goes on until the condition becomes true. They are opposites.
+
+:::ex the same job with each loop
+*Add up numbers.* The job is the same, but what we know is different.
+| We know | Loop |
+| There are 30 learners in the class | FOR learner ← 1 TO 30 |
+| The user types -1 to stop, perhaps at once | WHILE number <> -1 DO |
+| The user must type a PIN, at least once | REPEAT ... UNTIL pin is right |
+Now turn a condition round. WHILE says when to *go on*, UNTIL says when to *stop*.
+| WHILE | UNTIL |
+| x <> 0 | x = 0 |
+| x < 10 | x >= 10 |
+| x < 0 OR x > 100 | x >= 0 AND x <= 100 |
+The signs turn round, and OR becomes AND.
+:::
+## Why two INPUT lines?
+In the WHILE example the first INPUT gets the first mark, *before* the test. The second one, at the end of the loop, gets the next mark. So every value is tested before it is added. If you had only one INPUT at the top of the loop, the -1 would be added to the total. Try it in the Lab.
+:::miss
+If nothing inside a WHILE loop changes the condition, it never ends.
+Choose a sentinel that cannot be real data. 0 is a possible mark, so -1 is better.
+Do not use FOR when you do not know the number of rounds.
+:::
+:::sum
+FOR: number of rounds is known.
+WHILE: test first, perhaps no rounds.
+REPEAT: test last, at least one round.
+:::
+:::watch
+yt | A6UDixyer-o | Iteration: FOR, WHILE and REPEAT UNTIL | Pseudocode Pro
+yt | XJZL0mLmVWw | Totalling and average using a WHILE loop | Faraz Alam CS Academy
+:::
+
 ? You must ask for the names of 30 learners. Which loop fits best?
 + FOR
 - WHILE
@@ -193,6 +344,20 @@ OUTPUT x
 :::
 ~ 1, 3, 9, 27. When x is 27 the condition is false and the loop ends.
 # g9-4 | Trace tables like an examiner | Programming: trace tables
+
+:::goals
+Fill in a trace table that earns full marks
+Say what an algorithm does after you have traced it
+Find a logic error with a trace table
+:::
+:::def
+Trace table | A table with a column for each variable, used to follow an algorithm by hand
+Dry run | Doing the algorithm yourself, one line at a time
+Purpose | What the algorithm is for, said in one sentence
+:::
+A trace table has two uses. In the exam it shows that you understand the algorithm. In real life it finds mistakes that you cannot see by staring at the code. Professional engineers do it, and so will you.
+:::fig debug | A trace table is the middle step of finding a mistake.
+
 A trace table question gives you an algorithm and some input. You write down each change. Work slowly. The marks are for exactness, not for speed.
 
 ## The method
@@ -217,6 +382,40 @@ OUTPUT big
 This algorithm finds the largest number typed. The name `big` always holds the largest value seen *so far*. When a new number beats it, the new number takes its place.
 
 > Examiners say it every year: learners lose marks because they write the final value only. Show every change.
+
+:::ex a full trace, slowly
+Input: 6, 11, 4, 0. This is the table that the examiner wants to see for the algorithm above.
+| num | big | num > big | OUTPUT |
+| | 0 | | |
+| 6 | | T | |
+| | 6 | | |
+| 11 | | T | |
+| | 11 | | |
+| 4 | | F | |
+| 0 | | | |
+| | | | 11 |
+When num is 4, the condition is false, so big stays 11. We write nothing. When num is 0, the WHILE test fails and we go to the line after ENDWHILE.
+:::
+## "State the purpose of this algorithm"
+This question often follows, for two marks. Do not describe the lines ("it puts num in big"). Say what the user gets: "It finds and prints the largest of the numbers that are typed, until 0 is typed." To find the purpose, look at the output and ask how it is connected with the inputs.
+## What if all the numbers are negative?
+Try -5, -2, 0. The program prints 0, although 0 was only the signal to stop. So the algorithm has a weakness. A better start is to put the *first number* into `big`. A trace table with unusual data shows you such things.
+:::miss
+Do not skip the first line, where variables get 0.
+Do not write a value again if it did not change, unless the question asks for it.
+OUTPUT is a column too. Marks are given for it.
+:::
+:::sum
+One column for each variable and one for OUTPUT.
+One line at a time, and write every change.
+State the purpose with the words of the user, not of the code.
+:::
+:::watch
+yt | UbANyxE7pGE | Trace tables tutorial | Computer Science Tutorials
+yt | stcMeJ4A4f0 | Trace tables and dry running code | Lamyaa Sadouk
+yt | tLVjD9dxoGg | Trace tables, IGCSE 0478 | Virtual City School
+:::
+
 ?t in=9,4,12,0 cols=num,small The user types 9, 4, 12 and 0. Trace the algorithm that finds the smallest number.
 :::code
 small ← 999
@@ -260,6 +459,21 @@ OUTPUT s / c
 :::
 ~ 30 divided by 3 is 10. This is an average.
 # g9-5 | Writing an algorithm from a story | Programming: developing algorithms
+
+:::goals
+Take a story apart into inputs, outputs, memory and decisions
+Choose the loop that fits
+Write a complete algorithm in exam time
+:::
+:::def
+Requirement | Something that the program must do
+Decomposition | Breaking a problem into smaller parts
+Counter | A variable that goes up by one when something happens
+:::
+A story problem looks frightening because everything comes at once. So take it apart. Programmers call this *decomposition*. One large problem becomes five small questions, and each of them is easy.
+Read the story twice with a pencil. *Underline* what goes in, *circle* what must come out, and put a box around each number that is a limit.
+:::fig patterns | Nearly every algorithm has these three parts. Fill them in one after the other.
+
 In the exam you get a short story and must write the algorithm. Do not start to write at once. Spend one minute on a plan.
 
 ## The five questions
@@ -292,6 +506,45 @@ OUTPUT "Full trips: ", full
 :::
 
 > Marks are given for: starting values, the right loop, the input inside the loop, the decision, the change to each variable, and the output after the loop. Even if you cannot finish, write down the parts you know.
+
+:::ex rain in Katima Mulilo
+*A farmer types the rainfall in millimetres for each day until -1 is typed. Print the total rain, and on how many days it rained more than 10 mm.*
+1. In: rain, unknown number of days, stop at -1. So WHILE.
+2. Out: total, wet days.
+3. Remember: total and wet, both start at 0.
+4. Decision: rain > 10?
+Write the skeleton first: loop and inputs. Then hang the rest on it.
+:::run in=4,22,0,15,-1 cols=rain,total,wet
+total ← 0
+wet ← 0
+INPUT rain
+WHILE rain <> -1 DO
+    total ← total + rain
+    IF rain > 10 THEN
+        wet ← wet + 1
+    ENDIF
+    INPUT rain
+ENDWHILE
+OUTPUT "Total: ", total
+OUTPUT "Days over 10 mm: ", wet
+:::
+Check with the numbers of the story: 4 + 22 + 0 + 15 = 41, and two days are over 10.
+:::
+:::miss
+Do not count and total in the same variable. `wet ← wet + 1` counts days. `total ← total + rain` adds millimetres.
+Do not forget the second INPUT in a WHILE loop.
+Give the output a text, so that the user knows what the number is.
+:::
+:::sum
+Five questions: in, out, remember, decide, loop.
+Skeleton first, details after.
+Trace it once with small numbers before you hand in.
+:::
+:::watch
+yt | USUZmyCRXVA | Max, min and mean | Computer Science Tutorials
+yt | XJZL0mLmVWw | Totalling and average using a WHILE loop | Faraz Alam CS Academy
+:::
+
 ? In the example, why is OUTPUT after NEXT trip?
 + The answer is only known when all trips are done
 - OUTPUT may never be in a loop
@@ -317,6 +570,21 @@ OUTPUT "Full trips: ", full
 - Write it in Afrikaans
 ~ Each correct part can earn a mark.
 # g9-6 | From pseudocode to Python | Translating an algorithm into code
+
+:::goals
+Translate pseudocode into Python line by line
+Use indentation correctly
+Tell = from ==
+:::
+:::def
+Programming language | A language with strict rules that a computer can translate and run
+Syntax | The spelling and grammar rules of a language
+Indentation | The empty space at the beginning of a line
+Code | Instructions written in a programming language
+:::
+Pseudocode is for people. A computer cannot run it, because every school writes it a little differently. A real language has one exact spelling for everything. That is the only new thing here: the *thinking* stays the same.
+:::photo eniac | The ENIAC of 1945. Its first programmers were six women, who programmed it with cables and switches. You only need a keyboard.
+
 *Python* is a real programming language. It is used at universities, banks, by scientists and by film makers. It is close to pseudocode, so you already know most of it.
 
 | Pseudocode | Python |
@@ -344,6 +612,44 @@ print("Total:", total)
 Two things catch everyone. `range(1, 4)` gives 1, 2, 3 and stops before 4. And `=` stores a value, while `==` asks a question.
 
 > Write the pseudocode first, then translate it line by line. Go to the Python track when you are ready for more.
+
+:::fig indent | The coloured blocks are the spaces. They do the job of ENDIF and NEXT.
+:::ex translate line by line
+| Pseudocode | Python | What changed |
+| big ← 0 | `big = 0` | the arrow becomes = |
+| FOR i ← 1 TO 3 | `for i in range(1, 4):` | the end is one more, and a colon |
+| INPUT n | `n = int(input())` | int makes a number of the text |
+| IF n > big THEN | `if n > big:` | THEN becomes a colon |
+| big ← n | `big = n` | moved in twice |
+| ENDIF, NEXT i | (nothing) | moving back out does it |
+| OUTPUT big | `print(big)` | brackets |
+:::py in=6,11,4
+big = 0
+for i in range(1, 4):
+    n = int(input("Number: "))
+    if n > big:
+        big = n
+print("Largest:", big)
+:::
+Now move the last line in by four spaces and run it again. It prints three times, because it is now *inside* the loop. Four spaces changed the meaning of the program.
+:::
+:::miss
+Forgetting the colon after if, else, for or while.
+Forgetting int(): then "5" + "3" gives 53.
+Capital letters: Print and print are not the same. Python uses small letters.
+:::
+:::sum
+Python is close to pseudocode, but exact.
+Spaces show what belongs together.
+= stores, == compares.
+:::
+:::watch
+yt | kqtD5dpn9C8 | Python for beginners: one hour | Programming with Mosh
+yt | RU1u-js7db8 | The first programming languages | CrashCourse
+web | https://www.w3schools.com/python/python_intro.asp | Python tutorial | W3Schools
+web | https://pythontutor.com/ | See your Python code run step by step | Python Tutor
+:::
+
 ? Which Python line asks whether x is 10?
 - if x = 10:
 + if x == 10:
@@ -370,6 +676,23 @@ Two things catch everyone. `range(1, 4)` gives 1, 2, 3 and stops before 4. And `
 ~ Use int(input()) for a whole number.
 == Networks and the Internet
 # g9-7 | Sending data | Communication and networking: data transmission
+
+:::goals
+Explain simplex, half duplex and full duplex
+Compare serial with parallel transmission
+Work out a parity bit and check a byte with it
+:::
+:::def
+Transmission | Sending data from one device to another
+Duplex | Able to send in both directions
+Serial | One bit after another on one wire
+Parallel | Several bits at the same time on several wires
+Parity bit | An extra bit that makes the number of 1s even or odd
+:::
+When you send a voice note to your cousin, it becomes a long row of 0s and 1s. These travel by radio to a mast, through cables, and perhaps by satellite. Three questions describe every such journey: in which *direction*, over how many *wires*, and how do both sides keep *time*?
+:::fig directions | Three ways to talk. In half duplex you must say "over" and wait.
+:::photo dish | A satellite dish receives data where there are no cables. Television by satellite is simplex: it only comes in.
+
 When data travels between two devices, we describe it in three ways.
 
 | Direction | Meaning | Example |
@@ -378,6 +701,8 @@ When data travels between two devices, we describe it in three ways.
 | Full duplex | Both ways at the same time | Phone call |
 
 *Serial* transmission sends one bit after another along one wire. It is good for long distances. *Parallel* transmission sends several bits side by side on several wires. It works over short distances, because over long ones the bits arrive at slightly different times.
+
+:::fig serialpar | Serial and parallel. More wires seem better, but over a long distance the bits do not arrive together.
 
 *Synchronous* transmission keeps both sides in time with a clock. *Asynchronous* transmission sends each character with a start bit and a stop bit.
 
@@ -389,6 +714,28 @@ A *parity bit* is an extra bit that makes the number of 1s even (even parity) or
 | 1100110 | 4 | 0 | 0 1100110 |
 
 > Parity cannot find the error if two bits have changed, because the count is then even again.
+
+:::ex work out and check parity
+*Even parity. The data bits are 0110100.* Count the 1s: three. Three is odd, so the parity bit must be 1 to make four. We send *1 0110100*.
+The other side receives *1 0100100*. Count: three 1s. That is odd, but it should be even. So something went wrong, and it asks for the byte again.
+:::
+:::fig parity | One bit changed on the way, and the count shows it.
+Parity tells you *that* there is an error. It does not tell you *which* bit is wrong.
+:::miss
+In half duplex both sides can send, but not at the same time. Do not call it "one way".
+USB is serial. The S in USB stands for serial.
+Count the parity bit too when you check a byte.
+:::
+:::sum
+Simplex is one way, half duplex takes turns, full duplex is both at once.
+Serial suits long distances. Parallel suits short ones.
+A parity bit finds an odd number of changed bits.
+:::
+:::watch
+yt | OuxPaFufek4 | Serial, parallel, simplex, half and full duplex | Mr Bulmer's Learning Zone
+yt | 9uAIGQBkQzc | Check digits and parity bits | MrBrownCS
+:::
+
 ? A phone call is an example of which transmission?
 - Simplex
 - Half duplex
@@ -411,6 +758,22 @@ A *parity bit* is an extra bit that makes the number of 1s even (even parity) or
 - It needs no cable
 ~ This problem is called skew.
 # g9-8 | Networks: cables, devices and shapes | Communication and networking: networks
+
+:::goals
+Say what a network is, and tell LAN from WAN
+Name the devices of a network and what each does
+Draw bus, star and ring, with a good and a bad point of each
+:::
+:::def
+Network | Two or more computers joined so that they can share data and devices
+LAN | A network in one building or on one site
+WAN | A network over a large area, such as countries
+Topology | The way in which the devices of a network are joined
+Bandwidth | How much data a connection can carry in a second
+:::
+Why do we join computers? One printer can serve a whole office. A teacher can put a worksheet in one place and thirty learners open it. Messages arrive in a second, and backups are made in one place. There are bad sides as well: a virus can travel from machine to machine, cables and equipment cost money, and somebody must look after everything.
+:::fig lanwan | Two LANs that are joined by a WAN.
+
 A *network* is two or more computers joined so that they can share files, printers and an Internet connection.
 
 | Type | Area | Example |
@@ -430,10 +793,36 @@ A *network* is two or more computers joined so that they can share files, printe
 | Star | Each one to a central switch | One broken cable affects one computer | If the switch fails, everything stops |
 | Ring | Each one to the next, in a circle | No collisions | One break can stop the ring |
 
+:::fig topologies | The three shapes. In a star, all data goes through the switch in the middle.
+
 ## The media
 Copper cable is cheap. *Fibre optic* uses light: very fast, over long distances, and hard to tap. Wireless needs no cables, but walls weaken it and it must be protected with a password.
 
 > Know one advantage and one disadvantage of each topology. That is how the question is usually asked.
+
+:::photo switch | A switch with network cables. Each cable goes to one computer: this is a star.
+:::photo fibre | Optical fibres are glass threads, about as thin as a hair. Light carries the data.
+:::ex choose for a school
+*A school has a lab with 30 computers in one room. Which topology and which cable?*
+A *star* with a switch and copper cable. Reasons: if one cable is damaged, the other 29 learners go on working. It is easy to add another computer. The distances are short, so cheap copper is good enough. The bad point: if the switch fails, all are off, so keep a spare one.
+For the cable between two buildings 400 metres apart, choose *fibre*, because copper network cable only works well up to about 100 metres.
+:::
+:::miss
+A switch joins computers in one LAN. A router joins networks. Many boxes at home do both jobs, but in the exam they are two devices.
+The Internet is a WAN. Wi-Fi is not the Internet. It is only a way to reach your router without a cable.
+Give a reason for each choice.
+:::
+:::sum
+Networks share files, printers and connections.
+LAN is one site, WAN is far apart.
+Star is the most used topology today, because one broken cable stops only one computer.
+:::
+:::watch
+yt | zbqrNg4C98U | Network topologies, animated | PowerCert
+yt | 3QhU9jd03a0 | Computer networks | CrashCourse
+yt | KBbOJB9rhT0 | Star, bus, ring and mesh | Mark Harrison
+:::
+
 ? Which device joins your school LAN to the Internet?
 - Switch
 - NIC
@@ -456,6 +845,22 @@ Copper cable is cheap. *Fibre optic* uses light: very fast, over long distances,
 = wan|wide area network
 ~ It covers a wide area.
 # g9-9 | The Internet, email and web pages | Internet and e-mail
+
+:::goals
+Tell the Internet from the World Wide Web
+Take a URL apart
+Write a polite email and judge whether a page can be trusted
+:::
+:::def
+Internet | The worldwide network of networks
+World Wide Web | The pages and links that we reach through the Internet
+URL | The full address of a page
+DNS | The service that changes a name into the number of a server
+Hyperlink | Text or a picture that takes you to another page
+:::
+The Internet is like the roads. The web is like the shops along the roads. Email is like the post that uses the same roads. If the roads are closed, you reach none of them.
+:::fig url | The parts of a web address.
+
 The *Internet* is the worldwide network of networks: cables, routers, satellites. The *World Wide Web* is the collection of pages that you read through it. Email and video calls also use the Internet, but they are not the web.
 
 | Word | Meaning |
@@ -476,6 +881,39 @@ The *Internet* is the worldwide network of networks: cables, routers, satellites
 Anybody can write anything. Ask: who wrote it, when, and why? Do two other sources that do not copy each other say the same?
 
 > Copying words from the web and saying they are yours is *plagiarism*. Write in your own words and say where you found the facts.
+
+## What happens when you open a page
+:::fig webreq | Four steps, and usually all of them in less than a second.
+Computers find each other by numbers, called IP addresses. People remember names. The *DNS* is the phone book between them. Your browser then asks the web server for the page, the server sends it as HTML, and the browser draws it.
+:::ex an email to a teacher
+| Poor | Better |
+| Subject: hi | Subject: Question about the Grade 9 project |
+| yo whats the date | Good morning Mr Beukes. Could you please tell me when the project must be handed in? |
+| (no name) | Kind regards, Selma Iipinge, Grade 9B |
+The second one is answered first, because the teacher knows at once what it is about and who is asking.
+:::
+## Check a page in one minute
+1. *Who?* Is there a name or an organisation? Endings help: `.gov.na` is the Namibian government, `.edu.na` is education.
+2. *When?* Old pages can be wrong today.
+3. *Why?* To inform you, to sell something, or to make you angry?
+4. *Who else?* Find a second source that did not copy the first.
+:::miss
+"The Internet" and "the web" are not the same thing.
+A search engine is a website, such as Google. A browser is a program, such as Firefox.
+Do not put all the parents in CC. Everybody then sees all the addresses. Use BCC.
+:::
+:::sum
+The web, email and calls all use the Internet.
+A URL has a protocol, a domain name and a path.
+Check who, when and why before you believe a page.
+:::
+:::watch
+yt | 7_LPdttKXPc | How the Internet works in 5 minutes | Aaron
+yt | guvsH5OFizE | The World Wide Web | CrashCourse
+web | https://edu.gcfglobal.org/en/internetbasics/ | Internet basics | GCFGlobal
+web | https://www.submarinecablemap.com/ | See the cables that reach Swakopmund | TeleGeography
+:::
+
 ? What is the difference between the Internet and the World Wide Web?
 - There is none
 + The Internet is the network, and the web is the pages on it
@@ -502,6 +940,22 @@ Anybody can write anything. Ask: who wrote it, when, and why? Do two other sourc
 ~ Give credit to your sources.
 == Computers and people
 # g9-10 | Viruses, threats and protection | Social and economic implications: security
+
+:::goals
+Say how viruses, worms, Trojans, spyware and ransomware work
+Recognise a phishing message
+Choose the right protection for each threat
+:::
+:::def
+Malware | Any program made to do harm
+Phishing | A false message that tries to get your password or money
+Firewall | Checks the data that comes into and goes out of a network
+Backup | A copy that is kept in another place
+Encryption | Changing data into a code that only the right key can open
+:::
+Most attacks do not break into the computer. They ask you to open the door. That is why the best protection sits between the chair and the keyboard: it is you.
+:::fig malware | Four kinds of malware. Learn how each one *spreads*, because exam questions ask for the difference.
+
 | Threat | What it does |
 | Virus | Copies itself when you open an infected file, and does damage |
 | Worm | Spreads by itself through a network |
@@ -522,6 +976,34 @@ Anybody can write anything. Ask: who wrote it, when, and why? Do two other sourc
 Stop. Do not click. Nobody from the bank will ask for your PIN or password. Ask an adult or your teacher.
 
 > Security protects data from being lost, changed or seen by the wrong people. Privacy is the right to decide who may know things about you.
+
+:::fig phish | Five signs of a phishing message. One sign is enough to be careful.
+:::ex match threat and protection
+| Problem | Best protection | Why |
+| A virus on a flash drive | Anti-virus, kept up to date | It scans files and knows the new viruses |
+| Strangers try to get in through the network | Firewall | It blocks traffic that is not allowed |
+| Ransomware locked the files | Backup in another place | You restore the files and pay nothing |
+| Somebody guesses the password | Long password and a one-time code | A guess is no longer enough |
+| A laptop is stolen | Encryption | The thief cannot read the data |
+:::
+## A strong password you can remember
+Take three or four words that have nothing to do with each other, and add a number and a sign: `Goat-River7-Yellow-Drum`. It is long, so a computer needs ages to guess it, and you can see a picture of it in your mind. Do not use your name, your birthday or 123456. Do not use the same one twice: if one website is robbed, the thieves try your password everywhere.
+:::miss
+A virus needs you to open a file. A worm does not.
+Anti-virus does not stop phishing. Thinking does.
+A copy on the same computer is not a backup.
+:::
+:::sum
+Malware spreads in different ways: with a file, alone, or hidden in something useful.
+Phishing makes you hurry and asks for a secret.
+Protect with updates, firewall, strong passwords, encryption and backups.
+:::
+:::watch
+yt | a7-d42zbcjk | Malware, phishing and strong passwords | Joseph H. Schuessler
+yt | bPVaOlJ6ln0 | Cybersecurity | CrashCourse
+web | https://edu.gcfglobal.org/en/internetsafety/ | Internet safety | GCFGlobal
+:::
+
 ? A message says you won a car and must type your banking PIN. What is this?
 - A virus
 + Phishing
@@ -547,6 +1029,21 @@ Stop. Do not click. Nobody from the bank will ask for your PIN or password. Ask 
 - Makes backups
 ~ It blocks traffic that breaks its rules.
 # g9-11 | Computers in our lives | Social and economic implications
+
+:::goals
+Give good and bad effects of computers in five areas
+Write a balanced exam answer with examples
+Behave well online, and know where to find help
+:::
+:::def
+Social effect | How something changes the way in which people live together
+Economic effect | How something changes money, work and trade
+Digital divide | The gap between people who have access to technology and people who do not
+Cyberbullying | Hurting somebody again and again with messages or pictures
+E-waste | Electronic equipment that is thrown away
+:::
+Thirty years ago a farmer had to travel to town to hear the price of cattle. Today a phone message is enough. But the same phone can carry a lie to the whole village in an hour. Technology itself is neither good nor bad. What counts is what people do with it.
+
 Computers bring good things and bad things. In the exam, give both sides, and give a real example for each.
 
 | Area | Good | Not so good |
@@ -563,6 +1060,38 @@ Computers bring good things and bad things. In the exam, give both sides, and gi
 - What you post can stay for ever. A future employer may read it.
 
 > If somebody online makes you feel afraid or ashamed, it is not your fault. Talk to an adult. In Namibia you can call Childline free on 116.
+
+## The digital divide
+A learner with a laptop and Wi-Fi at home can practise every evening. A learner whose school has no electricity cannot. This gap is called the *digital divide*. It exists between town and village, rich and poor, young and old. Libraries, school labs and apps that work without Internet make it smaller.
+:::photo ewaste | Electronic waste. It holds poisons such as lead, but also gold and copper that can be used again.
+## What to do with old machines
+Do not throw them on the dump, and never burn them: the smoke is poisonous. Give away what still works, repair what can be repaired, and take the rest to a recycler. Wipe your data first.
+:::ex a six-mark answer
+*Discuss the effects of online banking on people in Namibia. [6]*
+Plan three good and three bad points, each with a *because*:
+1. Good: people in far villages save the cost of the taxi, because they pay by phone.
+2. Good: the bank is open day and night.
+3. Good: it is safer than carrying cash.
+4. Bad: some people are left out, because they have no smartphone or signal.
+5. Bad: fraud, such as phishing for the PIN.
+6. Bad: fewer jobs at the counter.
+"It is faster and easier" without a reason earns nothing. Say what is faster, and for whom.
+:::
+:::miss
+Do not give only one side when the question says "discuss".
+Do not write one word per point. Write a whole sentence.
+Do not answer a bully. Save the proof, block, and tell somebody.
+:::
+:::sum
+Every change has winners and losers. Name both.
+The digital divide is the gap between people with and without access.
+Online you are the same person as offline. Be kind.
+:::
+:::watch
+yt | FMR1y5jLuVk | Phishing and social engineering: staying safe | Pan-Atlantic University
+web | https://edu.gcfglobal.org/en/internetsafety/ | Safety for you and your family | GCFGlobal
+:::
+
 ? Which is a disadvantage of paying by phone?
 - It is quick
 - You do not carry cash
@@ -582,6 +1111,20 @@ Computers bring good things and bad things. In the exam, give both sides, and gi
 - Delete everything and say nothing
 ~ The messages are the proof.
 # g9-12 | Spreadsheets that think | Spreadsheets: functions
+
+:::goals
+Use SUM, AVERAGE, MAX, MIN, COUNT and IF
+Tell a relative from an absolute reference
+Choose the right chart
+:::
+:::def
+Function | A ready-made calculation with a name, such as SUM
+Range | A block of cells, such as B2:B6
+Relative reference | A cell name that changes when you copy the formula
+Absolute reference | A cell name with $ that stays the same when you copy
+:::
+You could write =B2+B3+B4+B5+B6. For five cells that is fine. For 500 cells you need a *function*. The colon in B2:B6 means "from B2 to B6, with everything in between".
+
 | Function | What it gives |
 | =SUM(B2:B6) | The total |
 | =AVERAGE(B2:B6) | The average |
@@ -595,12 +1138,45 @@ Computers bring good things and bad things. In the exam, give both sides, and gi
 ## Copying formulas
 When you copy =B2*C2 one row down, it becomes =B3*C3. This is a *relative* reference. If a cell must stay the same, put dollar signs: =B2*$F$1. This is an *absolute* reference. Use it for one fixed value, such as a VAT rate.
 
+:::fig absref | Copying a formula down. On the left both cells move. On the right $F$1 stays.
+
 ## Charts
 - Bar or column chart: to compare things
 - Line graph: to show change over time
 - Pie chart: to show parts of a whole
 
+:::fig charts | Three charts, three jobs.
+
 > Before you print, look at the print preview. Order includes not wasting paper.
+
+:::ex a price list with VAT
+*The VAT rate is in F1 (0.15). The prices are in B2 to B4. Work out the VAT for each.*
+| | A | B | C |
+| 1 | Item | Price | VAT |
+| 2 | Pen | 10 | =B2*$F$1 |
+| 3 | Book | 40 | =B3*$F$1 |
+| 4 | Bag | 200 | =B4*$F$1 |
+You type only the formula in C2, and copy it down. The answers are 1.50, 6 and 30. If you forget the dollar signs, C3 becomes =B3*F2. F2 is empty, so the answer is 0. If you see zeros after copying, think of the dollar signs.
+:::
+## IF, taken apart
+=IF( *condition* , *if true* , *if false* ). For example =IF(B2>=50,"Pass","Fail"). Texts are in quotes. Numbers and cell names are not. Compare with pseudocode: IF B2 >= 50 THEN "Pass" ELSE "Fail".
+Every chart needs a title, names on both axes, and a legend if there is more than one row of data.
+:::miss
+=SUM(B2,B6) adds only two cells. With a colon it adds the whole range.
+=SUM(B2:B6)/5 breaks when you add a row. =AVERAGE(B2:B6) does not.
+Do not use a pie chart for changes over time.
+:::
+:::sum
+Functions save typing and mistakes.
+Relative references move. Absolute ones, with $, stay.
+Bars compare, lines show time, pies show parts.
+:::
+:::watch
+yt | i21wVsx-_fc | Relative and absolute references | Cyber Mike
+yt | fOkdhwesDnw | Excel tips for beginners | Finally Learn
+web | https://www.w3schools.com/excel/ | Excel tutorial with exercises | W3Schools
+:::
+
 ? What does =IF(C4>=50,"Pass","Fail") show when C4 is 50?
 + Pass
 - Fail
@@ -623,6 +1199,20 @@ When you copy =B2*C2 one row down, it becomes =B3*C3. This is a *relative* refer
 = =MIN(A1:A10)|MIN(A1:A10)
 ~ MIN is short for minimum.
 # g9-13 | The Grade 9 project | Programming project: algorithm, flowchart, trace table
+
+:::goals
+Know the four parts of the project
+Make the four parts agree with each other
+Check your own work before you hand it in
+:::
+:::def
+Variable list | A table with the name, type and meaning of each variable
+Path | One way through an algorithm, from START to STOP
+Evidence | Something that proves that your algorithm works, such as a trace table
+:::
+The four parts are four views of the *same* algorithm. If they do not agree, something is wrong, and the marker sees it at once. So make them in this order: pseudocode, variable list, flowchart, trace table.
+:::fig project | Plan the days backwards from the date on which you must hand it in.
+
 For the Grade 9 project you hand in four things: *pseudocode*, a *list of variables*, a *flowchart* and a *trace table*. Together they prove that you understand your own algorithm.
 
 ## An example: the tuck shop
@@ -657,6 +1247,38 @@ OUTPUT cost
 - Is your name on every page, and are the pages in order?
 
 > In the Lab you can write your own algorithm, and the website draws the flowchart and the trace table. Use it to check the ones that you made by hand.
+
+:::ex the second trace
+The example has two paths, so it needs two traces. With 4 pies the IF is true: 100, then 90. Now trace 3 pies:
+| pies | cost | pies > 3 | OUTPUT |
+| 3 | | | |
+| | 75 | | |
+| | | F | |
+| | | | 75 |
+3 is the edge value. "More than 3" does not include 3, so there is no discount. This one trace shows the marker that you understand the word "more".
+:::
+## What a very good project has
+| Part | Enough | Very good |
+| Pseudocode | It works | Clear names, neat indentation, comments |
+| Variable list | All the names | Type, meaning and first value |
+| Flowchart | Right shapes | Drawn with a ruler, Yes and No on every diamond |
+| Trace table | One trace | One for each path, and one with an edge value |
+| Whole project | All four parts | Cover, page numbers, handed in on time |
+:::miss
+Changing the pseudocode and forgetting to change the flowchart.
+Using the word "discount" in one part and "disc" in another.
+Leaving the trace table for the last night. It is the part that finds your mistakes.
+:::
+:::sum
+Pseudocode, variable list, flowchart, trace table: one algorithm, four views.
+One trace for each path.
+Neat and on time is part of the mark.
+:::
+:::watch
+yt | L2HC1pv4ue8 | Understanding and writing flowcharts | MrBrownCS
+yt | jqegERorXPI | Trace tables explained | GCSE GURU
+:::
+
 ? A project needs a trace for each path. How many paths does the tuck shop algorithm have?
 - 1
 + 2
